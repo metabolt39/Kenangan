@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600&family=Scheherazade+New:wght@400;700&display=swap">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700&family=Share+Tech+Mono&family=Outfit:wght@500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,wght@0,600;0,700;1,600&family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Baloo+2:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&family=Share+Tech+Mono&family=Outfit:wght@500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,wght@0,600;0,700;1,600&family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap">
 </head>
 <body>
 <div class="gate" id="gate">
@@ -922,6 +922,18 @@ button.ntl{cursor:pointer}
 .iw b{font-size:14px}
 :root[data-theme="dark"] .iw{background:#3b1414;border-color:#7f1d1d;color:#fecaca}
 
+/* ===== Tema Kartun Ceria ===== */
+:root[data-skin="kartun"]{--bg:#FFF4D6;--surface:#FFFFFF;--surface-2:#FFE8A3;--ink:#2B1A4F;--ink-2:#6B54A3;--line:#2B1A4F;--ol:#2B1A4F;--gold:#FFC62E;--gold-ink:#7A5200;--teal:#12B5A5;--teal-soft:#C8F3EC;--coral:#FF6F4D;--coral-soft:#FFD9CE;--accent:#7B4DFF;--accent-ink:#FFFFFF;--accent-soft:#E4DAFF;--heart:#FF4D79;--scrim:rgba(43,26,79,.55);--shadow:4px 4px 0 #2B1A4F;--font-display:'Baloo 2','Fredoka',system-ui,sans-serif;--font-serif:'Baloo 2','Fredoka',system-ui,sans-serif;--font-body:'Baloo 2','Fredoka',system-ui,sans-serif;--font-script:'Baloo 2',system-ui,sans-serif}
+:root[data-skin="kartun"][data-theme="dark"]{--bg:#1B1238;--surface:#2A1F58;--surface-2:#3A2C7A;--ink:#FFF4D6;--ink-2:#CFC2FF;--line:#8E7BFF;--ol:#8E7BFF;--gold:#FFD54A;--gold-ink:#FFD54A;--teal:#4FE0CF;--teal-soft:#1A4A55;--coral:#FF9272;--coral-soft:#4A2A3A;--accent:#A98BFF;--accent-ink:#1B1238;--accent-soft:#3A2C7A;--heart:#FF7A9E;--scrim:rgba(0,0,0,.65);--shadow:4px 4px 0 #0E0826}
+@media (prefers-color-scheme: dark){:root[data-skin="kartun"]:not([data-theme="light"]){--bg:#1B1238;--surface:#2A1F58;--surface-2:#3A2C7A;--ink:#FFF4D6;--ink-2:#CFC2FF;--line:#8E7BFF;--ol:#8E7BFF;--gold:#FFD54A;--gold-ink:#FFD54A;--teal:#4FE0CF;--teal-soft:#1A4A55;--coral:#FF9272;--coral-soft:#4A2A3A;--accent:#A98BFF;--accent-ink:#1B1238;--accent-soft:#3A2C7A;--heart:#FF7A9E;--scrim:rgba(0,0,0,.65);--shadow:4px 4px 0 #0E0826}}
+:root[data-skin="kartun"] body{font-weight:500;background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--ol) 14%,transparent) 2.2px,transparent 2.8px);background-size:28px 28px}
+:root[data-skin="kartun"] h1,:root[data-skin="kartun"] h2,:root[data-skin="kartun"] h3,:root[data-skin="kartun"] b,:root[data-skin="kartun"] strong{font-weight:800}
+:root[data-skin="kartun"] .jt,:root[data-skin="kartun"] .nws,:root[data-skin="kartun"] .ucb,:root[data-skin="kartun"] .post,:root[data-skin="kartun"] .card{border:3px solid var(--ol)!important;border-radius:22px!important;box-shadow:4px 5px 0 var(--ol)!important;background:var(--surface)!important}
+:root[data-skin="kartun"] .chip{border:2.5px solid var(--ol)!important;box-shadow:2px 3px 0 var(--ol)!important;font-weight:800}
+:root[data-skin="kartun"] button.chip.pri{background:var(--accent)!important;color:var(--accent-ink)!important}
+:root[data-skin="kartun"] .chip:active,:root[data-skin="kartun"] .jt:active{transform:translate(3px,4px);box-shadow:0 0 0 var(--ol)!important}
+:root[data-skin="kartun"] .jt-i{filter:drop-shadow(2px 2px 0 var(--ol))}
+:root[data-skin="kartun"] .mth-cnt{border:3px solid var(--ol);box-shadow:3px 4px 0 var(--ol)}
 /* ===== Kaca cecair (pilihan dalam Tetapan) ===== */
 :root[data-glass="1"]{--gl-bg:color-mix(in srgb,var(--surface) 78%,transparent);--gl-bd:rgba(255,255,255,.55);--gl-hi:rgba(255,255,255,.65);--gl-sh:0 10px 30px -12px rgba(40,30,10,.35)}
 :root[data-glass="1"][data-theme="dark"]{--gl-bg:color-mix(in srgb,var(--surface) 74%,transparent);--gl-bd:rgba(255,255,255,.16);--gl-hi:rgba(255,255,255,.16);--gl-sh:0 12px 34px -12px rgba(0,0,0,.7)}
@@ -1943,7 +1955,7 @@ const QUOTES=[
   'Dari kampung ke kota, keluarga tetap pangkal cerita.'
 ];
 const WXS=[['cerah','Cerah'],['mendung','Mendung'],['hujan','Hujan']];
-const SKINS=[['laut','Biru Laut','linear-gradient(135deg,#0B3A8F,#38BDF8)'],['kampung','Hijau Kampung','linear-gradient(135deg,#2A7A63,#EDA82E)']];
+const SKINS=[['laut','Biru Laut','linear-gradient(135deg,#0B3A8F,#38BDF8)'],['kampung','Hijau Kampung','linear-gradient(135deg,#2A7A63,#EDA82E)'],['kartun','Kartun Ceria','linear-gradient(135deg,#FFC62E,#FF4D79,#7B4DFF)']];
 const BIGL=['Biasa','Besar','Lebih besar'];
 function applyBig(n){
   S.big=n>=0&&n<=2?n:0;
@@ -1999,6 +2011,7 @@ function closeSet(){
   if(S.setPrev&&S.setPrev.focus)try{S.setPrev.focus({preventScroll:true});}catch(e){}
 }
 function applyGlass(on,save){
+  if(on&&document.documentElement.getAttribute('data-skin')==='kartun')on=false;
   if(on)document.documentElement.setAttribute('data-glass','1');else document.documentElement.removeAttribute('data-glass');
   if(save){try{localStorage.setItem('kk-glass',on?'1':'0');}catch(e){}}
 }
@@ -2035,6 +2048,7 @@ function applySkin(k){
   if(k==='senja'||k==='ros')k='kampung';
   r.setAttribute('data-skin',SKINS.some(x=>x[0]===k)?k:'kampung');
   S.skin=SKINS.some(x=>x[0]===k)?k:'kampung';
+  if(k==='kartun')r.removeAttribute('data-glass');else{let g=true;try{g=localStorage.getItem('kk-glass')!=='0';}catch(e){}if(g)r.setAttribute('data-glass','1');}
   if(typeof renderSet==='function')renderSet();
 }
 const VIEWS=['utama','galeri','jelajah','peta','keluarga'];
@@ -3237,12 +3251,27 @@ const MTD=[
 {t:'Doa Rabitah',ar:'اللَّهُمَّ إِنَّكَ تَعْلَمُ أَنَّ هَذِهِ الْقُلُوبَ قَدِ اجْتَمَعَتْ عَلَىٰ مَحَبَّتِكَ وَالْتَقَتْ عَلَىٰ طَاعَتِكَ وَتَوَحَّدَتْ عَلَىٰ دَعْوَتِكَ وَتَعَاهَدَتْ عَلَىٰ نُصْرَةِ شَرِيعَتِكَ فَوَثِّقِ اللَّهُمَّ رَابِطَتَهَا وَأَدِمْ وُدَّهَا وَاهْدِهَا سُبُلَهَا وَامْلَأْهَا بِنُورِكَ الَّذِي لَا يَخْبُو وَاشْرَحْ صُدُورَهَا بِفَيْضِ الْإِيمَانِ بِكَ وَجَمِيلِ التَّوَكُّلِ عَلَيْكَ وَأَحْيِهَا بِمَعْرِفَتِكَ وَأَمِتْهَا عَلَى الشَّهَادَةِ فِي سَبِيلِكَ إِنَّكَ نِعْمَ الْمَوْلَىٰ وَنِعْمَ النَّصِيرُ وَصَلَّى اللَّهُمَّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ وَعَلَىٰ آلِهِ وَصَحْبِهِ وَسَلِّمْ آمِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',ms:'Ya Allah, Engkau mengetahui bahawa hati-hati ini telah berkumpul kerana kasih kepada-Mu, bertemu untuk mentaati-Mu, bersatu memikul dakwah-Mu dan berjanji setia untuk menolong syariat-Mu. Maka eratkanlah ikatannya, kekalkan kasih sayangnya, tunjukkan jalan-jalannya, penuhkan dengan cahaya-Mu yang tidak pernah malap, lapangkan dadanya dengan limpahan iman kepada-Mu dan tawakal yang indah kepada-Mu, hidupkan dengan makrifah kepada-Mu, dan matikan dalam keadaan syahid di jalan-Mu. Sesungguhnya Engkaulah sebaik-baik Pelindung dan sebaik-baik Penolong. Ya Allah, limpahkanlah selawat dan salam ke atas junjungan kami Muhammad, keluarga dan sahabatnya. Amin, dan segala puji bagi Allah, Tuhan sekalian alam.'}
 ];
 
+const DKD=[
+{t:'Bangun tidur',ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',ms:'Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami akan dibangkitkan.'},
+{t:'Sebelum makan',ar:'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ بِسْمِ اللَّهِ',ms:'Ya Allah, berkatilah rezeki yang Engkau berikan kepada kami dan peliharalah kami daripada azab neraka. Dengan nama Allah.'},
+{t:'Selepas makan',ar:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ',ms:'Segala puji bagi Allah yang memberi kami makan dan minum serta menjadikan kami orang Islam.'},
+{t:'Masuk tandas',ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ',ms:'Ya Allah, aku berlindung kepada-Mu daripada syaitan lelaki dan syaitan perempuan.'},
+{t:'Keluar tandas',ar:'غُفْرَانَكَ',ms:'Aku memohon keampunan-Mu.'},
+{t:'Keluar rumah',ar:'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',ms:'Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan melainkan dengan pertolongan Allah.'},
+{t:'Naik kenderaan',ar:'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ',ms:'Maha Suci Allah yang menundukkan kenderaan ini untuk kami, sedangkan kami tidak mampu menguasainya. Dan sesungguhnya kepada Tuhan kami, kami akan kembali.'},
+{t:'Untuk ibu bapa',ar:'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',ms:'Ya Tuhanku, ampunilah aku dan kedua ibu bapaku, dan kasihanilah mereka sebagaimana mereka mendidik aku semasa kecil.'},
+{t:'Menuntut ilmu',ar:'رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا',ms:'Ya Tuhanku, tambahkanlah ilmuku dan kurniakanlah aku kefahaman.'},
+{t:'Sebelum tidur',ar:'بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ',ms:'Dengan nama-Mu, ya Allah, aku hidup dan dengan nama-Mu aku mati.'}
+];
+function kdStars(){try{const a=JSON.parse(localStorage.getItem('kk-kds')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function kdTile(){const n=kdStars().length;return '<button type="button" class="jt" data-act="kd-open"><span class="jt-i emo" aria-hidden="true">🌟</span><span class="jt-t"><b>Doa Anak-anak</b><span>Hafal doa harian, kumpul bintang'+(n?' · ⭐ '+n+'/'+DKD.length:'')+'</span></span></button>';}
+
 /* ---------- Al-Ma'thurat Sughra ---------- */
 const MTF=[['KFGQPC Madinah','\'KFGQPC Hafs\',\'Amiri Quran\',\'Noto Naskh Arabic\',\'Geeza Pro\',serif'],['Amiri Quran','\'Amiri Quran\',\'Noto Naskh Arabic\',\'Geeza Pro\',serif'],['Scheherazade New','\'Scheherazade New\',\'Noto Naskh Arabic\',\'Geeza Pro\',serif'],['Naskh','\'Noto Naskh Arabic\',\'Geeza Pro\',serif']];
 let MTS_ff=0;try{MTS_ff=+localStorage.getItem('kk-mff')||0;}catch(e){}
-const MTS={pet:false,i:0,ff:MTS_ff%4,fs:+(()=>{try{return localStorage.getItem('kk-mfs')||26;}catch(e){return 26;}})(),c:{}};
+const MTS={kids:false,pet:false,i:0,ff:MTS_ff%4,fs:+(()=>{try{return localStorage.getItem('kk-mfs')||26;}catch(e){return 26;}})(),c:{}};
 function mthPet(){return new Date().getHours()>=15;}
-function mthList(){return MTD.filter(x=>!(x.k==='m'&&!MTS.pet));}
+function mthList(){if(MTS.kids)return DKD;return MTD.filter(x=>!(x.k==='m'&&!MTS.pet));}
 function mthSub(s){return s.replace(/\{([^|}]*)\|([^}]*)\}/g,(m,a,b)=>MTS.pet?b:a);}
 function mthCard(){
   if(hmOff('mth'))return '';
@@ -3252,25 +3281,27 @@ function mthCard(){
 function mthPaint(){
   const b=document.getElementById('mth-b');if(!b)return;
   const L=mthList();if(MTS.i>=L.length)MTS.i=L.length-1;if(MTS.i<0)MTS.i=0;
-  const x=L[MTS.i],n=x.n||0,k=x.t+MTS.pet,c=MTS.c[k]||0;
-  b.innerHTML='<div class="mth-top"><button type="button" class="chip'+(MTS.pet?'':' pri')+'" data-p="0">Pagi</button><button type="button" class="chip'+(MTS.pet?' pri':'')+'" data-p="1">Petang</button><span class="mth-pg">'+(MTS.i+1)+' / '+L.length+'</span><button type="button" class="chip" data-g="1" aria-label="Tukar gaya tulisan">أب</button><button type="button" class="chip" data-f="-1" aria-label="Kecilkan">A−</button><button type="button" class="chip" data-f="1" aria-label="Besarkan">A+</button></div>'
+  const x=L[MTS.i],n=x.n||0,k=x.t+MTS.pet,c=MTS.c[k]||0,ks=MTS.kids?kdStars():[],got=ks.indexOf(x.t)>=0;
+  b.innerHTML='<div class="mth-top">'+(MTS.kids?'<span class="chip pri" style="pointer-events:none">⭐ '+ks.length+' / '+DKD.length+'</span>':'<button type="button" class="chip'+(MTS.pet?'':' pri')+'" data-p="0">Pagi</button><button type="button" class="chip'+(MTS.pet?' pri':'')+'" data-p="1">Petang</button>')+'<span class="mth-pg">'+(MTS.i+1)+' / '+L.length+'</span><button type="button" class="chip" data-g="1" aria-label="Tukar gaya tulisan">أب</button><button type="button" class="chip" data-f="-1" aria-label="Kecilkan">A−</button><button type="button" class="chip" data-f="1" aria-label="Besarkan">A+</button></div>'
   +'<div class="mth-sc"><div class="mth-t">'+esc(x.t)+'</div><div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+esc(mthSub(x.ar))+'</div><div class="mth-ms">'+esc(mthSub(x.ms))+'</div></div>'
-  +(n?'<button type="button" class="mth-cnt" data-c="1">Baca '+n+'× · Tekan untuk kira: <b>'+c+'</b> / '+n+(c>=n?' ✓':'')+'</button>':'')
+  +(MTS.kids?'<button type="button" class="mth-cnt" data-k="1">'+(got?'⭐ Dah dapat bintang! Tekan untuk batal':'Dah hafal? Tekan untuk dapat ⭐')+'</button>':'')
+  +(!MTS.kids&&n?'<button type="button" class="mth-cnt" data-c="1">Baca '+n+'× · Tekan untuk kira: <b>'+c+'</b> / '+n+(c>=n?' ✓':'')+'</button>':'')
   +'<div class="mth-nav"><button type="button" class="chip" data-n="-1"'+(MTS.i?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1"'+(MTS.i<L.length-1?'':' disabled')+'>Seterusnya ›</button></div>'
-  +'<div class="mth-cr">Teks Arab disalin daripada buku Al-Ma’thurat JAKIM; terjemahan ringkas. Rujuk buku asal untuk kepastian.</div>';
+  +'<div class="mth-cr">'+(MTS.kids?'Baca perlahan-lahan bersama ibu atau ayah. Rujuk guru atau buku doa untuk sebutan yang betul.':'Teks Arab disalin daripada buku Al-Ma’thurat JAKIM; terjemahan ringkas. Rujuk buku asal untuk kepastian.')+'</div>';
   const s=b.querySelector('.mth-sc');if(s)s.scrollTop=0;
 }
-function mthOpen(){
+function mthOpen(kids){
   if(document.getElementById('mth'))return;
-  MTS.pet=mthPet();MTS.i=0;MTS.c={};
+  MTS.kids=kids===true;MTS.pet=mthPet();MTS.i=0;MTS.c={};
   const o=document.createElement('div');o.id='mth';o.className='ucw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Al-Ma’thurat');
-  o.innerHTML='<div class="ucb mth-box"><div class="ls-h"><h2><svg class="i" aria-hidden="true"><use href="#i-moon"></use></svg> Al-Ma’thurat Sughra</h2><button type="button" class="chip" data-x="1" aria-label="Tutup">Tutup</button></div><div id="mth-b"></div></div>';
+  o.innerHTML='<div class="ucb mth-box"><div class="ls-h"><h2><svg class="i" aria-hidden="true"><use href="#i-moon"></use></svg> '+(MTS.kids?'Doa Anak-anak':'Al-Ma’thurat Sughra')+'</h2><button type="button" class="chip" data-x="1" aria-label="Tutup">Tutup</button></div><div id="mth-b"></div></div>';
   document.body.appendChild(o);mthPaint();
   o.addEventListener('click',e=>{
     const t=e.target.closest('button');
     if(!t){if(e.target===o)o.remove();return;}
     if(t.dataset.x)o.remove();
     else if(t.dataset.p!==undefined){MTS.pet=t.dataset.p==='1';MTS.i=0;mthPaint();}
+    else if(t.dataset.k){const L=mthList(),nm=L[MTS.i].t,a=kdStars(),j=a.indexOf(nm);if(j>=0)a.splice(j,1);else{a.push(nm);try{navigator.vibrate&&navigator.vibrate(20);}catch(_){}toast('Hebat! ⭐ '+a.length+' bintang');}try{localStorage.setItem('kk-kds',JSON.stringify(a));}catch(_){}mthPaint();}
     else if(t.dataset.n){MTS.i+=+t.dataset.n;mthPaint();}
     else if(t.dataset.g){MTS.ff=(MTS.ff+1)%4;try{localStorage.setItem('kk-mff',MTS.ff);}catch(_){}toast('Gaya: '+MTF[MTS.ff][0]);mthPaint();}
     else if(t.dataset.f){MTS.fs=Math.max(18,Math.min(48,MTS.fs+(+t.dataset.f)*4));try{localStorage.setItem('kk-mfs',MTS.fs);}catch(_){}mthPaint();}
@@ -5187,7 +5218,7 @@ function keluargaHtml(){
   let h=lokasiHtml();
   h+=calHtml()+bdHtml();
   h+=kfHtml();
-  h+=sec('Ruang Keluarga')+'<div class="jts jgrid">'+capTile()+trTile()+bbTile()+statTile()+dkTile()+lsTile()+lkTile()+'<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('download')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button></div>';
+  h+=sec('Ruang Keluarga')+'<div class="jts jgrid">'+capTile()+trTile()+bbTile()+statTile()+dkTile()+lsTile()+kdTile()+lkTile()+'<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('download')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button></div>';
   {const bk=backupBanner();if(bk)h+=sec('Simpanan Selamat')+bk;}
   return h;
 }
@@ -6134,6 +6165,7 @@ document.addEventListener('click',e=>{
   else if(a==='uc-open'){ucOpen(+v);}
   else if(a==='ls-open'){lsOpen();}
   else if(a==='mth-open'){mthOpen();}
+  else if(a==='kd-open'){mthOpen(true);}
   else if(a==='lk-open'){lkOpen();}
   else if(a==='hm-tg'){hmToggle(v);}
   else if(a==='kf-next'){S.kfN++;S.kfShow=false;render();}
