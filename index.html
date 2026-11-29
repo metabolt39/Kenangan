@@ -944,6 +944,33 @@ button.ntl{cursor:pointer}
 :root[data-skin="kartun-kelabu"]{--bg:#ECEFF3;--surface:#FFFFFF;--surface-2:#D5DAE2;--ink:#1F2530;--ink-2:#5B6575;--line:#1F2530;--ol:#1F2530;--accent:#4A5568;--accent-ink:#FFFFFF;--accent-soft:#DDE2EA;--gold:#FFC62E;--gold-ink:#5A4300;--shadow:4px 4px 0 #1F2530}
 :root[data-skin="kartun-kelabu"][data-theme="dark"]{--bg:#14171C;--surface:#20252D;--surface-2:#2E353F;--ink:#ECEFF3;--ink-2:#AEB7C4;--line:#8E99AA;--ol:#8E99AA;--accent:#AAB4C3;--accent-ink:#14171C;--accent-soft:#2E353F;--gold:#FFD54A;--gold-ink:#FFD54A;--shadow:4px 4px 0 #8E99AA;--scrim:rgba(0,0,0,.65)}
 @media (prefers-color-scheme: dark){:root[data-skin="kartun-kelabu"]:not([data-theme="light"]){--bg:#14171C;--surface:#20252D;--surface-2:#2E353F;--ink:#ECEFF3;--ink-2:#AEB7C4;--line:#8E99AA;--ol:#8E99AA;--accent:#AAB4C3;--accent-ink:#14171C;--accent-soft:#2E353F;--gold:#FFD54A;--gold-ink:#FFD54A;--shadow:4px 4px 0 #8E99AA;--scrim:rgba(0,0,0,.65)}}
+/* ===== Bajet bulanan ===== */
+.bj-box{max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.bj-mo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}
+.bj-mo b{font-size:17px}
+.bj-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.bj-sum>div{background:var(--surface-2);border-radius:14px;padding:9px 10px;min-width:0}
+.bj-sum small{display:block;font-size:11px;opacity:.7}
+.bj-sum b{font-size:14px;overflow-wrap:anywhere}
+.bj-neg b{color:var(--coral)}.bj-pos b{color:var(--teal)}
+.bj-pg{height:10px;border-radius:10px;background:var(--surface-2);overflow:hidden}
+.bj-pg i{display:block;height:100%;background:var(--teal);border-radius:10px}
+.bj-pl{font-size:12px;opacity:.75;margin:6px 0 4px}
+.bj-h{font-size:14px;margin:14px 0 6px}
+.bj-r{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.bj-ck{flex:0 0 28px;width:28px;height:28px;border-radius:9px;border:2px solid var(--ink-2);background:transparent;color:var(--accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
+.bj-ok .bj-ck{background:var(--teal);border-color:var(--teal)}
+.bj-in{border-color:var(--teal);color:var(--teal)}
+.bj-i{font-size:20px}
+.bj-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.bj-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bj-t small{font-size:11px;opacity:.7}
+.bj-ok .bj-t b{text-decoration:line-through;opacity:.6}
+.bj-am{font-weight:700;font-size:14px;white-space:nowrap}
+.bj-e{background:none;border:0;padding:6px;color:inherit;opacity:.7}
+.bj-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:14px 0 6px}
+.bj-f .w{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:11px 12px;font-size:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.bj-em{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 /* ===== Kaca cecair (pilihan dalam Tetapan) ===== */
 :root[data-glass="1"]{--gl-bg:color-mix(in srgb,var(--surface) 78%,transparent);--gl-bd:rgba(255,255,255,.55);--gl-hi:rgba(255,255,255,.65);--gl-sh:0 10px 30px -12px rgba(40,30,10,.35)}
 :root[data-glass="1"][data-theme="dark"]{--gl-bg:color-mix(in srgb,var(--surface) 74%,transparent);--gl-bd:rgba(255,255,255,.16);--gl-hi:rgba(255,255,255,.16);--gl-sh:0 12px 34px -12px rgba(0,0,0,.7)}
@@ -3276,6 +3303,84 @@ const DKD=[
 function kdStars(){try{const a=JSON.parse(localStorage.getItem('kk-kds')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
 function kdTile(){const n=kdStars().length;return '<button type="button" class="jt" data-act="kd-open"><span class="jt-i emo" aria-hidden="true">🌟</span><span class="jt-t"><b>Doa Anak-anak</b><span>Hafal doa harian, kumpul bintang'+(n?' · ⭐ '+n+'/'+DKD.length:'')+'</span></span></button>';}
 
+/* ---------- Bajet komitmen bulanan keluarga ---------- */
+const BJC=['🏠','💡','🚗','📱','🎓','🍚','💊','🕌','🛒','💳','📦','💰'];
+const BJMN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const BJS={ym:'',mode:'',sel:'',emo:'💳',type:'out',del:false};
+function bjYm(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function bjShift(ym,n){const a=ym.split('-').map(Number);return bjYm(new Date(a[0],a[1]-1+n,1));}
+function bjRM(v){return 'RM '+(Math.round((+v||0)*100)/100).toFixed(2).replace(/\.00$/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function bjAll(){return Array.isArray(S.bj)?S.bj:[];}
+function bjSum(a){return a.reduce((t,x)=>t+(+x.amt||0),0);}
+function bjTile(){
+  const o=bjAll().filter(x=>x.type==='out'),n=o.length;
+  return '<button type="button" class="jt" data-act="bj-open"><span class="jt-i emo" aria-hidden="true">💰</span><span class="jt-t"><b>Bajet Bulanan</b><span>'+(n?n+' komitmen · '+bjRM(bjSum(o))+' sebulan':'Komitmen dan baki keluarga')+'</span></span></button>';
+}
+function bjForm(b){
+  const ed=BJS.mode==='edit'?bjAll().find(x=>x.id===BJS.sel):null;
+  if(BJS.mode==='edit'&&!ed){BJS.mode='';return bjPaint();}
+  const isIn=BJS.type==='in';
+  b.innerHTML='<div class="bj-f"><h3>'+(ed?'Ubah':'Tambah')+(isIn?' pendapatan':' komitmen')+'</h3>'
+  +'<input id="bj-n" class="w" type="text" maxlength="40" placeholder="'+(isIn?'cth. Gaji ayah':'cth. Bayaran rumah, Astro, Sekolah')+'" aria-label="Nama" autocomplete="off" value="'+esc(ed?ed.name:'')+'">'
+  +'<input id="bj-a" class="w" type="text" inputmode="decimal" placeholder="Jumlah sebulan (RM)" aria-label="Jumlah" autocomplete="off" value="'+esc(ed?String(ed.amt):'')+'">'
+  +(isIn?'':'<input id="bj-d" class="w" type="number" inputmode="numeric" min="0" max="31" placeholder="Tarikh bayar setiap bulan (1-31, boleh kosong)" aria-label="Tarikh bayar" value="'+(ed&&ed.day?ed.day:'')+'">')
+  +'<div class="bj-em" role="group" aria-label="Ikon">'+BJC.map(e=>'<button type="button" class="chip'+(e===BJS.emo?' pri':'')+'" data-o="'+e+'" aria-pressed="'+(e===BJS.emo)+'">'+e+'</button>').join('')+'</div>'
+  +'<div class="bj-row">'+(ed?(BJS.del?'<button type="button" class="chip" data-dy="1">Ya, padam</button>':'<button type="button" class="chip" data-da="1">Padam</button>'):'')+'<button type="button" class="chip" data-c="1">Batal</button><button type="button" class="chip pri" data-s="1">Simpan</button></div></div>';
+}
+function bjPaint(){
+  const b=document.getElementById('bj-b');if(!b)return;
+  if(BJS.mode)return bjForm(b);
+  const ym=BJS.ym,L=bjAll(),ins=L.filter(x=>x.type==='in'),outs=L.filter(x=>x.type==='out').sort((a,c)=>(a.day||99)-(c.day||99)||a.at-c.at);
+  const inT=bjSum(ins),outT=bjSum(outs),paidT=bjSum(outs.filter(x=>x.paid[ym])),bal=inT-outT;
+  const cur=ym===bjYm(),td=new Date().getDate(),mm=ym.split('-');
+  const row=x=>{const p=!!x.paid[ym],late=cur&&!p&&x.day&&x.day<td;
+    return '<div class="bj-r'+(p?' bj-ok':'')+'"><button type="button" class="bj-ck" data-p="'+esc(x.id)+'" aria-pressed="'+p+'" aria-label="Tanda dah bayar '+esc(x.name)+'">'+(p?'✓':'')+'</button><span class="bj-i" aria-hidden="true">'+esc(x.emo)+'</span><span class="bj-t"><b>'+esc(x.name)+'</b><small>'+(x.day?'Hari ke-'+x.day+' setiap bulan':'Setiap bulan')+(p?' · Dah bayar':(late?' · Lewat':''))+'</small></span><span class="bj-am">'+bjRM(x.amt)+'</span><button type="button" class="bj-e" data-e="'+esc(x.id)+'" aria-label="Ubah '+esc(x.name)+'"><svg class="i" aria-hidden="true"><use href="#i-edit"></use></svg></button></div>';};
+  const rin=x=>'<div class="bj-r"><span class="bj-ck bj-in" aria-hidden="true">+</span><span class="bj-i" aria-hidden="true">'+esc(x.emo)+'</span><span class="bj-t"><b>'+esc(x.name)+'</b><small>Setiap bulan</small></span><span class="bj-am">'+bjRM(x.amt)+'</span><button type="button" class="bj-e" data-e="'+esc(x.id)+'" aria-label="Ubah '+esc(x.name)+'"><svg class="i" aria-hidden="true"><use href="#i-edit"></use></svg></button></div>';
+  b.innerHTML='<div class="bj-mo"><button type="button" class="chip" data-m="-1" aria-label="Bulan sebelum">‹</button><b>'+BJMN[+mm[1]-1]+' '+mm[0]+'</b><button type="button" class="chip" data-m="1" aria-label="Bulan seterusnya">›</button></div>'
+  +'<div class="bj-sum"><div><small>Pendapatan</small><b>'+bjRM(inT)+'</b></div><div><small>Komitmen</small><b>'+bjRM(outT)+'</b></div><div class="'+(bal<0?'bj-neg':'bj-pos')+'"><small>Baki</small><b>'+(bal<0?'−':'')+bjRM(Math.abs(bal))+'</b></div></div>'
+  +(outs.length?'<div class="bj-pg" role="img" aria-label="Dah bayar '+bjRM(paidT)+' daripada '+bjRM(outT)+'"><i style="width:'+Math.min(100,outT?Math.round(paidT/outT*100):0)+'%"></i></div><p class="bj-pl">Dah bayar '+bjRM(paidT)+' daripada '+bjRM(outT)+' · baki belum bayar '+bjRM(outT-paidT)+'</p>':'')
+  +'<h3 class="bj-h">Komitmen</h3>'+(outs.length?outs.map(row).join(''):'<p class="hint">Belum ada komitmen. Tambah bayaran bulanan seperti rumah, kereta, bil, sekolah.</p>')
+  +'<h3 class="bj-h">Pendapatan</h3>'+(ins.length?ins.map(rin).join(''):'<p class="hint">Belum ada pendapatan. Tambah supaya baki dapat dikira.</p>')
+  +'<div class="bj-row"><button type="button" class="chip pri" data-a="out">+ Komitmen</button><button type="button" class="chip" data-a="in">+ Pendapatan</button></div>'
+  +'<p class="hint">Semua ahli keluarga yang log masuk boleh melihat dan mengubah bahagian ini.</p>';
+}
+async function bjSave(o){
+  const n=(document.getElementById('bj-n').value||'').trim().slice(0,40),av=parseFloat(String(document.getElementById('bj-a').value||'').replace(/,/g,'.').replace(/[^0-9.]/g,''));
+  const de=document.getElementById('bj-d'),d=de?Math.max(0,Math.min(31,parseInt(de.value,10)||0)):0;
+  if(!n){toast('Isi nama dahulu.');return;}
+  if(!(av>0)||av>10000000){toast('Isi jumlah yang betul, cth. 350 atau 89.90');return;}
+  try{
+    const ed=BJS.mode==='edit'?bjAll().find(x=>x.id===BJS.sel):null;
+    const rec={kind:'bajet',type:BJS.type,name:n,amt:Math.round(av*100)/100,day:d,emo:BJS.emo,paid:ed?ed.paid:{},by:S.myId||'',at:ed?ed.at:Date.now()};
+    if(ed)await S.db.doc('tree/'+ed.id).set(rec);else await S.db.collection('tree').add(rec);
+    BJS.mode='';BJS.del=false;bjPaint();toast('Disimpan.');
+  }catch(e){toast('Tak dapat simpan. Cuba lagi sebentar.');}
+}
+function bjOpen(){
+  if(document.getElementById('bjm'))return;
+  BJS.ym=bjYm();BJS.mode='';BJS.del=false;
+  const o=document.createElement('div');o.id='bjm';o.className='ucw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Bajet bulanan keluarga');
+  o.innerHTML='<div class="ucb bj-box"><div class="ls-h"><h2>💰 Bajet Bulanan</h2><button type="button" class="chip" data-x="1" aria-label="Tutup">Tutup</button></div><div id="bj-b"></div></div>';
+  document.body.appendChild(o);bjPaint();
+  o.addEventListener('click',async e=>{
+    const t=e.target.closest('button');
+    if(!t){if(e.target===o&&!BJS.mode)o.remove();return;}
+    const d=t.dataset;
+    if(d.x)o.remove();
+    else if(d.m){BJS.ym=bjShift(BJS.ym,+d.m);bjPaint();}
+    else if(d.a){BJS.mode='add';BJS.type=d.a;BJS.emo=d.a==='in'?'💰':'💳';BJS.sel='';BJS.del=false;bjPaint();}
+    else if(d.e){const x=bjAll().find(z=>z.id===d.e);if(x){BJS.mode='edit';BJS.sel=x.id;BJS.type=x.type;BJS.emo=x.emo;BJS.del=false;bjPaint();}}
+    else if(d.o){const n=document.getElementById('bj-n'),a=document.getElementById('bj-a'),dd=document.getElementById('bj-d'),sv=[n.value,a.value,dd?dd.value:''];BJS.emo=d.o;bjPaint();document.getElementById('bj-n').value=sv[0];document.getElementById('bj-a').value=sv[1];const d2=document.getElementById('bj-d');if(d2)d2.value=sv[2];}
+    else if(d.c){BJS.mode='';BJS.del=false;bjPaint();}
+    else if(d.s)bjSave();
+    else if(d.da){BJS.del=true;const r=t.parentNode;t.outerHTML='<button type="button" class="chip" data-dy="1">Ya, padam</button>';}
+    else if(d.dy){try{await S.db.doc('tree/'+BJS.sel).delete();BJS.mode='';BJS.del=false;bjPaint();toast('Dipadam.');}catch(x){toast('Tak dapat padam. Cuba lagi.');}}
+    else if(d.p){const x=bjAll().find(z=>z.id===d.p);if(!x)return;const pd=Object.assign({},x.paid);if(pd[BJS.ym])delete pd[BJS.ym];else pd[BJS.ym]=1;
+      try{navigator.vibrate&&navigator.vibrate(15);}catch(_){}
+      try{await S.db.doc('tree/'+x.id).update({paid:pd});}catch(err){toast('Tak dapat kemas kini. Cuba lagi.');}}
+  });
+}
+
 /* ---------- Al-Ma'thurat Sughra ---------- */
 const MTF=[['KFGQPC Madinah','\'KFGQPC Hafs\',\'Amiri Quran\',\'Noto Naskh Arabic\',\'Geeza Pro\',serif'],['Amiri Quran','\'Amiri Quran\',\'Noto Naskh Arabic\',\'Geeza Pro\',serif'],['Scheherazade New','\'Scheherazade New\',\'Noto Naskh Arabic\',\'Geeza Pro\',serif'],['Naskh','\'Noto Naskh Arabic\',\'Geeza Pro\',serif']];
 let MTS_ff=0;try{MTS_ff=+localStorage.getItem('kk-mff')||0;}catch(e){}
@@ -5228,7 +5333,7 @@ function keluargaHtml(){
   let h=lokasiHtml();
   h+=calHtml()+bdHtml();
   h+=kfHtml();
-  h+=sec('Ruang Keluarga')+'<div class="jts jgrid">'+capTile()+trTile()+bbTile()+statTile()+dkTile()+lsTile()+kdTile()+lkTile()+'<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('download')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button></div>';
+  h+=sec('Ruang Keluarga')+'<div class="jts jgrid">'+capTile()+trTile()+bbTile()+statTile()+dkTile()+lsTile()+kdTile()+bjTile()+lkTile()+'<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('download')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button></div>';
   {const bk=backupBanner();if(bk)h+=sec('Simpanan Selamat')+bk;}
   return h;
 }
@@ -6176,6 +6281,7 @@ document.addEventListener('click',e=>{
   else if(a==='ls-open'){lsOpen();}
   else if(a==='mth-open'){mthOpen();}
   else if(a==='kd-open'){mthOpen(true);}
+  else if(a==='bj-open'){bjOpen();}
   else if(a==='lk-open'){lkOpen();}
   else if(a==='hm-tg'){hmToggle(v);}
   else if(a==='kf-next'){S.kfN++;S.kfShow=false;render();}
@@ -6484,7 +6590,7 @@ async function init(){
   S.db.collection('capsules').onSnapshot(snap=>{S.caps=snap.docs.map(d=>normCap(d.id,d.data()||{})).filter(c=>c.openOn);render();if(!$('cap').hidden)renderCap();},()=>{});
   S.db.collection('cal').onSnapshot(snap=>{S.cal=snap.docs.map(d=>normCal(d.id,d.data()||{})).filter(c=>c.title&&c.date);render();if(!$('cal').hidden)renderCal();if(!snap.metadata.fromCache&&!NT.calOk){NT.calOk=true;calRemind();}},()=>{});
   S.db.collection('locs').onSnapshot(locSnap,()=>{});
-  S.db.collection('tree').onSnapshot(snap=>{const dd=snap.docs.map(d=>({id:d.id,v:d.data()||{}}));S.tree=dd.filter(x=>!x.v.kind).map(x=>normTr(x.id,x.v)).filter(p=>p.name);S.grow=dd.filter(x=>x.v.kind==='grow').map(x=>normGr(x.id,x.v));S.docs=dd.filter(x=>x.v.kind==='doc'&&x.v.url).map(x=>({id:x.id,title:String(x.v.title||'').slice(0,60),url:String(x.v.url||''),emo:String(x.v.emo||'📁').slice(0,4),at:+x.v.at||0})).sort((a,b)=>a.at-b.at);if(!$('dk').hidden&&!S.dkMode)renderDk();if(S.tab==='keluarga')render();if(!$('bb').hidden&&!S.bbMode)renderBb();if(S.trSel&&!S.tree.some(p=>p.id===S.trSel))S.trSel='';if(!$('tr').hidden&&!S.trMode)renderTr();render();},()=>{});
+  S.db.collection('tree').onSnapshot(snap=>{const dd=snap.docs.map(d=>({id:d.id,v:d.data()||{}}));S.tree=dd.filter(x=>!x.v.kind).map(x=>normTr(x.id,x.v)).filter(p=>p.name);S.grow=dd.filter(x=>x.v.kind==='grow').map(x=>normGr(x.id,x.v));S.docs=dd.filter(x=>x.v.kind==='doc'&&x.v.url).map(x=>({id:x.id,title:String(x.v.title||'').slice(0,60),url:String(x.v.url||''),emo:String(x.v.emo||'📁').slice(0,4),at:+x.v.at||0})).sort((a,b)=>a.at-b.at);S.bj=dd.filter(x=>x.v.kind==='bajet').map(x=>({id:x.id,type:x.v.type==='in'?'in':'out',name:String(x.v.name||'').slice(0,40),amt:+x.v.amt||0,day:+x.v.day||0,emo:String(x.v.emo||'💳').slice(0,4),paid:(x.v.paid&&typeof x.v.paid==='object')?x.v.paid:{},at:+x.v.at||0}));if(document.getElementById('bjm')&&!BJS.mode)bjPaint();if(!$('dk').hidden&&!S.dkMode)renderDk();if(S.tab==='keluarga')render();if(!$('bb').hidden&&!S.bbMode)renderBb();if(S.trSel&&!S.tree.some(p=>p.id===S.trSel))S.trSel='';if(!$('tr').hidden&&!S.trMode)renderTr();render();},()=>{});
   S.db.collection('push').onSnapshot(sn=>{PUSHSUBS=sn.docs.map(d=>Object.assign({uid:d.id},d.data()||{}));},()=>{});
   if(ntOn())pushSubscribe();
   S.db.collection('albums').onSnapshot(snap=>{
