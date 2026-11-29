@@ -1619,6 +1619,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mth-ar{font-family:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Amiri",serif;direction:rtl;text-align:center;line-height:2.1;white-space:pre-line}
 .mth-notr .mth-ms{display:none}
 .mth-notr [data-f]{display:none}
+.mth-sc>*{flex-shrink:0}
 .mp{--mpf:22px;font-size:var(--mpf);line-height:1.95;padding:2px 0}
 .mp-l{display:flex;justify-content:space-between;white-space:nowrap;direction:rtl;gap:.15em}
 .mp-h{margin:4px 0 6px;padding:4px 8px;text-align:center;border:2px solid var(--line);border-radius:12px;color:var(--accent);font-size:1.1em}
@@ -3464,7 +3465,7 @@ function mthPaint(){
   const L=mthList();if(MTS.i>=L.length)MTS.i=L.length-1;if(MTS.i<0)MTS.i=0;
   const x=L[MTS.i],n=x.n||0,k=x.t+MTS.pet,c=MTS.c[k]||0,ks=MTS.kids?kdStars():[],got=ks.indexOf(x.t)>=0;
   b.innerHTML='<div class="mth-top">'+(MTS.sur?'':MTS.kids?'<span class="chip pri" style="pointer-events:none">⭐ '+ks.length+' / '+DKD.length+'</span>':'<button type="button" class="chip'+(MTS.pet?'':' pri')+'" data-p="0">Pagi</button><button type="button" class="chip'+(MTS.pet?' pri':'')+'" data-p="1">Petang</button>')+'<span class="mth-pg">'+(MTS.i+1)+' / '+L.length+'</span><button type="button" class="chip" data-g="1" aria-label="Tukar gaya tulisan">أب</button>'+(MTS.sur?'<button type="button" class="chip'+(MTS.tr?' pri':'')+'" data-tr="1" aria-pressed="'+MTS.tr+'">Terjemah</button>':'')+'<button type="button" class="chip" data-f="-1" aria-label="Kecilkan">A−</button><button type="button" class="chip" data-f="1" aria-label="Besarkan">A+</button></div>'
-  +'<div class="mth-sc"><div class="mth-t">'+esc(x.t)+'</div>'+(x.l&&!MTS.tr?mthMp(x):x.v?x.v.map(q=>'<div class="sv"><div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+esc(q[0])+'</div><div class="mth-ms">'+esc(q[1])+'</div></div>').join(''):'<div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+esc(mthSub(x.ar))+'</div><div class="mth-ms">'+esc(mthSub(x.ms))+'</div>')+'</div>'
+  +'<div class="mth-sc"><div class="mth-t">'+esc(x.t)+'</div>'+(x.l&&!MTS.tr?mthMp(x):x.v?x.v.map(q=>'<div class="sv"><div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+esc(mthAr(q[0]))+'</div><div class="mth-ms">'+esc(q[1])+'</div></div>').join(''):'<div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+esc(mthAr(mthSub(x.ar)))+'</div><div class="mth-ms">'+esc(mthSub(x.ms))+'</div>')+'</div>'
   +(MTS.sur?'':MTS.kids?'<button type="button" class="mth-cnt" data-k="1">'+(got?'⭐ Dah dapat bintang! Tekan untuk batal':'Dah hafal? Tekan untuk dapat ⭐')+'</button>':'')
   +(!MTS.kids&&!MTS.sur&&n?'<button type="button" class="mth-cnt" data-c="1">Baca '+n+'× · Tekan untuk kira: <b>'+c+'</b> / '+n+(c>=n?' ✓':'')+'</button>':'')
   +'<div class="mth-nav"><button type="button" class="chip" data-n="-1"'+(MTS.i?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1"'+(MTS.i<L.length-1?'':' disabled')+'>Seterusnya ›</button></div>'
@@ -3473,9 +3474,10 @@ function mthPaint(){
   mthFit();try{document.fonts&&document.fonts.ready.then(mthFit);}catch(e){}
   const s=b.querySelector('.mth-sc');if(s)s.scrollTop=0;
 }
+function mthAr(t){return MTS.ff===0?String(t).replace(/\u06df/g,'\u06e0'):t;}
 function mthMp(x){
   return '<div class="mp" style="font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+(x.h?'<div class="mp-h">سُورَةُ ٱلْمُلْكِ</div><div class="mp-b">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'')
-   +x.l.map(l=>'<div class="mp-l">'+l.map(w=>'<span class="'+(w.charAt(0)==='\ufd3f'?'mp-m':'mp-w')+'">'+esc(w)+'</span>').join('')+'</div>').join('')
+   +x.l.map(l=>'<div class="mp-l">'+l.map(w=>'<span class="'+(w.charAt(0)==='\ufd3f'?'mp-m':'mp-w')+'">'+esc(mthAr(w))+'</span>').join('')+'</div>').join('')
    +'<div class="mp-n">'+x.n+'</div></div>';
 }
 function mthFit(){
