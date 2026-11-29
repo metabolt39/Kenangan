@@ -3377,7 +3377,7 @@ function bjOpen(){
     else if(d.dy){try{await S.db.doc('tree/'+BJS.sel).delete();BJS.mode='';BJS.del=false;bjPaint();toast('Dipadam.');}catch(x){toast('Tak dapat padam. Cuba lagi.');}}
     else if(d.p){const x=bjAll().find(z=>z.id===d.p);if(!x)return;const pd=Object.assign({},x.paid);if(pd[BJS.ym])delete pd[BJS.ym];else pd[BJS.ym]=1;
       try{navigator.vibrate&&navigator.vibrate(15);}catch(_){}
-      try{await S.db.doc('tree/'+x.id).update({paid:pd});}catch(err){toast('Tak dapat kemas kini. Cuba lagi.');}}
+      try{await S.db.doc('tree/'+x.id).set({kind:'bajet',type:x.type,name:x.name,amt:x.amt,day:x.day,emo:x.emo,paid:pd,by:S.myId||'',at:x.at});}catch(err){toast('Tak dapat kemas kini ('+((err&&err.code)||'ralat')+'). Cuba lagi.');}}
   });
 }
 
