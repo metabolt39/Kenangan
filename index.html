@@ -1634,6 +1634,9 @@ body:has(#mth){overflow:hidden}
 .jlist{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .jlist .jt{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent!important;background-image:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:13px 14px;gap:14px;min-height:60px}
 .jlist .jt:first-child{border-top:0}
+.jlist .jt,.jlist .jt::before{box-shadow:none!important}
+.jlist .jt::before{display:none}
+.jwrap{padding-bottom:84px}
 .jlist .jt-i{width:30px;height:30px;border-radius:0;background:none;color:var(--accent);filter:none}
 .jlist .jt-i.emo .i{width:26px;height:26px}
 .jlist .jt-t span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
@@ -5489,7 +5492,7 @@ function keluargaHtml(){
     +jg('Anak-anak',lsTile()+lkTile()+bbTile())
     +jg('Urusan keluarga',bjTile()+dkTile()+capTile())
     +jg('Keluarga &amp; kenangan',trTile()+statTile())
-    +jg('','<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('gear')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button>')
+    +jg('Akaun','<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('gear')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button>')
     +'</div>';
   {const bk=backupBanner();if(bk)h+=sec('Simpanan Selamat')+bk;}
   return h;
