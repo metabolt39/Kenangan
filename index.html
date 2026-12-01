@@ -1628,6 +1628,22 @@ body:has(#mth){overflow:hidden}
 .mth-notr [data-f]{display:none}
 .mp-x{font-family:'Amiri Quran','Noto Naskh Arabic','Geeza Pro',serif}
 .mth-sc>*{flex-shrink:0}
+
+.jwrap{display:block}
+.jg-h{font:700 12px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:20px 4px 8px}
+.jlist{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.jlist .jt{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent!important;background-image:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:13px 14px;gap:14px;min-height:60px}
+.jlist .jt:first-child{border-top:0}
+.jlist .jt-i{width:30px;height:30px;border-radius:0;background:none;color:var(--accent);filter:none}
+.jlist .jt-i.emo .i{width:26px;height:26px}
+.jlist .jt-t span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.jlist .jt::after{content:'›';margin-left:auto;font-size:22px;color:var(--ink-2);line-height:1}
+.jlist .jt:active{background:var(--accent-soft)}
+:root[data-skin^="kartun"] .jlist{border:3px solid var(--ol);border-radius:22px;box-shadow:4px 5px 0 var(--ol)}
+:root[data-skin^="kartun"] .jlist .jt{border:0!important;border-top:2px solid var(--ol)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+:root[data-skin^="kartun"] .jlist .jt:first-child{border-top:0!important}
+:root[data-skin^="kartun"] .jlist .jt:active{transform:none}
+@media (min-width:900px){.jwrap{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}}
 .mp-flow{text-align:justify;text-align-last:center;line-height:2.2;padding:4px 2px;word-spacing:.05em}
 #mth:not(.mth-notr) [data-z]{display:none}
 #mth.mth-night .chip:not(.pri){background:#1a2220!important;background-image:none!important;color:#e6e0d0!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
@@ -1700,6 +1716,14 @@ body:has(#lk) .fab,body:has(#ls) .fab{display:none}
   <symbol id="i-waves" viewBox="0 0 24 24"><path d="M3 8c2.200-2 4.300-2 6 0s3.800 2 6 0 4-2 6 0M3 13c2.200-2 4.300-2 6 0s3.800 2 6 0 4-2 6 0M3 18c2.200-2 4.300-2 6 0s3.800 2 6 0 4-2 6 0"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 9-5 14-13 14M5 19c2-4 5-7 9-9"/></symbol>
   <symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V8l6-4v17M11 21V11l8 3v7M3.500 21h17M8 11h.01M8 15h.01M15 16.500h.01M15 19h.01"/></symbol>
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-7h14v7M7 14a5 5 0 0 1 10 0M12 9V6.500M10.500 5h3M10 21v-3.500a2 2 0 0 1 4 0V21"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.800 6.800 19.600l1-5.800L3.500 9.700l5.900-.8z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 8V6.500A1.500 1.500 0 0 1 5.500 5H17v3"/><rect x="3.500" y="8" width="17" height="11.500" rx="2.500"/><circle cx="16.500" cy="13.800" r="1.100"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M9.500 3.500h5M10.500 3.500v2.200M13.500 3.500v2.200M8.500 9a3.500 3.500 0 0 1 7 0v10a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2zM8.500 12.500h3M8.500 16h3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 7.500A1.500 1.500 0 0 1 5 6h4.200l2 2.200H19a1.500 1.500 0 0 1 1.500 1.500V17.500A1.500 1.500 0 0 1 19 19H5a1.500 1.500 0 0 1-1.500-1.500z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.500 9.500L12 5l9.500 4.500L12 14zM6.500 11.800V16c0 1.200 2.600 2.500 5.500 2.500s5.500-1.300 5.500-2.500v-4.200M21.500 9.500v5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.500"/><circle cx="6" cy="17.500" r="2.500"/><circle cx="18" cy="17.500" r="2.500"/><path d="M12 8.500v3.500M6 15V12h12v3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/></symbol>
   <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M4 20h16M6 20v-8M10 20v-8M14 20v-8M18 20v-8M3.500 12h17L12 5z"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.500-5h13L20 9M4 9v11h16V9M4 9c0 1.700 1.300 3 3 3s3-1.300 3-3c0 1.700 1.300 3 3 3s3-1.300 3-3M10 20v-5h4v5"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 4v4h4M4 13a8 8 0 0 0 14.500 3.500M20 20v-4h-4"/></symbol>
@@ -2849,7 +2873,7 @@ function closeCal(){$('cal').hidden=true;S.calDel='';if($('sheet').hidden&&$('lb
 function normTr(id,d){const sp=Array.isArray(d.sp)?d.sp.filter(x=>typeof x==='string'&&x):[];if(typeof d.sid==='string'&&d.sid&&sp.indexOf(d.sid)<0)sp.push(d.sid);return {id:id,name:str(d.name).trim().slice(0,40),g:d.g==='p'?'p':'l',born:str(d.born).trim().slice(0,4),dead:!!d.dead,died:str(d.died).trim().slice(0,4),fid:str(d.fid),mid:str(d.mid),sp:sp.slice(0,8),by:str(d.by),at:Number(d.at)||0};}
 function trTile(){
   const n=S.tree.length;
-  return '<button type="button" class="jt" data-act="tr-open"><span class="jt-i emo" aria-hidden="true">🌳</span><span class="jt-t"><b>Salasilah</b><span>'+(n?n+' insan':'Asal-usul keluarga')+'</span></span></button>';
+  return '<button type="button" class="jt" data-act="tr-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-tree"></use></svg></span><span class="jt-t"><b>Salasilah</b><span>'+(n?n+' insan':'Asal-usul keluarga')+'</span></span></button>';
 }
 const TRW=96,TRH=68,TRG=18,TRS=22,TRY=54,TRP=16;
 function trSpMap(T){
@@ -3101,7 +3125,7 @@ function lsOpen(){
     }
   });
 }
-function lsTile(){return '<button type="button" class="jt" data-act="ls-open"><span class="jt-i emo" aria-hidden="true">🎓</span><span class="jt-t"><b>Ruang Belajar</b><span>Latihan Pra hingga Tahun 6</span></span></button>';}
+function lsTile(){return '<button type="button" class="jt" data-act="ls-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-cap"></use></svg></span><span class="jt-t"><b>Ruang Belajar</b><span>Latihan Pra hingga Tahun 6</span></span></button>';}
 /* ---------- Ruang Lukis (melukis dan mewarna) ---------- */
 const LKC=['#222222','#e53935','#fb8c00','#fdd835','#43a047','#00897b','#1e88e5','#5e35b1','#d81b60','#8d6e63','#9e9e9e','#ffffff'];
 const LKT=[['🕌','Masjid'],['🏠','Rumah'],['🌸','Bunga'],['🐟','Ikan'],['🌳','Pokok'],['🐱','Kucing'],['🚗','Kereta'],['✈️','Kapal terbang'],['🦋','Rama-rama'],['🌙','Bulan bintang'],['ا','Alif'],['ب','Ba'],['ت','Ta'],['ج','Jim'],['✏️','Kosong']];
@@ -3240,7 +3264,7 @@ function lkOpen(){
     },'image/png');
   });
 }
-function lkTile(){return '<button type="button" class="jt" data-act="lk-open"><span class="jt-i emo" aria-hidden="true">🎨</span><span class="jt-t"><b>Ruang Lukis</b><span>Lukis dan mewarna</span></span></button>';}
+function lkTile(){return '<button type="button" class="jt" data-act="lk-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-palette"></use></svg></span><span class="jt-t"><b>Ruang Lukis</b><span>Lukis dan mewarna</span></span></button>';}
 /* ---------- Kad ucapan hari lahir ---------- */
 const UCAR=[['KFGQPC Madinah','KFGQPC Hafs'],['Amiri Quran','Amiri Quran'],['Scheherazade New','Scheherazade New'],['Naskh','Noto Naskh Arabic']];
 let UCF=0;try{UCF=(+localStorage.getItem('kk-uff')||0)%4;}catch(e){}
@@ -3353,7 +3377,7 @@ const DKD=[
 {t:'Sebelum tidur',ar:'بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ',ms:'Dengan nama-Mu, ya Allah, aku hidup dan dengan nama-Mu aku mati.'}
 ];
 function kdStars(){try{const a=JSON.parse(localStorage.getItem('kk-kds')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
-function kdTile(){const n=kdStars().length;return '<button type="button" class="jt" data-act="kd-open"><span class="jt-i emo" aria-hidden="true">🌟</span><span class="jt-t"><b>Doa Anak-anak</b><span>Hafal doa harian, kumpul bintang'+(n?' · ⭐ '+n+'/'+DKD.length:'')+'</span></span></button>';}
+function kdTile(){const n=kdStars().length;return '<button type="button" class="jt" data-act="kd-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-star"></use></svg></span><span class="jt-t"><b>Doa Anak-anak</b><span>Hafal doa harian, kumpul bintang'+(n?' · ⭐ '+n+'/'+DKD.length:'')+'</span></span></button>';}
 
 /* ---------- Bajet komitmen bulanan keluarga ---------- */
 const BJC=['🏠','💡','🚗','📱','🎓','🍚','💊','🕌','🛒','💳','📦','💰'];
@@ -3366,7 +3390,7 @@ function bjAll(){return Array.isArray(S.bj)?S.bj:[];}
 function bjSum(a){return a.reduce((t,x)=>t+(+x.amt||0),0);}
 function bjTile(){
   const o=bjAll().filter(x=>x.type==='out'),n=o.length;
-  return '<button type="button" class="jt" data-act="bj-open"><span class="jt-i emo" aria-hidden="true">💰</span><span class="jt-t"><b>Bajet Bulanan</b><span>'+(n?n+' komitmen · '+bjRM(bjSum(o))+' sebulan':'Komitmen dan baki keluarga')+'</span></span></button>';
+  return '<button type="button" class="jt" data-act="bj-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-wallet"></use></svg></span><span class="jt-t"><b>Bajet Bulanan</b><span>'+(n?n+' komitmen · '+bjRM(bjSum(o))+' sebulan':'Komitmen dan baki keluarga')+'</span></span></button>';
 }
 function bjForm(b){
   const ed=BJS.mode==='edit'?bjAll().find(x=>x.id===BJS.sel):null;
@@ -3443,7 +3467,7 @@ function usAll(){return Array.isArray(S.us)?S.us:[];}
 function usMine(d){return usAll().find(x=>x.d===d&&x.u===S.myId)||null;}
 function usTile(){
   const d=usKey(),m=usMine(d),t=usToday(),n=t.filter(k=>m&&m.done[k]).length;
-  return '<button type="button" class="jt" data-act="us-open"><span class="jt-i emo" aria-hidden="true">🕌</span><span class="jt-t"><b>Usrah Keluarga</b><span>Al-Mulk, Al-Kahfi, As-Sajdah, Yasin · hari ini '+n+'/'+t.length+'</span></span></button>';
+  return '<button type="button" class="jt" data-act="us-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-mosque"></use></svg></span><span class="jt-t"><b>Usrah Keluarga</b><span>Al-Mulk, Al-Kahfi, As-Sajdah, Yasin · hari ini '+n+'/'+t.length+'</span></span></button>';
 }
 function usPaint(){
   const b=document.getElementById('us-b');if(!b)return;
@@ -3649,7 +3673,7 @@ function kfHtml(){
 const DKE=['📁','🪪','📄','🏠','🚗','💊','💰','🕌','🎓','📸'];
 function dkTile(){
   const n=S.docs.length;
-  return '<button type="button" class="jt" data-act="dk-open"><span class="jt-i emo" aria-hidden="true">🗂️</span><span class="jt-t"><b>Dokumen</b><span>'+(n?n+' pautan Drive':'Pautan Google Drive')+'</span></span></button>';
+  return '<button type="button" class="jt" data-act="dk-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-folder"></use></svg></span><span class="jt-t"><b>Dokumen</b><span>'+(n?n+' pautan Drive':'Pautan Google Drive')+'</span></span></button>';
 }
 function dkHost(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}}
 function dkUrl(v){
@@ -3996,7 +4020,7 @@ async function trDelete(){
 function normGr(id,d){const f=v=>typeof v==='number'&&isFinite(v)&&v>0?v:null;return {id:id,baby:str(d.baby),on:validDate(d.on)?d.on:'',kg:f(d.kg),cm:f(d.cm),by:str(d.by),at:num(d.at)};}
 function bbTile(){
   const n=S.albums.filter(a=>a.born).length;
-  return '<button type="button" class="jt" data-act="bb-open"><span class="jt-i emo" aria-hidden="true">🍼</span><span class="jt-t"><b>Si Kecil</b><span>'+(n?'Tumbesaran bulanan':'Berat, tinggi, gambar')+'</span></span></button>';
+  return '<button type="button" class="jt" data-act="bb-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-bottle"></use></svg></span><span class="jt-t"><b>Si Kecil</b><span>'+(n?'Tumbesaran bulanan':'Berat, tinggi, gambar')+'</span></span></button>';
 }
 function bbMonths(born,on){
   const a=born.split('-').map(Number), b=on.split('-').map(Number);
@@ -4867,6 +4891,7 @@ function newBannerHtml(){
   const names=Array.from(new Set(nw.map(p=>nameOf(p.authorId)))).slice(0,3).join(', ');
   return '<div class="nbanner"><span>'+nw.length+' kenangan baharu daripada '+esc(names)+'</span><button type="button" class="btn sm'+(S.onlyNew?' ghost':'')+'" data-act="only-new">'+(S.onlyNew?'Papar semua':'Lihat')+'</button></div>';
 }
+function jg(t,h){return h?'<div class="jg">'+(t?'<h3 class="jg-h">'+t+'</h3>':'')+'<div class="jlist">'+h+'</div></div>':'';}
 function sec(title,right){return '<div class="sec"><h2>'+esc(title)+'</h2>'+(right||'')+'</div>';}
 function mapCard(){
   const md=mapData();
@@ -5459,7 +5484,13 @@ function keluargaHtml(){
   let h=lokasiHtml();
   h+=calHtml()+bdHtml();
   h+=kfHtml();
-  h+=sec('Ruang Keluarga')+'<div class="jts jgrid">'+usTile()+kdTile()+bjTile()+bbTile()+dkTile()+lsTile()+trTile()+capTile()+statTile()+lkTile()+'<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('download')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button></div>';
+  h+=sec('Ruang Keluarga')+'<div class="jwrap">'
+    +jg('Ibadah',usTile()+kdTile())
+    +jg('Anak-anak',lsTile()+lkTile()+bbTile())
+    +jg('Urusan keluarga',bjTile()+dkTile()+capTile())
+    +jg('Keluarga &amp; kenangan',trTile()+statTile())
+    +jg('','<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('gear')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button>')
+    +'</div>';
   {const bk=backupBanner();if(bk)h+=sec('Simpanan Selamat')+bk;}
   return h;
 }
