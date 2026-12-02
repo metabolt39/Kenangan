@@ -1707,6 +1707,24 @@ body:has(#lk) .fab,body:has(#ls) .fab{display:none}
 .bc .wmk{display:block;height:34px;width:auto;overflow:visible}
 @media (max-width:430px){.bc .wmk{height:31px}}
 .bar.srch .bc .wmk{height:28px}
+
+/* buku cerita */
+#cb.ucw{padding:0;background:var(--surface);align-items:stretch;justify-content:center}
+#cb .cb-box{max-width:760px;width:100%;height:100%;max-height:none;border-radius:0;box-shadow:none;background:var(--surface);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 12px)}
+body:has(#cb){overflow:hidden}
+.cb-b{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.cb-top{display:flex;align-items:center;gap:6px}.cb-top .chip{min-height:38px;padding:0 12px}
+.cb-pg{margin-left:auto;font-size:12px;opacity:.7}
+.cb-sc{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:2px}
+.cb-art{border-radius:22px;overflow:hidden;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);aspect-ratio:4/3;max-height:46vh;width:100%;align-self:center;flex:none}
+.cb-art .cb-svg,.cb-th .cb-svg{display:block;width:100%;height:100%}
+.cb-tx{font:600 clamp(19px,5vw,24px)/1.55 var(--font-display);text-align:center;padding:0 4px}
+.cb-mor{background:var(--surface-2);border-radius:16px;padding:12px 14px;text-align:center;display:flex;flex-direction:column;gap:4px}.cb-mor b{color:var(--accent,var(--teal))}
+.cb-nav{display:flex;gap:8px}.cb-nav .chip{flex:1;justify-content:center;padding:12px}.cb-nav .chip[disabled]{opacity:.4}
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cb-card{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;cursor:pointer}
+.cb-card b{font-size:15px;line-height:1.3}.cb-card small{opacity:.65}
+.cb-th{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1730,6 +1748,7 @@ body:has(#lk) .fab,body:has(#ls) .fab{display:none}
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 8V6.500A1.500 1.500 0 0 1 5.500 5H17v3"/><rect x="3.500" y="8" width="17" height="11.500" rx="2.500"/><circle cx="16.500" cy="13.800" r="1.100"/></symbol>
   <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M9.500 3.500h5M10.500 3.500v2.200M13.500 3.500v2.200M8.500 9a3.500 3.500 0 0 1 7 0v10a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2zM8.500 12.500h3M8.500 16h3"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 7.500A1.500 1.500 0 0 1 5 6h4.200l2 2.200H19a1.500 1.500 0 0 1 1.500 1.500V17.500A1.500 1.500 0 0 1 19 19H5a1.500 1.500 0 0 1-1.500-1.500z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.500C4 4.700 4.700 4 5.500 4H11v14H5.500A1.500 1.500 0 0 0 4 19.500zM20 5.500c0-.800-.700-1.500-1.500-1.500H13v14h5.500a1.500 1.500 0 0 1 1.500 1.500z"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.500 9.500L12 5l9.500 4.500L12 14zM6.500 11.800V16c0 1.200 2.600 2.500 5.500 2.500s5.500-1.300 5.500-2.500v-4.200M21.500 9.500v5"/></symbol>
   <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.500"/><circle cx="6" cy="17.500" r="2.500"/><circle cx="18" cy="17.500" r="2.500"/><path d="M12 8.500v3.500M6 15V12h12v3"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/></symbol>
@@ -3583,6 +3602,115 @@ function mthOpen(kids,sur){
     else if(t.dataset.c){const x=mthList()[MTS.i],k=x.t+MTS.pet;MTS.c[k]=(MTS.c[k]||0)+1;try{navigator.vibrate&&navigator.vibrate(15);}catch(_){}
       if(MTS.c[k]===x.n&&MTS.i<mthList().length-1){mthPaint();setTimeout(()=>{if(document.getElementById('mth')){MTS.i++;mthPaint();}},500);}else mthPaint();}
   });
+}
+
+/* ---------- Buku Cerita (bergambar) ---------- */
+const CBT={day:['#8fd3ff','#e6f6ff'],eve:['#ff9e6b','#ffe3b5'],night:['#16254f','#3b4d92']};
+function cbG(x,y,s,f,h){return '<g transform="translate('+x+' '+y+') scale('+(s*(f||1))+' '+s+')">'+h+'</g>';}
+function cbBg(t,o){
+  o=o||{};const c=CBT[t]||CBT.day;
+  let h='<defs><linearGradient id="cbsk'+t+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="400" height="300" fill="url(#cbsk'+t+')"/>';
+  if(t==='night')h+='<circle cx="320" cy="60" r="26" fill="#fff6cf"/><circle cx="332" cy="52" r="22" fill="#22336b"/>'+[[60,40],[120,80],[200,35],[260,90],[360,120],[30,110]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" fill="#fff"/>').join('');
+  else if(t==='eve')h+='<circle cx="300" cy="190" r="46" fill="#ffd27a" opacity=".55"/><circle cx="300" cy="190" r="32" fill="#ffb347"/>';
+  else h+='<circle cx="330" cy="58" r="40" fill="#fff3a0" opacity=".6"/><circle cx="330" cy="58" r="28" fill="#ffd54f"/>';
+  if(t!=='night')h+=cbCloud(70,56,1)+cbCloud(230,90,.7);
+  const g=t==='night'?['#2e6b4b','#3c8160']:t==='eve'?['#7bb661','#94c973']:['#6fcf6a','#8fe085'];
+  h+='<path d="M0 215 Q90 170 190 208 T400 195 V300 H0Z" fill="'+(t==='night'?'#27583f':t==='eve'?'#6aa552':'#5dbb63')+'"/><path d="M0 235 Q120 205 240 232 T400 225 V300 H0Z" fill="'+g[0]+'"/><rect y="262" width="400" height="38" fill="'+g[1]+'"/>';
+  return h;
+}
+function cbCloud(x,y,s){return cbG(x,y,s,1,'<g fill="#fff" opacity=".92"><circle cx="0" cy="0" r="16"/><circle cx="20" cy="-8" r="20"/><circle cx="42" cy="2" r="15"/><rect x="-14" y="0" width="70" height="16" rx="8"/></g>');}
+function cbFlower(x,y,c){return '<g transform="translate('+x+' '+y+')"><path d="M0 0V18" stroke="#2e7d32" stroke-width="3"/><g fill="'+c+'"><circle cx="0" cy="-6" r="5"/><circle cx="6" cy="0" r="5"/><circle cx="-6" cy="0" r="5"/><circle cx="0" cy="5" r="5"/></g><circle r="4" fill="#ffeb3b"/></g>';}
+function cbTree(x,y,s,fr){
+  let h='<rect x="-9" y="-70" width="18" height="70" rx="6" fill="#8d5a2b"/><circle cx="0" cy="-92" r="40" fill="#3f9b4a"/><circle cx="-30" cy="-72" r="28" fill="#4caf50"/><circle cx="30" cy="-74" r="28" fill="#4caf50"/><circle cx="0" cy="-110" r="26" fill="#5bbd62"/>';
+  if(fr)h+=[[-22,-78],[18,-92],[30,-66],[-4,-60],[-34,-100]].map(p=>'<g transform="translate('+p[0]+' '+p[1]+') rotate(20)"><ellipse rx="7" ry="9" fill="#ffb300"/><ellipse cx="-2" cy="-3" rx="2.5" ry="3.5" fill="#ffd966"/><path d="M0 -9 q4 -5 7 -2" stroke="#2e7d32" stroke-width="2" fill="none"/></g>').join('');
+  return cbG(x,y,s,1,h);
+}
+function cbHouse(x,y,s){return cbG(x,y,s,1,'<rect x="-50" y="-60" width="100" height="60" fill="#f4e1b8"/><path d="M-62 -58 L0 -108 L62 -58Z" fill="#c0563b"/><rect x="-12" y="-38" width="24" height="38" rx="3" fill="#8d5a2b"/><rect x="-42" y="-48" width="20" height="20" rx="3" fill="#8fd3ff" stroke="#8d5a2b" stroke-width="3"/><rect x="22" y="-48" width="20" height="20" rx="3" fill="#8fd3ff" stroke="#8d5a2b" stroke-width="3"/>');}
+function cbKura(x,y,s,f){return cbG(x,y,s,f,'<ellipse cx="2" cy="-1" rx="38" ry="5" fill="rgba(0,0,0,.14)"/><rect x="-24" y="-14" width="13" height="14" rx="6" fill="#8bc34a"/><rect x="10" y="-14" width="13" height="14" rx="6" fill="#8bc34a"/><rect x="22" y="-28" width="16" height="16" fill="#9ccc65"/><ellipse cx="38" cy="-28" rx="14" ry="12" fill="#9ccc65"/><path d="M-36 -14 Q-36 -56 0 -56 Q36 -56 36 -14Z" fill="#43a047"/><path d="M-14 -14 L-10 -40 M0 -14 V-54 M14 -14 L10 -40 M-32 -28 H32" stroke="#2e7d32" stroke-width="2.6" fill="none"/><circle cx="42" cy="-31" r="2.6" fill="#222"/><path d="M39 -24 q5 5 10 0" stroke="#222" stroke-width="2" fill="none"/><circle cx="36" cy="-24" r="3" fill="#ff8a80" opacity=".7"/>');}
+function cbArnab(x,y,s,f,sl){return cbG(x,y,s,f,'<ellipse cx="0" cy="-1" rx="30" ry="5" fill="rgba(0,0,0,.14)"/><ellipse cx="14" cy="-80" rx="6" ry="19" fill="#fff" stroke="#e3d9d2" stroke-width="2" transform="rotate(-8 14 -80)"/><ellipse cx="28" cy="-80" rx="6" ry="19" fill="#fff" stroke="#e3d9d2" stroke-width="2" transform="rotate(10 28 -80)"/><ellipse cx="14" cy="-80" rx="2.6" ry="12" fill="#ffc1cf" transform="rotate(-8 14 -80)"/><ellipse cx="28" cy="-80" rx="2.6" ry="12" fill="#ffc1cf" transform="rotate(10 28 -80)"/><ellipse cx="-2" cy="-26" rx="26" ry="22" fill="#fff" stroke="#e3d9d2" stroke-width="2"/><circle cx="-28" cy="-28" r="8" fill="#fff" stroke="#e3d9d2" stroke-width="2"/><ellipse cx="-12" cy="-4" rx="12" ry="5" fill="#fff" stroke="#e3d9d2" stroke-width="2"/><ellipse cx="16" cy="-4" rx="12" ry="5" fill="#fff" stroke="#e3d9d2" stroke-width="2"/><circle cx="21" cy="-52" r="18" fill="#fff" stroke="#e3d9d2" stroke-width="2"/>'+(sl?'<path d="M22 -56 q4 4 8 0" stroke="#333" stroke-width="2.2" fill="none"/>':'<circle cx="28" cy="-56" r="3" fill="#222"/><circle cx="29" cy="-57" r="1" fill="#fff"/>')+'<ellipse cx="36" cy="-50" rx="3.4" ry="2.6" fill="#ff8aa5"/><circle cx="26" cy="-45" r="3.4" fill="#ffb4c4" opacity=".7"/>');}
+function cbSemut(x,y,s,f){return cbG(x,y,s,f,'<g stroke="#4e342e" stroke-width="1.6" fill="none"><path d="M-8 -6 L-12 0 M0 -6 L0 0 M8 -6 L12 0 M10 -14 q6 -8 12 -8 M13 -12 q8 -2 12 2"/></g><circle cx="-10" cy="-10" r="8" fill="#6d4c41"/><circle cx="2" cy="-10" r="6" fill="#6d4c41"/><circle cx="14" cy="-12" r="8" fill="#795548"/><circle cx="17" cy="-14" r="2.2" fill="#fff"/><circle cx="17.600" cy="-14" r="1" fill="#222"/>');}
+function cbMerpati(x,y,s,f,fly){return cbG(x,y,s,f,'<path d="M-30 -22 L-48 -14 L-30 -10Z" fill="#b0bec5"/><ellipse cx="0" cy="-24" rx="28" ry="18" fill="#eceff1" stroke="#cfd8dc" stroke-width="2"/>'+(fly?'<path d="M-6 -30 Q-20 -72 6 -66 Q20 -50 12 -30Z" fill="#cfd8dc" stroke="#b0bec5" stroke-width="2"/>':'<path d="M-14 -26 Q0 -40 18 -24 Q2 -12 -14 -26Z" fill="#cfd8dc" stroke="#b0bec5" stroke-width="2"/>')+'<circle cx="24" cy="-40" r="12" fill="#eceff1" stroke="#cfd8dc" stroke-width="2"/><path d="M34 -40 L44 -37 L34 -34Z" fill="#ffb74d"/><circle cx="27" cy="-43" r="2.4" fill="#222"/>'+(fly?'':'<path d="M-4 -6 V0 M6 -6 V0" stroke="#ff8a65" stroke-width="3"/>'));}
+function cbBudak(x,y,s,f,o){
+  o=o||{};const k=o.sk||'#f2c9a0';
+  let h='<ellipse cx="0" cy="-1" rx="22" ry="4" fill="rgba(0,0,0,.14)"/>';
+  if(o.girl){
+    h+='<rect x="-9" y="-22" width="7" height="22" rx="3" fill="'+k+'"/><rect x="3" y="-22" width="7" height="22" rx="3" fill="'+k+'"/><path d="M-20 -22 L-14 -62 H14 L20 -22Z" fill="'+(o.col||'#ec407a')+'"/><circle cx="0" cy="-76" r="21" fill="'+(o.hij||'#f8bbd0')+'"/><path d="M-21 -72 Q0 -42 21 -72 Q22 -52 12 -50 H-12 Q-22 -52 -21 -72Z" fill="'+(o.hij||'#f8bbd0')+'"/><circle cx="0" cy="-74" r="13" fill="'+k+'"/>';
+  }else{
+    h+='<rect x="-10" y="-26" width="9" height="26" rx="3" fill="#455a64"/><rect x="2" y="-26" width="9" height="26" rx="3" fill="#455a64"/><rect x="-16" y="-64" width="32" height="42" rx="9" fill="'+(o.col||'#42a5f5')+'"/><circle cx="0" cy="-76" r="14" fill="'+k+'"/><rect x="-14" y="-96" width="28" height="13" rx="4" fill="#212121"/>';
+  }
+  h+='<circle cx="-5" cy="-75" r="2" fill="#222"/><circle cx="5" cy="-75" r="2" fill="#222"/><path d="M-4 -69 q4 4 8 0" stroke="#c0562b" stroke-width="2" fill="none"/>';
+  if(o.arms==='up')h+='<path d="M-16 -56 L-30 -80 M16 -56 L30 -80" stroke="'+k+'" stroke-width="6" stroke-linecap="round"/>';
+  else if(o.arms==='out')h+='<path d="M-16 -54 L-34 -44 M16 -54 L34 -46" stroke="'+k+'" stroke-width="6" stroke-linecap="round"/>';
+  else h+='<path d="M-16 -54 L-20 -34 M16 -54 L20 -34" stroke="'+k+'" stroke-width="6" stroke-linecap="round"/>';
+  return cbG(x,y,s,f,h);
+}
+function cbMango(x,y,s){return cbG(x,y,s,1,'<ellipse rx="9" ry="12" fill="#ffb300" transform="rotate(20)"/><ellipse cx="-3" cy="-4" rx="3" ry="4" fill="#ffd966" transform="rotate(20)"/><path d="M2 -12 q6 -6 10 -2" stroke="#2e7d32" stroke-width="2.4" fill="none"/>');}
+function cbZ(x,y){return '<g fill="#5c6bc0" font-family="sans-serif" font-weight="800"><text x="'+x+'" y="'+y+'" font-size="22">Z</text><text x="'+(x+16)+'" y="'+(y-16)+'" font-size="17">z</text><text x="'+(x+28)+'" y="'+(y-30)+'" font-size="13">z</text></g>';}
+function cbRiver(y){return '<path d="M0 '+y+' Q60 '+(y-12)+' 120 '+y+' T240 '+y+' T400 '+y+' V'+(y+46)+' H0Z" fill="#4fc3f7"/><path d="M20 '+(y+14)+' q14 -7 28 0 M170 '+(y+24)+' q14 -7 28 0 M300 '+(y+12)+' q14 -7 28 0" stroke="#e1f5fe" stroke-width="3" fill="none" stroke-linecap="round"/>';}
+function cbSv(inner){return '<svg viewBox="0 0 400 300" class="cb-svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+inner+'</svg>';}
+
+const CB=[
+ {t:'Kura-kura dan Arnab',e:'🐢',m:'Rajin dan sabar mengatasi cuai dan sombong.',p:[
+  [()=>cbBg('day')+cbTree(70,236,.8,false)+cbFlower(150,262,'#ff7aa2')+cbFlower(340,268,'#ffd54f')+cbArnab(130,262,1.1,1)+cbKura(260,262,1.1,-1),'Pada suatu pagi yang cerah, Arnab bertemu Kura-kura di tepi padang.'],
+  [()=>cbBg('day')+cbTree(330,226,.7,false)+cbArnab(110,262,1.15,1)+cbKura(250,262,1.1,-1)+'<g font-family="sans-serif" font-weight="800" fill="#e53935" font-size="22"><text x="150" y="150">Ha ha ha!</text></g>','Arnab ketawa. “Kamu berjalan lambat sungguh! Mari kita berlumba hingga ke pokok besar itu.”'],
+  [()=>cbBg('day')+cbTree(350,224,.55,false)+cbKura(110,262,1.15,1)+cbArnab(270,262,1,1)+'<path d="M180 190 h-40 M190 210 h-50" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>','“Bismillah,” kata Kura-kura. Dia melangkah sedikit demi sedikit. Arnab pula berlari laju ke hadapan.'],
+  [()=>cbBg('day')+cbTree(250,250,1.2,false)+cbArnab(250,262,1,1,true)+cbZ(268,150)+cbKura(60,262,.5,1),'Arnab sudah jauh di hadapan. “Aku pasti menang,” katanya. Dia berehat di bawah pokok dan tertidur.'],
+  [()=>cbBg('eve')+cbTree(340,246,.9,false)+cbArnab(190,262,.95,1,true)+cbZ(206,160)+cbKura(110,262,1.2,1),'Kura-kura terus berjalan, tanpa berputus asa. Dia melepasi Arnab yang sedang nyenyak.'],
+  [()=>cbBg('eve')+cbTree(80,246,.9,false)+cbFlower(230,268,'#ff7aa2')+cbKura(250,262,1.3,1)+cbArnab(150,262,1,1)+'<g fill="#ffd54f"><path d="M235 100 l6 12 13 2 -10 9 3 13 -12 -7 -12 7 3 -13 -10 -9 13 -2z"/></g>','Apabila Arnab terjaga, Kura-kura sudah sampai! “Alhamdulillah,” kata Kura-kura. Arnab malu dan meminta maaf.']]},
+ {t:'Semut dan Merpati',e:'🐜',m:'Berbuat baik pasti dibalas baik. Mari suka menolong.',p:[
+  [()=>cbBg('day')+cbTree(70,238,1,false)+cbRiver(240)+cbSemut(250,246,2.2,1),'Seekor semut kecil berasa haus. Dia turun ke tepi sungai untuk minum air.'],
+  [()=>cbBg('day')+cbRiver(200)+'<rect y="262" width="400" height="38" fill="#4fc3f7" opacity="0"/>'+cbSemut(170,226,2.4,1)+'<g font-family="sans-serif" font-weight="800" fill="#e53935" font-size="22"><text x="200" y="130">Tolong!</text></g><path d="M130 232 q14 -10 28 0 M200 238 q14 -10 28 0" stroke="#fff" stroke-width="3" fill="none"/>','Tiba-tiba Semut tergelincir dan jatuh ke dalam sungai! “Tolong! Tolong!” jerit Semut.'],
+  [()=>cbBg('day')+'<path d="M0 118 H260" stroke="#8d5a2b" stroke-width="14" stroke-linecap="round"/><g fill="#4caf50"><ellipse cx="60" cy="102" rx="22" ry="10"/><ellipse cx="230" cy="100" rx="26" ry="11"/></g>'+cbMerpati(170,120,1.6,1,false)+cbRiver(210)+'<ellipse cx="260" cy="170" rx="16" ry="8" fill="#43a047" transform="rotate(-20 260 170)"/>','Merpati yang berada di dahan terdengar jeritan itu. Dia segera mencabut sehelai daun lalu menjatuhkannya ke sungai.'],
+  [()=>cbBg('day')+cbRiver(200)+'<ellipse cx="200" cy="214" rx="46" ry="14" fill="#43a047"/><path d="M160 214 q40 -10 80 0" stroke="#2e7d32" stroke-width="3" fill="none"/>'+cbSemut(205,208,1.9,1)+cbMerpati(320,150,1.1,-1,true)+'<g font-family="sans-serif" font-weight="800" fill="#2e7d32" font-size="20"><text x="110" y="150">Terima kasih!</text></g>','Semut naik ke atas daun. Daun itu hanyut sehingga ke tepi sungai. “Terima kasih, Merpati!”'],
+  [()=>cbBg('day')+cbTree(320,250,1.1,false)+cbMerpati(318,160,1,-1,false)+cbBudak(120,262,1.15,1,{col:'#ef6c00',arms:'up'})+cbSemut(190,268,1.6,1)+'<path d="M130 160 L175 110 M175 110 l-30 -8 M175 110 l8 -30" stroke="#8d6e63" stroke-width="3" fill="none"/>','Beberapa hari kemudian, seorang budak mahu menangkap Merpati dengan jaring. Semut ternampak lalu menggigit kaki budak itu. “Aduh!”'],
+  [()=>cbBg('eve')+cbTree(80,246,.9,false)+cbMerpati(250,150,1.5,1,true)+cbSemut(280,262,2,-1)+'<g fill="#ff6f91"><path d="M160 110 c-10 -12 -26 0 -14 14 l14 14 14 -14 c12 -14 -4 -26 -14 -12z"/></g>','Merpati terbang selamat. “Terima kasih, Semut kecil!” Mereka berdua menjadi sahabat baik.']]},
+ {t:'Aisyah dan Pokok Mangga',e:'🥭',m:'Bersyukur dan berkongsi membuat hati gembira.',p:[
+  [()=>cbBg('day')+cbHouse(90,232,1.15)+cbTree(300,246,1.1,false)+cbBudak(200,264,1.1,1,{girl:true,arms:'out'})+cbFlower(40,268,'#ff7aa2')+cbFlower(370,270,'#ffd54f'),'Di tepi rumah Nenek ada sebatang pokok mangga yang besar. Setiap pagi, Aisyah menyiram pokok itu.'],
+  [()=>cbBg('day')+cbHouse(80,232,1)+cbTree(290,248,1.25,true)+cbBudak(190,264,1.1,1,{girl:true,arms:'up'}),'Pada suatu pagi, buah mangga sudah masak ranum. “Alhamdulillah!” kata Aisyah gembira.'],
+  [()=>cbBg('day')+cbTree(320,248,1.1,true)+cbBudak(170,264,1.2,1,{girl:true,arms:'out'})+cbMango(220,206,1.5)+cbMango(244,224,1.3)+cbMango(205,238,1.2),'Aisyah memetik tiga biji mangga. “Bismillah,” katanya sebelum mahu makan.'],
+  [()=>cbBg('day')+'<g stroke="#a1887f" stroke-width="6"><path d="M250 196 V268 M290 196 V268 M330 196 V268 M370 196 V268 M240 214 H400 M240 246 H400"/></g>'+cbBudak(110,264,1.15,1,{girl:true,arms:'out'})+cbBudak(300,264,.95,-1,{col:'#43a047'})+cbMango(158,206,1.2),'Aisyah nampak Amir, jiran sebelah, memerhati dari pagar. “Mari makan mangga bersama-sama,” pelawa Aisyah.'],
+  [()=>cbBg('eve')+cbHouse(70,232,1)+cbBudak(185,264,1.1,1,{girl:true})+cbBudak(250,264,1.1,-1,{col:'#43a047'})+cbBudak(325,262,1.25,-1,{girl:true,col:'#7e57c2',hij:'#b39ddb',sk:'#e8bd94'})+cbMango(210,206,1.2)+cbMango(225,206,1.2),'Mereka berkongsi mangga yang manis itu sambil ketawa riang. Nenek tersenyum melihat mereka.'],
+  [()=>cbBg('eve')+cbTree(80,248,1.1,true)+cbBudak(200,264,1.1,1,{girl:true,arms:'up'})+cbBudak(270,264,1.05,-1,{col:'#43a047',arms:'up'})+'<g fill="#ffd54f"><path d="M235 80 l7 14 15 2 -11 10 3 15 -14 -8 -14 8 3 -15 -11 -10 15 -2z"/></g>','“Alhamdulillah,” kata mereka selepas makan. Hati Aisyah dan Amir sungguh gembira.']]}
+];
+const CBS={s:-1,p:0};
+let CBdone={};try{CBdone=JSON.parse(localStorage.getItem('kk-cbd')||'{}')||{};}catch(e){}
+function cbSpeak(on){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance(CB[CBS.s].p[CBS.p][1]);u.lang='ms-MY';u.rate=.85;speechSynthesis.speak(u);}}catch(e){}}
+function cbTile(){const n=Object.keys(CBdone).length;return '<button type="button" class="jt" data-act="cb-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg></span><span class="jt-t"><b>Buku Cerita</b><span>Cerita bergambar'+(n?' · ✓ '+n+'/'+CB.length:' untuk anak-anak')+'</span></span></button>';}
+function cbPaint(){
+  const b=document.getElementById('cb-b');if(!b)return;
+  if(CBS.s<0){
+    b.innerHTML='<div class="cb-sc"><div class="cb-grid">'+CB.map((c,i)=>'<button type="button" class="cb-card" data-s="'+i+'"><span class="cb-th">'+cbSv(c.p[0][0]())+'</span><b>'+esc(c.t)+(CBdone[i]?' ✓':'')+'</b><small>'+c.p.length+' muka surat</small></button>').join('')+'</div></div>';
+    return;
+  }
+  const c=CB[CBS.s],n=c.p.length,pg=c.p[CBS.p],last=CBS.p===n-1;
+  b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">‹ Senarai</button><button type="button" class="chip" data-say="1" aria-label="Bacakan">🔊</button><span class="cb-pg">'+(CBS.p+1)+' / '+n+'</span></div>'
+   +'<div class="cb-sc"><div class="cb-art" id="cb-art">'+cbSv(pg[0]())+'</div><div class="cb-tx">'+esc(pg[1])+'</div>'+(last?'<div class="cb-mor"><b>Pengajaran</b><span>'+esc(c.m)+'</span></div>':'')+'</div>'
+   +'<div class="cb-nav"><button type="button" class="chip" data-n="-1"'+(CBS.p?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1">'+(last?'Tamat ✓':'Seterusnya ›')+'</button></div>';
+  const s=b.querySelector('.cb-sc');if(s)s.scrollTop=0;
+}
+function cbOpen(){
+  if(document.getElementById('cb'))return;
+  CBS.s=-1;CBS.p=0;
+  const o=document.createElement('div');o.id='cb';o.className='ucw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Buku Cerita');
+  o.innerHTML='<div class="ucb cb-box"><div class="ls-h"><h2><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg> Buku Cerita</h2><button type="button" class="chip" data-x="1" aria-label="Tutup">Tutup</button></div><div id="cb-b" class="cb-b"></div></div>';
+  document.body.appendChild(o);cbPaint();
+  const rm=o.remove.bind(o);o.remove=function(){cbSpeak(false);rm();};
+  o.addEventListener('click',e=>{
+    const t=e.target.closest('button');
+    if(!t){if(e.target===o){o.remove();}return;}
+    if(t.dataset.x){o.remove();if(S.tab==='keluarga')render();}
+    else if(t.dataset.s!==undefined){CBS.s=+t.dataset.s;CBS.p=0;cbPaint();}
+    else if(t.dataset.l){cbSpeak(false);CBS.s=-1;cbPaint();}
+    else if(t.dataset.say){cbSpeak(true);}
+    else if(t.dataset.n){
+      cbSpeak(false);const d=+t.dataset.n,n=CB[CBS.s].p.length;
+      if(d>0&&CBS.p===n-1){CBdone[CBS.s]=1;try{localStorage.setItem('kk-cbd',JSON.stringify(CBdone));}catch(_){}toast('Tamat! 🌟 Bagus!');CBS.s=-1;cbPaint();return;}
+      CBS.p=Math.max(0,Math.min(n-1,CBS.p+d));cbPaint();
+    }
+  });
+  let x0=null;
+  o.addEventListener('touchstart',e=>{x0=e.target.closest('#cb-art')?e.touches[0].clientX:null;},{passive:true});
+  o.addEventListener('touchend',e=>{if(x0==null||CBS.s<0)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;const n=CB[CBS.s].p.length;if(dx<0&&CBS.p<n-1){cbSpeak(false);CBS.p++;cbPaint();}else if(dx>0&&CBS.p>0){cbSpeak(false);CBS.p--;cbPaint();}},{passive:true});
 }
 
 /* ---------- Hiburan ringan (pantun, teka-teki, jenaka, fakta, kuiz) ---------- */
@@ -5498,7 +5626,7 @@ function keluargaHtml(){
   h+=kfHtml();
   h+=sec('Ruang Keluarga')+'<div class="jwrap">'
     +jg('Ibadah',usTile()+kdTile())
-    +jg('Anak-anak',lsTile()+lkTile()+bbTile())
+    +jg('Anak-anak',lsTile()+cbTile()+lkTile()+bbTile())
     +jg('Urusan keluarga',bjTile()+dkTile()+capTile())
     +jg('Keluarga &amp; kenangan',trTile()+statTile())
     +jg('Akaun','<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('gear')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button>')
@@ -6451,6 +6579,7 @@ document.addEventListener('click',e=>{
   else if(a==='ls-open'){lsOpen();}
   else if(a==='mth-open'){mthOpen();}
   else if(a==='kd-open'){mthOpen(true);}
+  else if(a==='cb-open'){cbOpen();}
   else if(a==='bj-open'){bjOpen();}
   else if(a==='us-open'){usOpen();}
   else if(a==='lk-open'){lkOpen();}
