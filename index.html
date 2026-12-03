@@ -3724,7 +3724,7 @@ function cbPaint(dir){
   }
   const c=CB[CBS.s],n=c.p.length,pg=c.p[CBS.p],last=CBS.p===n-1;
   b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">‹ Senarai</button><button type="button" class="chip" data-say="1" aria-label="Bacakan"><svg class="i" aria-hidden="true"><use href="#i-speaker"></use></svg></button><button type="button" class="chip" data-gd="1" aria-label="Lelaki atau perempuan">'+(CBP==='p'?'Wanita':'Lelaki')+'</button><button type="button" class="chip" data-vo="1" aria-label="Tukar suara">Suara</button><button type="button" class="chip" data-rt="1" aria-label="Tukar kelajuan">'+CBR+'×</button></div>'
-   +'<div class="cb-sc"><div class="cb-pp'+(dir?' cb-f'+dir:'')+'"><div class="cb-art'+(typeof pg[0]==='string'?' img':'')+'" id="cb-art">'+cbPic(pg)+'</div><div class="cb-tx">'+esc(pg[1])+'</div>'+(last?'<div class="cb-mor"><b>Pengajaran</b><span>'+esc(c.m)+'</span></div>':'')+'<div class="cb-pn">'+(CBS.p+1)+' / '+n+'</div></div></div>'
+   +'<div class="cb-sc"><div class="cb-pp'+(dir?' cb-f'+(dir==='n'?'p':'n'):'')+'"><div class="cb-art'+(typeof pg[0]==='string'?' img':'')+'" id="cb-art">'+cbPic(pg)+'</div><div class="cb-tx">'+esc(pg[1])+'</div>'+(last?'<div class="cb-mor"><b>Pengajaran</b><span>'+esc(c.m)+'</span></div>':'')+'<div class="cb-pn">'+(CBS.p+1)+' / '+n+'</div></div></div>'
    +'<div class="cb-nav"><button type="button" class="chip" data-n="-1"'+(CBS.p?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1">'+(last?'Tamat ✓':'Seterusnya ›')+'</button></div>';
   const sc=b.querySelector('.cb-sc');if(sc)sc.scrollTop=0;
 }
