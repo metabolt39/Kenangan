@@ -3690,7 +3690,12 @@ const CB=[
 ];
 const CBS={s:-1,p:0};
 let CBdone={};try{CBdone=JSON.parse(localStorage.getItem('kk-cbd')||'{}')||{};}catch(e){}
-function cbSpeak(on){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance(CB[CBS.s].p[CBS.p][1]);u.lang='ms-MY';u.rate=.85;speechSynthesis.speak(u);}}catch(e){}}
+let CBV='',CBR=.85,CBP='p';try{CBV=localStorage.getItem('kk-cbv')||'';CBR=+localStorage.getItem('kk-cbr')||.85;CBP=localStorage.getItem('kk-cbp')==='l'?'l':'p';}catch(e){}
+function cbVoices(){try{return speechSynthesis.getVoices().filter(v=>/^ms([-_]|$)/i.test(v.lang));}catch(e){return [];}}
+function cbSpeak(on){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance(CB[CBS.s].p[CBS.p][1]),L=cbVoices(),v=L.find(x=>x.voiceURI===CBV)||L.find(x=>/^ms/i.test(x.lang))||L[0];if(v)u.voice=v;u.lang=v?v.lang:'ms-MY';u.rate=CBR;u.pitch=CBP==='l'?.6:1.25;speechSynthesis.speak(u);}}catch(e){}}
+function cbVoiceNext(){const L=cbVoices();if(!L.length){toast('Tiada suara Melayu. Pasang di Tetapan telefon (Suara/Pertuturan)');return;}let i=L.findIndex(x=>x.voiceURI===CBV);i=(i+1)%L.length;CBV=L[i].voiceURI;try{localStorage.setItem('kk-cbv',CBV);}catch(e){}toast('Suara: '+L[i].name+' ('+(i+1)+'/'+L.length+')');cbSpeak(true);}
+function cbGender(){CBP=CBP==='p'?'l':'p';try{localStorage.setItem('kk-cbp',CBP);}catch(e){}toast(CBP==='p'?'Suara perempuan 👩':'Suara lelaki 👨');cbSpeak(true);}
+function cbRateNext(){const R=[.7,.85,1];CBR=R[(R.indexOf(CBR)+1)%R.length]||.85;try{localStorage.setItem('kk-cbr',CBR);}catch(e){}toast('Kelajuan: '+CBR+'×');cbSpeak(true);}
 function cbTile(){const n=CB.filter(c=>CBdone[c.t]).length;return '<button type="button" class="jt" data-act="cb-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg></span><span class="jt-t"><b>Buku Cerita</b><span>Cerita bergambar'+(n?' · ✓ '+n+'/'+CB.length:' untuk anak-anak')+'</span></span></button>';}
 function cbPaint(){
   const b=document.getElementById('cb-b');if(!b)return;
@@ -3699,7 +3704,7 @@ function cbPaint(){
     return;
   }
   const c=CB[CBS.s],n=c.p.length,pg=c.p[CBS.p],last=CBS.p===n-1;
-  b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">‹ Senarai</button><button type="button" class="chip" data-say="1" aria-label="Bacakan">🔊</button><span class="cb-pg">'+(CBS.p+1)+' / '+n+'</span></div>'
+  b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">‹ Senarai</button><button type="button" class="chip" data-say="1" aria-label="Bacakan">🔊</button><button type="button" class="chip" data-gd="1" aria-label="Lelaki atau perempuan">'+(CBP==='p'?'👩':'👨')+'</button><button type="button" class="chip" data-vo="1" aria-label="Tukar suara">Suara</button><button type="button" class="chip" data-rt="1" aria-label="Tukar kelajuan">⏩</button><span class="cb-pg">'+(CBS.p+1)+' / '+n+'</span></div>'
    +'<div class="cb-sc"><div class="cb-art'+(typeof pg[0]==='string'?' img':'')+'" id="cb-art">'+cbPic(pg)+'</div><div class="cb-tx">'+esc(pg[1])+'</div>'+(last?'<div class="cb-mor"><b>Pengajaran</b><span>'+esc(c.m)+'</span></div>':'')+'</div>'
    +'<div class="cb-nav"><button type="button" class="chip" data-n="-1"'+(CBS.p?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1">'+(last?'Tamat ✓':'Seterusnya ›')+'</button></div>';
   const s=b.querySelector('.cb-sc');if(s)s.scrollTop=0;
@@ -3718,6 +3723,9 @@ function cbOpen(){
     else if(t.dataset.s!==undefined){CBS.s=+t.dataset.s;CBS.p=0;cbPaint();}
     else if(t.dataset.l){cbSpeak(false);CBS.s=-1;cbPaint();}
     else if(t.dataset.say){cbSpeak(true);}
+    else if(t.dataset.vo){cbVoiceNext();}
+    else if(t.dataset.gd){cbGender();cbPaint();}
+    else if(t.dataset.rt){cbRateNext();}
     else if(t.dataset.n){
       cbSpeak(false);const d=+t.dataset.n,n=CB[CBS.s].p.length;
       if(d>0&&CBS.p===n-1){CBdone[CB[CBS.s].t]=1;try{localStorage.setItem('kk-cbd',JSON.stringify(CBdone));}catch(_){}toast('Tamat! 🌟 Bagus!');CBS.s=-1;cbPaint();return;}
