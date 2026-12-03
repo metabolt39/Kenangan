@@ -1724,6 +1724,7 @@ body:has(#cb){overflow:hidden}
 .cb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .cb-card{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;cursor:pointer}
 .cb-card b{font-size:15px;line-height:1.3}.cb-card small{opacity:.65}
+.cb-art.img{aspect-ratio:800/436}.cb-img{display:block;width:100%;height:100%;object-fit:cover}
 .cb-th{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
 </style>
 
@@ -3647,9 +3648,17 @@ function cbBudak(x,y,s,f,o){
 function cbMango(x,y,s){return cbG(x,y,s,1,'<ellipse rx="9" ry="12" fill="#ffb300" transform="rotate(20)"/><ellipse cx="-3" cy="-4" rx="3" ry="4" fill="#ffd966" transform="rotate(20)"/><path d="M2 -12 q6 -6 10 -2" stroke="#2e7d32" stroke-width="2.4" fill="none"/>');}
 function cbZ(x,y){return '<g fill="#5c6bc0" font-family="sans-serif" font-weight="800"><text x="'+x+'" y="'+y+'" font-size="22">Z</text><text x="'+(x+16)+'" y="'+(y-16)+'" font-size="17">z</text><text x="'+(x+28)+'" y="'+(y-30)+'" font-size="13">z</text></g>';}
 function cbRiver(y){return '<path d="M0 '+y+' Q60 '+(y-12)+' 120 '+y+' T240 '+y+' T400 '+y+' V'+(y+46)+' H0Z" fill="#4fc3f7"/><path d="M20 '+(y+14)+' q14 -7 28 0 M170 '+(y+24)+' q14 -7 28 0 M300 '+(y+12)+' q14 -7 28 0" stroke="#e1f5fe" stroke-width="3" fill="none" stroke-linecap="round"/>';}
+function cbPic(pg){return typeof pg[0]==='string'?'<img class="cb-img" src="'+pg[0]+'" alt="" decoding="async" draggable="false">':cbSv(pg[0]());}
 function cbSv(inner){return '<svg viewBox="0 0 400 300" class="cb-svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+inner+'</svg>';}
 
 const CB=[
+ {t:'Milo dan Mangga Tok Gajah',e:'🦌',m:'Bersabar, meminta izin sebelum mengambil milik orang, dan berani meminta maaf.',p:[
+  ['milo-1.jpg','Milo si anak kancil tinggal di pinggir hutan yang damai. Apabila bosan atau lapar, Milo suka memetik apa sahaja tanpa meminta izin.'],
+  ['milo-2.jpg','Suatu hari di tepi sungai, Milo ternampak pohon mangga milik Tok Gajah yang berbuah lebat. Pak Tupi menegur, “Milo, mintalah izin dahulu dan jangan terburu-buru.”'],
+  ['milo-3.jpg','Milo tidak mendengar nasihat itu. Dia memetik lalu menggigit mangga muda yang masih hijau. Uweek! Rasanya masam, kelat dan bergetah.'],
+  ['milo-4.jpg','Keesokan harinya, Milo sedar akan kesilapannya. Dia berjumpa Tok Gajah dengan sopan. “Maafkan saya, Tok. Saya mengambil buah tanpa izin.”'],
+  ['milo-5.jpg','Tok Gajah memaafkan Milo dengan senang hati. Dia menunjukkan mangga yang sudah kuning ranum, jatuh di atas rumput yang lembut.'],
+  ['milo-6.jpg','“Bismillah,” kata Milo, lalu menikmati mangga yang manis itu. Milo belajar bersabar, menghormati hak orang lain dan berani meminta maaf.']]},
  {t:'Kura-kura dan Arnab',e:'🐢',m:'Rajin dan sabar mengatasi cuai dan sombong.',p:[
   [()=>cbBg('day')+cbTree(70,236,.8,false)+cbFlower(150,262,'#ff7aa2')+cbFlower(340,268,'#ffd54f')+cbArnab(130,262,1.1,1)+cbKura(260,262,1.1,-1),'Pada suatu pagi yang cerah, Arnab bertemu Kura-kura di tepi padang.'],
   [()=>cbBg('day')+cbTree(330,226,.7,false)+cbArnab(110,262,1.15,1)+cbKura(250,262,1.1,-1)+'<g font-family="sans-serif" font-weight="800" fill="#e53935" font-size="22"><text x="150" y="150">Ha ha ha!</text></g>','Arnab ketawa. “Kamu berjalan lambat sungguh! Mari kita berlumba hingga ke pokok besar itu.”'],
@@ -3675,16 +3684,16 @@ const CB=[
 const CBS={s:-1,p:0};
 let CBdone={};try{CBdone=JSON.parse(localStorage.getItem('kk-cbd')||'{}')||{};}catch(e){}
 function cbSpeak(on){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance(CB[CBS.s].p[CBS.p][1]);u.lang='ms-MY';u.rate=.85;speechSynthesis.speak(u);}}catch(e){}}
-function cbTile(){const n=Object.keys(CBdone).length;return '<button type="button" class="jt" data-act="cb-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg></span><span class="jt-t"><b>Buku Cerita</b><span>Cerita bergambar'+(n?' · ✓ '+n+'/'+CB.length:' untuk anak-anak')+'</span></span></button>';}
+function cbTile(){const n=CB.filter(c=>CBdone[c.t]).length;return '<button type="button" class="jt" data-act="cb-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg></span><span class="jt-t"><b>Buku Cerita</b><span>Cerita bergambar'+(n?' · ✓ '+n+'/'+CB.length:' untuk anak-anak')+'</span></span></button>';}
 function cbPaint(){
   const b=document.getElementById('cb-b');if(!b)return;
   if(CBS.s<0){
-    b.innerHTML='<div class="cb-sc"><div class="cb-grid">'+CB.map((c,i)=>'<button type="button" class="cb-card" data-s="'+i+'"><span class="cb-th">'+cbSv(c.p[0][0]())+'</span><b>'+esc(c.t)+(CBdone[i]?' ✓':'')+'</b><small>'+c.p.length+' muka surat</small></button>').join('')+'</div></div>';
+    b.innerHTML='<div class="cb-sc"><div class="cb-grid">'+CB.map((c,i)=>'<button type="button" class="cb-card" data-s="'+i+'"><span class="cb-th">'+cbPic(c.p[0])+'</span><b>'+esc(c.t)+(CBdone[c.t]?' ✓':'')+'</b><small>'+c.p.length+' muka surat</small></button>').join('')+'</div></div>';
     return;
   }
   const c=CB[CBS.s],n=c.p.length,pg=c.p[CBS.p],last=CBS.p===n-1;
   b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">‹ Senarai</button><button type="button" class="chip" data-say="1" aria-label="Bacakan">🔊</button><span class="cb-pg">'+(CBS.p+1)+' / '+n+'</span></div>'
-   +'<div class="cb-sc"><div class="cb-art" id="cb-art">'+cbSv(pg[0]())+'</div><div class="cb-tx">'+esc(pg[1])+'</div>'+(last?'<div class="cb-mor"><b>Pengajaran</b><span>'+esc(c.m)+'</span></div>':'')+'</div>'
+   +'<div class="cb-sc"><div class="cb-art'+(typeof pg[0]==='string'?' img':'')+'" id="cb-art">'+cbPic(pg)+'</div><div class="cb-tx">'+esc(pg[1])+'</div>'+(last?'<div class="cb-mor"><b>Pengajaran</b><span>'+esc(c.m)+'</span></div>':'')+'</div>'
    +'<div class="cb-nav"><button type="button" class="chip" data-n="-1"'+(CBS.p?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1">'+(last?'Tamat ✓':'Seterusnya ›')+'</button></div>';
   const s=b.querySelector('.cb-sc');if(s)s.scrollTop=0;
 }
@@ -3704,7 +3713,7 @@ function cbOpen(){
     else if(t.dataset.say){cbSpeak(true);}
     else if(t.dataset.n){
       cbSpeak(false);const d=+t.dataset.n,n=CB[CBS.s].p.length;
-      if(d>0&&CBS.p===n-1){CBdone[CBS.s]=1;try{localStorage.setItem('kk-cbd',JSON.stringify(CBdone));}catch(_){}toast('Tamat! 🌟 Bagus!');CBS.s=-1;cbPaint();return;}
+      if(d>0&&CBS.p===n-1){CBdone[CB[CBS.s].t]=1;try{localStorage.setItem('kk-cbd',JSON.stringify(CBdone));}catch(_){}toast('Tamat! 🌟 Bagus!');CBS.s=-1;cbPaint();return;}
       CBS.p=Math.max(0,Math.min(n-1,CBS.p+d));cbPaint();
     }
   });
