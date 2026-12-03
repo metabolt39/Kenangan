@@ -1726,6 +1726,19 @@ body:has(#cb){overflow:hidden}
 .cb-card b{font-size:15px;line-height:1.3}.cb-card small{opacity:.65}
 .cb-art.img{aspect-ratio:800/436}.cb-img{display:block;width:100%;height:100%;object-fit:cover}
 .cb-th{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+
+/* rupa buku sebenar */
+.cb-top{flex-wrap:wrap}.cb-top .chip{padding:0 10px;font-size:13px}.cb-top .chip .i{width:18px;height:18px;margin:0}
+.cb-sc{perspective:1400px}
+.cb-pp{position:relative;background:var(--surface-2);background-image:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.04) 10px,transparent 26px);border-radius:4px 16px 16px 4px;padding:14px 14px 10px 20px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);box-shadow:1px 1px 0 var(--line),2px 2px 0 var(--surface),3px 3px 0 var(--line),4px 4px 0 var(--surface),5px 5px 0 var(--line),0 14px 26px -14px rgba(0,0,0,.5);margin-right:6px;transform-origin:left center}
+.cb-pp .cb-art{border-radius:6px;box-shadow:0 2px 8px -2px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.55)}
+.cb-pn{text-align:center;font:600 12px var(--font-display);opacity:.55;letter-spacing:.1em}
+.cb-fn{animation:cbfn .55s cubic-bezier(.25,.8,.3,1) both}
+.cb-fp{animation:cbfp .55s cubic-bezier(.25,.8,.3,1) both;transform-origin:right center}
+@keyframes cbfn{0%{transform:rotateY(-75deg);opacity:.15;filter:brightness(.8)}100%{transform:none;opacity:1;filter:none}}
+@keyframes cbfp{0%{transform:rotateY(75deg);opacity:.15;filter:brightness(.8)}100%{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.cb-fn,.cb-fp{animation:none}}
+.cb-card{border-radius:4px 14px 14px 4px;border-left:7px solid var(--accent,var(--teal));box-shadow:2px 3px 0 var(--line),0 10px 18px -12px rgba(0,0,0,.45)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1750,6 +1763,7 @@ body:has(#cb){overflow:hidden}
   <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M9.500 3.500h5M10.500 3.500v2.200M13.500 3.500v2.200M8.500 9a3.500 3.500 0 0 1 7 0v10a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2zM8.500 12.500h3M8.500 16h3"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 7.500A1.500 1.500 0 0 1 5 6h4.200l2 2.200H19a1.500 1.500 0 0 1 1.500 1.500V17.500A1.500 1.500 0 0 1 19 19H5a1.500 1.500 0 0 1-1.500-1.500z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.500C4 4.700 4.700 4 5.500 4H11v14H5.500A1.500 1.500 0 0 0 4 19.500zM20 5.500c0-.800-.700-1.500-1.500-1.500H13v14h5.500a1.500 1.500 0 0 1 1.500 1.500z"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6.500 9H3v6h3.500L11 19zM15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.500 9.500L12 5l9.500 4.500L12 14zM6.500 11.800V16c0 1.200 2.600 2.500 5.500 2.500s5.500-1.300 5.500-2.500v-4.200M21.500 9.500v5"/></symbol>
   <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.500"/><circle cx="6" cy="17.500" r="2.500"/><circle cx="18" cy="17.500" r="2.500"/><path d="M12 8.500v3.500M6 15V12h12v3"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/></symbol>
@@ -3702,17 +3716,17 @@ function cbVoiceNext(){const L=cbVoices();if(!L.length){toast('Tiada suara Melay
 function cbGender(){CBP=CBP==='p'?'l':'p';try{localStorage.setItem('kk-cbp',CBP);}catch(e){}toast(CBP==='p'?'Suara perempuan 👩':'Suara lelaki 👨');cbSpeak(true);}
 function cbRateNext(){const R=[.7,.85,1];CBR=R[(R.indexOf(CBR)+1)%R.length]||.85;try{localStorage.setItem('kk-cbr',CBR);}catch(e){}toast('Kelajuan: '+CBR+'×');cbSpeak(true);}
 function cbTile(){const n=CB.filter(c=>CBdone[c.t]).length;return '<button type="button" class="jt" data-act="cb-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg></span><span class="jt-t"><b>Buku Cerita</b><span>Cerita bergambar'+(n?' · ✓ '+n+'/'+CB.length:' untuk anak-anak')+'</span></span></button>';}
-function cbPaint(){
+function cbPaint(dir){
   const b=document.getElementById('cb-b');if(!b)return;
   if(CBS.s<0){
     b.innerHTML='<div class="cb-sc"><div class="cb-grid">'+CB.map((c,i)=>'<button type="button" class="cb-card" data-s="'+i+'"><span class="cb-th">'+cbPic(c.p[0])+'</span><b>'+esc(c.t)+(CBdone[c.t]?' ✓':'')+'</b><small>'+c.p.length+' muka surat</small></button>').join('')+'</div></div>';
     return;
   }
   const c=CB[CBS.s],n=c.p.length,pg=c.p[CBS.p],last=CBS.p===n-1;
-  b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">‹ Senarai</button><button type="button" class="chip" data-say="1" aria-label="Bacakan">🔊</button><button type="button" class="chip" data-gd="1" aria-label="Lelaki atau perempuan">'+(CBP==='p'?'👩':'👨')+'</button><button type="button" class="chip" data-vo="1" aria-label="Tukar suara">Suara</button><button type="button" class="chip" data-rt="1" aria-label="Tukar kelajuan">⏩</button><span class="cb-pg">'+(CBS.p+1)+' / '+n+'</span></div>'
-   +'<div class="cb-sc"><div class="cb-art'+(typeof pg[0]==='string'?' img':'')+'" id="cb-art">'+cbPic(pg)+'</div><div class="cb-tx">'+esc(pg[1])+'</div>'+(last?'<div class="cb-mor"><b>Pengajaran</b><span>'+esc(c.m)+'</span></div>':'')+'</div>'
+  b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">‹ Senarai</button><button type="button" class="chip" data-say="1" aria-label="Bacakan"><svg class="i" aria-hidden="true"><use href="#i-speaker"></use></svg></button><button type="button" class="chip" data-gd="1" aria-label="Lelaki atau perempuan">'+(CBP==='p'?'Wanita':'Lelaki')+'</button><button type="button" class="chip" data-vo="1" aria-label="Tukar suara">Suara</button><button type="button" class="chip" data-rt="1" aria-label="Tukar kelajuan">'+CBR+'×</button></div>'
+   +'<div class="cb-sc"><div class="cb-pp'+(dir?' cb-f'+dir:'')+'"><div class="cb-art'+(typeof pg[0]==='string'?' img':'')+'" id="cb-art">'+cbPic(pg)+'</div><div class="cb-tx">'+esc(pg[1])+'</div>'+(last?'<div class="cb-mor"><b>Pengajaran</b><span>'+esc(c.m)+'</span></div>':'')+'<div class="cb-pn">'+(CBS.p+1)+' / '+n+'</div></div></div>'
    +'<div class="cb-nav"><button type="button" class="chip" data-n="-1"'+(CBS.p?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1">'+(last?'Tamat ✓':'Seterusnya ›')+'</button></div>';
-  const s=b.querySelector('.cb-sc');if(s)s.scrollTop=0;
+  const sc=b.querySelector('.cb-sc');if(sc)sc.scrollTop=0;
 }
 function cbOpen(){
   if(document.getElementById('cb'))return;
@@ -3730,16 +3744,16 @@ function cbOpen(){
     else if(t.dataset.say){cbSpeak(true);}
     else if(t.dataset.vo){cbVoiceNext();}
     else if(t.dataset.gd){cbGender();cbPaint();}
-    else if(t.dataset.rt){cbRateNext();}
+    else if(t.dataset.rt){cbRateNext();cbPaint();}
     else if(t.dataset.n){
       cbSpeak(false);const d=+t.dataset.n,n=CB[CBS.s].p.length;
       if(d>0&&CBS.p===n-1){CBdone[CB[CBS.s].t]=1;try{localStorage.setItem('kk-cbd',JSON.stringify(CBdone));}catch(_){}toast('Tamat! 🌟 Bagus!');CBS.s=-1;cbPaint();return;}
-      CBS.p=Math.max(0,Math.min(n-1,CBS.p+d));cbPaint();
+      CBS.p=Math.max(0,Math.min(n-1,CBS.p+d));cbPaint(d>0?'n':'p');
     }
   });
   let x0=null;
-  o.addEventListener('touchstart',e=>{x0=e.target.closest('#cb-art')?e.touches[0].clientX:null;},{passive:true});
-  o.addEventListener('touchend',e=>{if(x0==null||CBS.s<0)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;const n=CB[CBS.s].p.length;if(dx<0&&CBS.p<n-1){cbSpeak(false);CBS.p++;cbPaint();}else if(dx>0&&CBS.p>0){cbSpeak(false);CBS.p--;cbPaint();}},{passive:true});
+  o.addEventListener('touchstart',e=>{x0=e.target.closest('.cb-pp')?e.touches[0].clientX:null;},{passive:true});
+  o.addEventListener('touchend',e=>{if(x0==null||CBS.s<0)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;const n=CB[CBS.s].p.length;if(dx<0&&CBS.p<n-1){cbSpeak(false);CBS.p++;cbPaint('n');}else if(dx>0&&CBS.p>0){cbSpeak(false);CBS.p--;cbPaint('p');}},{passive:true});
 }
 
 /* ---------- Hiburan ringan (pantun, teka-teki, jenaka, fakta, kuiz) ---------- */
