@@ -78,5 +78,20 @@
         }
       ]
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./?a=kongsi",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "photos",
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
+    }
+  }
 }

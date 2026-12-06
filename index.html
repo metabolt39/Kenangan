@@ -6007,10 +6007,25 @@ function go(tab){if(location.hash==='#'+tab)render();else location.hash='#'+tab;
 
 /* ---------- suka, komen, nota, padam ---------- */
 let SC=(()=>{try{const a=new URLSearchParams(location.search).get('a')||'';if(a)history.replaceState(null,'',location.pathname+location.hash);return a;}catch(e){return '';}})();
+async function kongsiMasuk(){
+  try{
+    if(!window.caches)return;
+    const c=await caches.open('kk-share'),ks=await c.keys(),fl=[];
+    for(const k of ks){
+      const r=await c.match(k);if(!r)continue;
+      const b=await r.blob();
+      fl.push(new File([b],decodeURIComponent(r.headers.get('X-Name')||'kongsi.jpg'),{type:b.type,lastModified:+r.headers.get('X-Mod')||Date.now()}));
+      await c.delete(k);
+    }
+    if(!fl.length||!canAct())return;
+    openSheet();addFiles(fl);
+  }catch(e){}
+}
 function runShortcut(){
   if(!SC||!S.ready||!S.myId)return;
   const a=SC;SC='';
   if(a==='baru'){openSheet();return;}
+  if(a==='kongsi'){kongsiMasuk();return;}
   go('keluarga');
   setTimeout(()=>{if(a==='loc1')locStart(1);else if(a==='loc8')locStart(8);else if(a==='sampai')locOk();},300);
 }
