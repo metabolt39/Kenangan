@@ -1782,11 +1782,15 @@ body:has(#cb){overflow:hidden}
 .feed>.intl .chip{box-shadow:none!important}
 .feed>.rv,.feed>.rv.rv-in{transform:none!important}
 .feed>.intl{margin:0!important}
+.intl-e{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--accent,#2f9e7a) 15%,transparent);color:var(--accent,#2f9e7a);font-size:0;line-height:0}
+.intl-e .i{width:22px;height:22px;margin:0}
+.intl-t small .i{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
   <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20.5h16v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16.5c2.7 2 5.3-1.5 8 0s5.3 1 8 0M12 12.500V9M12 4.500c1.200 1.200 1.200 2.300 0 3.500-1.200-1.200-1.200-2.300 0-3.500z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M9 9h.01M12 12h.01M15 15h.01M15 9h.01M9 15h.01"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.500h10V9M7 17H4.500v-7a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v7H17"/><rect x="7" y="14" width="10" height="6.500" rx="1"/></symbol>
@@ -2194,7 +2198,7 @@ function renderSet(){
     const b2=$('sg-loc');if(b2)b2.textContent=city?city:'Bandar untuk cuaca dan waktu solat';
   }catch(e){}
   $('set-admin').hidden=!S.isOwner;
-  try{let v=$('app-ver');if(!v){v=document.createElement('p');v.id='app-ver';v.style.cssText='margin:18px 0 6px;text-align:center;font-size:12px;color:var(--ink-2);opacity:.8';$('set-admin').parentNode.appendChild(v);}v.textContent='Versi 7 Dis · jarak kad tetap (K)';}catch(e){}
+  try{let v=$('app-ver');if(!v){v=document.createElement('p');v.id='app-ver';v.style.cssText='margin:18px 0 6px;text-align:center;font-size:12px;color:var(--ink-2);opacity:.8';$('set-admin').parentNode.appendChild(v);}v.textContent='Versi 7 Dis · ikon garis (L)';}catch(e){}
   const nt=ntOn(); $('nt-b').textContent=nt?'Matikan notifikasi':'Hidupkan notifikasi';
   {const tb=$('nt-test'),st=$('nt-st');if(tb)tb.hidden=!(PUSH_URL&&nt);if(st)st.textContent=!PUSH_URL||!nt?'':S.pushOn?'✓ Peranti ini sudah didaftar untuk notifikasi.':(S.pushErr?'✗ Belum didaftar: '+S.pushErr:'Mendaftar peranti…');}
   $('set-nt').textContent=(PUSH_URL&&nt)?'Hidup. Anda akan dapat pemberitahuan di skrin walaupun app ditutup, bila ada kenangan, komen atau reaksi baharu.':PUSH_URL?'Dapatkan pemberitahuan di skrin bila ada kenangan, komen atau reaksi baharu, walaupun app ditutup. Setiap ahli perlu hidupkan sekali di peranti masing-masing.':nt?'Hidup. Anda dapat pemberitahuan bila ada kenangan, komen atau reaksi baharu, selagi app terbuka di latar belakang.':'Dapatkan pemberitahuan bila ada kenangan, komen atau reaksi baharu. Berfungsi bila app terbuka di latar belakang; app yang ditutup sepenuhnya tidak boleh menghantar pemberitahuan.';
@@ -3872,8 +3876,8 @@ function hbHtml(){
   if(Array.isArray(it))body='<b>'+esc(it[0])+'</b>'+(S.hbShow?'<span><b>'+esc(it[1])+'</b></span>':'<div class="intl-b"><button type="button" class="chip" data-act="hb-show">Lihat jawapan</button></div>');
   else if(c[0]==='pantun')body='<b class="hb-p">'+it.split('|').map(esc).join('<br>')+'</b>';
   else body='<b>'+esc(it)+'</b>';
-  const chips=HB.map((x,i)=>'<button type="button" class="chip hbc'+(i===S.hbT?' pri':'')+'" data-act="hb-cat" data-v="'+i+'">'+x[1]+' '+x[2]+'</button>').join('');
-  return '<div class="intl hb"><span class="intl-e">'+c[1]+'</span><div class="intl-t"><small>Hiburan ringan</small><div class="intl-b hbcs">'+chips+'</div>'+body+'<div class="intl-b"><button type="button" class="chip" data-act="hb-next">Lagi ›</button></div></div></div>';
+  const chips=HB.map((x,i)=>'<button type="button" class="chip hbc'+(i===S.hbT?' pri':'')+'" data-act="hb-cat" data-v="'+i+'">'+x[2]+'</button>').join('');
+  return '<div class="intl hb"><span class="intl-e">'+icon('smile')+'</span><div class="intl-t"><small>Hiburan ringan</small><div class="intl-b hbcs">'+chips+'</div>'+body+'<div class="intl-b"><button type="button" class="chip" data-act="hb-next">Lagi ›</button></div></div></div>';
 }
 /* ---------- Tahukah awak? (fakta keluarga harian daripada salasilah) ---------- */
 S.kfN=0;S.kfShow=false;
@@ -5430,13 +5434,13 @@ function interludes(){
   // 1 kenangan rawak
   if(withPh.length){
     const p=withPh[S.rndSeed%withPh.length];
-    out.push('<div class="intl rnd"><img class="intl-i"'+isrc(p.photos[0])+' alt="" loading="lazy"><div class="intl-t"><small>🎲 Kenangan rawak</small><b>'+esc(p.place||nameOf(p.authorId))+'</b><span>'+esc(fmtDate(p.takenOn)||'')+(p.text?' · '+esc(p.text.slice(0,60)):'')+'</span><div class="intl-b"><button type="button" class="chip" data-act="nt-go" data-id="'+esc(p.id)+'">Buka</button><button type="button" class="chip" data-act="rnd-more">Lagi</button></div></div></div>');
+    out.push('<div class="intl rnd"><img class="intl-i"'+isrc(p.photos[0])+' alt="" loading="lazy"><div class="intl-t"><small>'+icon('dice')+' Kenangan rawak</small><b>'+esc(p.place||nameOf(p.authorId))+'</b><span>'+esc(fmtDate(p.takenOn)||'')+(p.text?' · '+esc(p.text.slice(0,60)):'')+'</span><div class="intl-b"><button type="button" class="chip" data-act="nt-go" data-id="'+esc(p.id)+'">Buka</button><button type="button" class="chip" data-act="rnd-more">Lagi</button></div></div></div>');
   }
   // 2 pada hari ini tahun lalu
   const fl=P.filter(p=>p.takenOn&&p.takenOn.slice(5)===td.slice(5)&&+p.takenOn.slice(0,4)<yr);
   if(fl.length){
     const p=fl[0],n=yr-(+p.takenOn.slice(0,4));
-    out.push('<div class="intl"><span class="intl-e">🕰️</span><div class="intl-t"><small>Hari ini '+n+' tahun lalu</small><b>'+esc(p.place||p.text.slice(0,40)||'Kenangan keluarga')+'</b><span>'+esc(fmtDate(p.takenOn))+'</span><div class="intl-b"><button type="button" class="chip" data-act="nt-go" data-id="'+esc(p.id)+'">Lihat semula</button></div></div></div>');
+    out.push('<div class="intl"><span class="intl-e">'+icon('clock')+'</span><div class="intl-t"><small>Hari ini '+n+' tahun lalu</small><b>'+esc(p.place||p.text.slice(0,40)||'Kenangan keluarga')+'</b><span>'+esc(fmtDate(p.takenOn))+'</span><div class="intl-b"><button type="button" class="chip" data-act="nt-go" data-id="'+esc(p.id)+'">Lihat semula</button></div></div></div>');
   }
   // 3 fakta
   const places={},auth={};let ph=0;
@@ -5446,14 +5450,14 @@ function interludes(){
   if(tp)facts.push('Tempat paling banyak kenangan: '+tp+' ('+places[tp]+' kali).');
   if(ta)facts.push(nameOf(ta)+' paling rajin berkongsi, '+auth[ta]+' kenangan setakat ini.');
   facts.push('Ada '+Object.keys(places).length+' tempat berbeza dalam peta kenangan anda.');
-  out.push('<div class="intl"><span class="intl-e">💡</span><div class="intl-t"><small>Tahukah anda?</small><b>'+esc(facts[doy%facts.length])+'</b></div></div>');
+  out.push('<div class="intl"><span class="intl-e">'+icon('bulb')+'</span><div class="intl-t"><small>Tahukah anda?</small><b>'+esc(facts[doy%facts.length])+'</b></div></div>');
   // keluarga (daripada salasilah)
   try{const L=kfFacts();if(L.length){const x=L[(dayOfYear()*7+S.kfN)%L.length];
-    out.push('<div class="intl"><span class="intl-e">🌳</span><div class="intl-t"><small>Tahukah anda? · Keluarga</small>'+(x.q?'<b>'+x.q+'</b>'+(S.kfShow?'<span>'+x.a+'</span>':'<div class="intl-b"><button type="button" class="chip" data-act="kf-show">Lihat jawapan</button></div>'):'<b>'+x.t+'</b>')+'<div class="intl-b"><button type="button" class="chip" data-act="kf-next">Fakta lain ›</button></div></div></div>');}}catch(e){}
+    out.push('<div class="intl"><span class="intl-e">'+icon('tree')+'</span><div class="intl-t"><small>Tahukah anda? · Keluarga</small>'+(x.q?'<b>'+x.q+'</b>'+(S.kfShow?'<span>'+x.a+'</span>':'<div class="intl-b"><button type="button" class="chip" data-act="kf-show">Lihat jawapan</button></div>'):'<b>'+x.t+'</b>')+'<div class="intl-b"><button type="button" class="chip" data-act="kf-next">Fakta lain ›</button></div></div></div>');}}catch(e){}
   try{out.push(hbHtml());}catch(e){}
   // 4 doa
   const d=DOA[(doy+3)%DOA.length];
-  out.push('<div class="intl"><span class="intl-e">🤲</span><div class="intl-t"><small>Doa · '+esc(d[0])+'</small><div class="ar" dir="rtl" lang="ar">'+d[1]+'</div><span>'+esc(d[2])+'</span></div></div>');
+  out.push('<div class="intl"><span class="intl-e">'+icon('mosque')+'</span><div class="intl-t"><small>Doa · '+esc(d[0])+'</small><div class="ar" dir="rtl" lang="ar">'+d[1]+'</div><span>'+esc(d[2])+'</span></div></div>');
   return hmFilter(out);
 }
 /* tarik ke bawah untuk muat semula */
