@@ -1751,6 +1751,7 @@ body:has(#cb){overflow:hidden}
   :root:not([data-skin^="kartun"]) .feed:not(.mas) .pic,:root:not([data-skin^="kartun"]) .feed:not(.mas) .photos.one .pic img{border-radius:0;box-shadow:none!important}
   :root:not([data-skin^="kartun"]) .feed:not(.mas) .acts{border-top:0;margin:0;padding:6px 8px 10px}
 }
+.act[data-act="like"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5153,10 +5154,10 @@ function rxHtml(p){
   const cnt={}; ls.forEach(l=>{cnt[l.r]=(cnt[l.r]||0)+1;});
   const open=S.rxOpen===p.id, ro=S.canWrite===false;
   const list=open?RX.concat(RXOLD.filter(e=>cnt[e])):RXALL.filter(e=>cnt[e]);
-  if(!list.length&&ro)return '';
+  if(!list.length)return '';
   return '<div class="rxs" role="group" aria-label="Reaksi">'+list.map(e=>'<button type="button" class="rx" data-act="rx" data-id="'+esc(p.id)+'" data-v="'+e+'" aria-pressed="'+(!!mine&&mine.r===e)+'"'+(ro?' disabled':'')+'><span aria-hidden="true">'+e+'</span>'+(cnt[e]?'<b>'+cnt[e]+'</b>':'')+'</button>').join('')+
     (ls.length?'<button type="button" class="rx more" data-act="rx-who" data-id="'+esc(p.id)+'" aria-expanded="'+(S.whoOpen===p.id)+'"><svg class="i" aria-hidden="true"><use href="#i-users"></use></svg>Siapa</button>':'')+
-    (ro?'':'<button type="button" class="rx more" data-act="rx-more" data-id="'+esc(p.id)+'" aria-expanded="'+open+'" aria-label="Reaksi lain">'+(open?'Tutup':'<svg class="i" aria-hidden="true"><use href="#i-smile"></use></svg>Reaksi')+'</button>')+'</div>'+
+    (!ro&&open?'<button type="button" class="rx more" data-act="rx-more" data-id="'+esc(p.id)+'" aria-expanded="true" aria-label="Tutup reaksi">Tutup</button>':'')+'</div>'+
     (S.whoOpen===p.id&&ls.length?'<ul class="whol">'+ls.slice().sort((a,b)=>(a.uid===S.myId?-1:b.uid===S.myId?1:0)).map(l=>'<li><span aria-hidden="true">'+l.r+'</span>'+esc(l.uid===S.myId?'Anda':nameOf(l.uid))+'</li>').join('')+'</ul>':'');
 }
 function postHtml(p,m){
@@ -6561,6 +6562,24 @@ async function deleteAlbum(){
   document.addEventListener('visibilitychange',()=>{if(ss.hidden)return;if(document.hidden)clearTimeout(SS.tm);else if(SS.playing)SS.tm=setTimeout(()=>ssShow(SS.i+1),1200);});
 })();
 let _sy=0;window.addEventListener('scroll',()=>{const y=window.scrollY;$('bar').classList.toggle('sc',y>24);const f=$('fab');if(f){if(y>_sy+6&&y>160)f.classList.add('mini');else if(y<_sy-6||y<=160)f.classList.remove('mini');}_sy=y;},{passive:true});
+/* tekan lama Suka = buka pilihan reaksi */
+let LPX=0;
+(function(){
+  let tm=0,sx=0,sy=0;
+  const stop=()=>{if(tm){clearTimeout(tm);tm=0;}};
+  document.addEventListener('pointerdown',e=>{
+    const b=e.target.closest&&e.target.closest('.act[data-act="like"]');
+    if(!b||!b.dataset.id)return;
+    stop();sx=e.clientX;sy=e.clientY;const id=b.dataset.id;
+    tm=setTimeout(()=>{tm=0;LPX=Date.now();try{if(navigator.vibrate)navigator.vibrate(15);}catch(x){}S.rxOpen=id;render();},450);
+  },{passive:true});
+  document.addEventListener('pointermove',e=>{if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))stop();},{passive:true});
+  ['pointerup','pointercancel','scroll'].forEach(n=>document.addEventListener(n,stop,{passive:true,capture:true}));
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.act[data-act="like"]'))e.preventDefault();});
+  document.addEventListener('click',e=>{
+    if(LPX&&Date.now()-LPX<900&&e.target.closest&&e.target.closest('.act[data-act="like"]')){e.stopImmediatePropagation();e.preventDefault();}
+  },true);
+})();
 document.addEventListener('click',e=>{
   if(e.target===$('sheet')){closeSheet();return;}
   if(e.target===$('set')){closeSet();return;}
@@ -6811,7 +6830,7 @@ document.addEventListener('click',e=>{
   else if(a==='album-del-yes')deleteAlbum();
   else if(a==='pin'){S.pin=(S.pin===v&&S.tab==='peta')?'':v;if(S.tab!=='peta')go('peta');else render();}
   else if(a==='like'){if(t.getAttribute('aria-pressed')!=='true')burst(t);toggleLike(id);}
-  else if(a==='rx'){burst(t,v);setReaction(id,v);}
+  else if(a==='rx'){burst(t,v);S.rxOpen='';setReaction(id,v);}
   else if(a==='rx-who'){S.whoOpen=S.whoOpen===id?'':id;render();}
   else if(a==='rx-more'){S.rxOpen=S.rxOpen===id?'':id;render();}
   else if(a==='cm'){
