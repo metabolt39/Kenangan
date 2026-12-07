@@ -1742,8 +1742,8 @@ body:has(#cb){overflow:hidden}
 /* feed penuh tepi (telefon) */
 @media (max-width:640px){
   body{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
-  :root:not([data-skin^="kartun"]) .feed:not(.mas){gap:0;margin-inline:-10px}
-  :root:not([data-skin^="kartun"]) .feed:not(.mas)>.post{border:0;border-radius:0;box-shadow:none;background:transparent;border-bottom:1px solid var(--line)}
+  :root:not([data-skin^="kartun"]) .feed:not(.mas){gap:10px;margin-inline:-10px;background:color-mix(in srgb,var(--bg) 84%,#000)}
+  :root:not([data-skin^="kartun"]) .feed:not(.mas)>.post{border:0;border-radius:0;box-shadow:none!important;background:var(--surface)!important}
   :root:not([data-skin^="kartun"]) .feed:not(.mas) .phead{padding:14px 8px 8px 14px}
   :root:not([data-skin^="kartun"]) .feed:not(.mas) .body{padding:10px 14px 4px}
   :root:not([data-skin^="kartun"]) .feed:not(.mas) .photos{padding:0;gap:2px}
