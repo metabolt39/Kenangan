@@ -1779,6 +1779,7 @@ body:has(#cb){overflow:hidden}
 .offb{position:fixed;left:50%;transform:translateX(-50%);width:max-content;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:89;max-width:min(92vw,420px);padding:8px 16px;border-radius:99px;background:#3b2f1c;color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);text-align:center}
 .offb.ok{background:#1f6a4a}
 .offb[hidden]{display:none}
+.feed>.intl .chip{box-shadow:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5714,6 +5715,9 @@ function masonry(){
     kids.forEach(c=>{if(MRO)MRO.observe(c);});
   });
 }
+const _masAll=()=>document.querySelectorAll('.feed.mas').forEach(masLay);
+window.addEventListener('load',()=>setTimeout(_masAll,300));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(_masAll,100));
 let _mrT=0;window.addEventListener('resize',()=>{cancelAnimationFrame(_mrT);_mrT=requestAnimationFrame(masonry);});
 function todayStrip(){
   const it=[],bc=[];
