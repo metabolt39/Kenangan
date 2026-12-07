@@ -1752,6 +1752,17 @@ body:has(#cb){overflow:hidden}
   :root:not([data-skin^="kartun"]) .feed:not(.mas) .acts{border-top:0;margin:0;padding:6px 8px 10px}
 }
 .act[data-act="like"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+/* feed rata (tablet) */
+@media (min-width:641px){
+  :root:not([data-skin^="kartun"]) .feed{gap:10px;background:color-mix(in srgb,var(--bg) 84%,#000)}
+  :root:not([data-skin^="kartun"]) .feed>.post{border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--surface)!important}
+  :root:not([data-skin^="kartun"]) .feed>.intl{border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--surface)!important;padding:14px}
+  :root:not([data-skin^="kartun"]) .feed .phead{padding:14px 10px 10px 16px}
+  :root:not([data-skin^="kartun"]) .feed .body{padding:12px 16px 4px}
+  :root:not([data-skin^="kartun"]) .feed .photos{padding:0;gap:2px}
+  :root:not([data-skin^="kartun"]) .feed .pic,:root:not([data-skin^="kartun"]) .feed .photos.one .pic img{border-radius:0;box-shadow:none!important}
+  :root:not([data-skin^="kartun"]) .feed .acts{border-top:0;margin:0;padding:6px 10px 10px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -6563,7 +6574,7 @@ async function deleteAlbum(){
 })();
 let _sy=0;window.addEventListener('scroll',()=>{const y=window.scrollY;$('bar').classList.toggle('sc',y>24);const f=$('fab');if(f){if(y>_sy+6&&y>160)f.classList.add('mini');else if(y<_sy-6||y<=160)f.classList.remove('mini');}_sy=y;},{passive:true});
 /* tekan lama Suka = buka pilihan reaksi */
-let LPX=0;
+let LPX=0,RXT=0;
 (function(){
   let tm=0,sx=0,sy=0;
   const stop=()=>{if(tm){clearTimeout(tm);tm=0;}};
@@ -6571,7 +6582,7 @@ let LPX=0;
     const b=e.target.closest&&e.target.closest('.act[data-act="like"]');
     if(!b||!b.dataset.id)return;
     stop();sx=e.clientX;sy=e.clientY;const id=b.dataset.id;
-    tm=setTimeout(()=>{tm=0;LPX=Date.now();try{if(navigator.vibrate)navigator.vibrate(15);}catch(x){}S.rxOpen=id;render();},450);
+    tm=setTimeout(()=>{tm=0;LPX=Date.now();try{if(navigator.vibrate)navigator.vibrate(15);}catch(x){}S.rxOpen=id;render();clearTimeout(RXT);RXT=setTimeout(()=>{if(S.rxOpen===id){S.rxOpen='';render();}},3500);},450);
   },{passive:true});
   document.addEventListener('pointermove',e=>{if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))stop();},{passive:true});
   ['pointerup','pointercancel','scroll'].forEach(n=>document.addEventListener(n,stop,{passive:true,capture:true}));
@@ -6830,7 +6841,7 @@ document.addEventListener('click',e=>{
   else if(a==='album-del-yes')deleteAlbum();
   else if(a==='pin'){S.pin=(S.pin===v&&S.tab==='peta')?'':v;if(S.tab!=='peta')go('peta');else render();}
   else if(a==='like'){if(t.getAttribute('aria-pressed')!=='true')burst(t);toggleLike(id);}
-  else if(a==='rx'){burst(t,v);S.rxOpen='';setReaction(id,v);}
+  else if(a==='rx'){burst(t,v);clearTimeout(RXT);S.rxOpen='';setReaction(id,v);}
   else if(a==='rx-who'){S.whoOpen=S.whoOpen===id?'':id;render();}
   else if(a==='rx-more'){S.rxOpen=S.rxOpen===id?'':id;render();}
   else if(a==='cm'){
