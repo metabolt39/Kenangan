@@ -1754,7 +1754,9 @@ body:has(#cb){overflow:hidden}
 .act[data-act="like"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 /* feed rata (tablet) */
 @media (min-width:641px){
-  :root:not([data-skin^="kartun"]) .feed{gap:10px;background:color-mix(in srgb,var(--bg) 84%,#000)}
+  :root:not([data-skin^="kartun"]) .feed:not(.mas){gap:10px}
+  :root:not([data-skin^="kartun"]) .feed.mas{row-gap:0;column-gap:12px}
+  :root:not([data-skin^="kartun"]) .feed{background:color-mix(in srgb,var(--bg) 84%,#000)}
   :root:not([data-skin^="kartun"]) .feed>.post{border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--surface)!important}
   :root:not([data-skin^="kartun"]) .feed>.intl{border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--surface)!important;padding:14px}
   :root:not([data-skin^="kartun"]) .feed .phead{padding:14px 10px 10px 16px}
@@ -5673,7 +5675,7 @@ const MRO=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>{
   const c=e.target,f=c.parentElement;
   if(f&&f.classList.contains('mas'))c.style.gridRowEnd='span '+Math.ceil((c.getBoundingClientRect().height+MGAP)/4);
 })):null;
-const MGAP=20;
+const MGAP=12;
 function masonry(){
   document.querySelectorAll('.feed').forEach(f=>{
     const cols=getComputedStyle(f).gridTemplateColumns.split(' ').length,kids=[].slice.call(f.children);
