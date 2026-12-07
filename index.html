@@ -1785,6 +1785,11 @@ body:has(#cb){overflow:hidden}
 .intl-e{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--accent,#2f9e7a) 15%,transparent);color:var(--accent,#2f9e7a);font-size:0;line-height:0}
 .intl-e .i{width:22px;height:22px;margin:0}
 .intl-t small .i{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
+/* jarak seragam kotak di atas (lajur sisi) */
+.uside{display:flex;flex-direction:column;gap:14px;padding-top:14px}
+.uside>:not(.sec){margin-top:0!important;margin-bottom:0!important}
+.uside>.sec{margin:6px 0 -4px}
+.uside>*{min-width:0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2198,7 +2203,7 @@ function renderSet(){
     const b2=$('sg-loc');if(b2)b2.textContent=city?city:'Bandar untuk cuaca dan waktu solat';
   }catch(e){}
   $('set-admin').hidden=!S.isOwner;
-  try{let v=$('app-ver');if(!v){v=document.createElement('p');v.id='app-ver';v.style.cssText='margin:18px 0 6px;text-align:center;font-size:12px;color:var(--ink-2);opacity:.8';$('set-admin').parentNode.appendChild(v);}v.textContent='Versi 7 Dis · ikon garis (L)';}catch(e){}
+  try{let v=$('app-ver');if(!v){v=document.createElement('p');v.id='app-ver';v.style.cssText='margin:18px 0 6px;text-align:center;font-size:12px;color:var(--ink-2);opacity:.8';$('set-admin').parentNode.appendChild(v);}v.textContent='Versi 8 Dis · jarak kotak atas (M)';}catch(e){}
   const nt=ntOn(); $('nt-b').textContent=nt?'Matikan notifikasi':'Hidupkan notifikasi';
   {const tb=$('nt-test'),st=$('nt-st');if(tb)tb.hidden=!(PUSH_URL&&nt);if(st)st.textContent=!PUSH_URL||!nt?'':S.pushOn?'✓ Peranti ini sudah didaftar untuk notifikasi.':(S.pushErr?'✗ Belum didaftar: '+S.pushErr:'Mendaftar peranti…');}
   $('set-nt').textContent=(PUSH_URL&&nt)?'Hidup. Anda akan dapat pemberitahuan di skrin walaupun app ditutup, bila ada kenangan, komen atau reaksi baharu.':PUSH_URL?'Dapatkan pemberitahuan di skrin bila ada kenangan, komen atau reaksi baharu, walaupun app ditutup. Setiap ahli perlu hidupkan sekali di peranti masing-masing.':nt?'Hidup. Anda dapat pemberitahuan bila ada kenangan, komen atau reaksi baharu, selagi app terbuka di latar belakang.':'Dapatkan pemberitahuan bila ada kenangan, komen atau reaksi baharu. Berfungsi bila app terbuka di latar belakang; app yang ditutup sepenuhnya tidak boleh menghantar pemberitahuan.';
