@@ -1790,6 +1790,22 @@ body:has(#cb){overflow:hidden}
 .uside>:not(.sec){margin-top:0!important;margin-bottom:0!important}
 .uside>.sec{margin:6px 0 -4px}
 .uside>*{min-width:0}
+.wn-btn{display:flex;align-items:center;gap:8px;width:100%;margin:18px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.wn-btn b{font-size:13px;font-weight:700}
+.wn-btn span{margin-left:auto;font-size:13px;color:var(--accent);font-weight:600}
+.wn-btn .i{width:16px;height:16px;color:var(--accent)}
+.wn-box{width:min(94vw,520px);max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.wn-l{overflow-y:auto;padding:4px 2px 10px;display:grid;gap:12px}
+.wn-r{padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.wn-r.cur{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:var(--accent-soft)}
+.wn-r header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wn-r header small{margin-left:auto;color:var(--ink-2);font-size:12px}
+.wn-v{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:9px;background:var(--accent);color:#fff;font-weight:800;font-size:13px}
+.wn-r ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wn-r li{font-size:14px;line-height:1.5}
+.wn-tg{display:inline-block;margin-right:7px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;vertical-align:1px}
+.wn-tg.n{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.wn-tg.b{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink-2)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2203,7 +2219,7 @@ function renderSet(){
     const b2=$('sg-loc');if(b2)b2.textContent=city?city:'Bandar untuk cuaca dan waktu solat';
   }catch(e){}
   $('set-admin').hidden=!S.isOwner;
-  try{let v=$('app-ver');if(!v){v=document.createElement('p');v.id='app-ver';v.style.cssText='margin:18px 0 6px;text-align:center;font-size:12px;color:var(--ink-2);opacity:.8';$('set-admin').parentNode.appendChild(v);}v.textContent='Versi 8 Dis · mesej ralat mesra (P)';}catch(e){}
+  try{let v=$('app-ver');if(!v){v=document.createElement('button');v.type='button';v.id='app-ver';v.className='wn-btn';v.dataset.act='wn';$('set-admin').parentNode.appendChild(v);}v.innerHTML='<b>Versi '+WN[0].d+' · '+WN[0].v+'</b><span>Apa yang baharu</span><svg class="i" aria-hidden="true"><use href="#i-chev"></use></svg>';}catch(e){}
   const nt=ntOn(); $('nt-b').textContent=nt?'Matikan notifikasi':'Hidupkan notifikasi';
   {const tb=$('nt-test'),st=$('nt-st');if(tb)tb.hidden=!(PUSH_URL&&nt);if(st)st.textContent=!PUSH_URL||!nt?'':S.pushOn?'✓ Peranti ini sudah didaftar untuk notifikasi.':(S.pushErr?'✗ Belum didaftar: '+S.pushErr:'Mendaftar peranti…');}
   $('set-nt').textContent=(PUSH_URL&&nt)?'Hidup. Anda akan dapat pemberitahuan di skrin walaupun app ditutup, bila ada kenangan, komen atau reaksi baharu.':PUSH_URL?'Dapatkan pemberitahuan di skrin bila ada kenangan, komen atau reaksi baharu, walaupun app ditutup. Setiap ahli perlu hidupkan sekali di peranti masing-masing.':nt?'Hidup. Anda dapat pemberitahuan bila ada kenangan, komen atau reaksi baharu, selagi app terbuka di latar belakang.':'Dapatkan pemberitahuan bila ada kenangan, komen atau reaksi baharu. Berfungsi bila app terbuka di latar belakang; app yang ditutup sepenuhnya tidak boleh menghantar pemberitahuan.';
@@ -6678,6 +6694,7 @@ document.addEventListener('click',e=>{
   else if(a==='invite')inviteMember();
   else if(a==='backup')backupAll();
   else if(a==='reload'){location.reload();}
+  else if(a==='wn'){wnOpen();}
   else if(a==='nt')ntToggle();
   else if(a==='info-tg'){S.infoOpen=!S.infoOpen;try{localStorage.setItem('kk-info',S.infoOpen?'1':'0');}catch(e){}render();}
   else if(a==='mz-pp')mzPP();
@@ -6993,6 +7010,25 @@ function failMsg(e,v){
   if(/exhausted|quota/.test(c))return 'Had harian pelayan dicapai. Cuba lagi esok.';
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
+/* catatan versi */
+const WN=[
+ {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
+ {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
+ {v:'M',d:'8 Dis',n:'Susunan lebih kemas',t:[['b','Kotak di atas feed kini jaraknya sekata, tak lagi naik turun bila ada notifikasi.']]},
+ {v:'L',d:'7 Dis',n:'Rupa lebih kemas',t:[['n','Ikon garis pada kad Tahukah anda, Kenangan rawak dan Hiburan, ganti emoji.'],['n','Pemapar gambar: gambar mengembang dari kad, leret ke bawah untuk tutup.'],['n','Jalur "Tiada internet" dan kad kelabu berkilau semasa memuat.']]},
+ {v:'K',d:'7 Dis',n:'Feed baharu',t:[['n','Feed penuh ke tepi macam apl media sosial, dengan jalur antara kenangan.'],['n','Tekan lama Suka untuk pilih reaksi.'],['n','Android: kongsi gambar terus dari galeri ke Kenangan.'],['b','Susunan 2 lajur di tablet tak lagi ada ruang kosong.']]},
+ {v:'J',d:'Awal Dis',n:'Buku Cerita dan ikon',t:[['n','Buku Cerita: 8 cerita bergambar dengan suara Malay, wanita dan lelaki.'],['n','Logo Kenangan baharu pada header dan ikon app.'],['n','Widget waktu solat untuk iPhone.']]}
+];
+function wnOpen(){
+  if(document.getElementById('wn'))return;
+  const o=document.createElement('div');o.id='wn';o.className='ucw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Apa yang baharu');
+  o.innerHTML='<div class="ucb wn-box"><div class="ls-h"><h2>Apa yang baharu</h2><button type="button" class="chip" data-x="1" aria-label="Tutup">Tutup</button></div><div class="wn-l">'
+   +WN.map((r,k)=>'<section class="wn-r'+(k?'':' cur')+'"><header><span class="wn-v">'+esc(r.v)+'</span><b>'+esc(r.n)+'</b><small>'+esc(r.d)+(k?'':' · terkini')+'</small></header><ul>'
+   +r.t.map(x=>'<li><span class="wn-tg '+(x[0]==='n'?'n':'b')+'">'+(x[0]==='n'?'Baharu':'Diperbaiki')+'</span>'+esc(x[1])+'</li>').join('')+'</ul></section>').join('')+'</div></div>';
+  document.body.appendChild(o);
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))o.remove();});
+}
+setTimeout(()=>{try{const k='kk-wnv',old=localStorage.getItem(k);localStorage.setItem(k,WN[0].v);if(old&&old!==WN[0].v)toast('Kenangan dikemas kini. Lihat di Tetapan, Apa yang baharu.');}catch(e){}},3500);
 /* jalur tiada internet */
 (function(){
   const b=$('offb');let t=0;
