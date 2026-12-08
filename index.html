@@ -3148,12 +3148,13 @@ S.news=null;S.newsBusy=false;S.newsErr=false;
 function nwHidden(){try{return localStorage.getItem('kk-news')==='0';}catch(e){return false;}}
 function nwLoad(force){
   if(S.newsBusy||typeof PUSH_URL==='undefined'||!PUSH_URL)return;
+  if(!force&&S.newsFailAt&&Date.now()-S.newsFailAt<6e4)return;
   if(!force&&S.news&&Date.now()-S.news.at<9e5)return;
-  if(!force&&!S.news){try{const c=JSON.parse(localStorage.getItem('kk-newsc2')||'null');if(c&&c.items&&Date.now()-c.at<9e5){S.news=c;return;}}catch(e){}}
+  if(!force&&!S.news){try{const c=JSON.parse(localStorage.getItem('kk-newsc2')||'null');if(c&&c.items&&c.items.length){S.news=c;if(Date.now()-c.at<9e5)return;}}catch(e){}}
   S.newsBusy=true;S.newsErr=false;
   fetch(PUSH_URL.replace(/\/$/,'')+'/news'+(force?'?f=1':'')).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
     if(d&&Array.isArray(d.items)&&d.items.length){S.news={items:d.items.slice(0,8),at:Date.now()};try{localStorage.setItem('kk-newsc2',JSON.stringify(S.news));}catch(e){}if(force)toast('Berita dikemas kini');}else{S.newsErr=true;if(force)toast('Tiada berita baharu');}
-  }).catch(()=>{S.newsErr=true;if(force)toast('Berita tidak dapat dimuatkan');}).then(()=>{S.newsBusy=false;if(location.hash===''||location.hash==='#utama')render();});
+  }).catch(()=>{S.newsErr=true;if(force)toast('Berita tidak dapat dimuatkan');}).then(()=>{S.newsBusy=false;if(S.newsErr)S.newsFailAt=Date.now();else S.newsFailAt=0;if(location.hash===''||location.hash==='#utama')render();});
 }
 function nwHtml(){
   if(typeof PUSH_URL==='undefined'||!PUSH_URL)return '';
@@ -7012,7 +7013,7 @@ function failMsg(e,v){
 }
 /* catatan versi */
 const WN=[
- {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Gambar berita dilangkau, dan dimuat semula bila sambungan pulih.']]},
+ {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
  {v:'M',d:'8 Dis',n:'Susunan lebih kemas',t:[['b','Kotak di atas feed kini jaraknya sekata, tak lagi naik turun bila ada notifikasi.']]},
@@ -7039,7 +7040,7 @@ setTimeout(()=>{try{const k='kk-wnv',old=localStorage.getItem(k);localStorage.se
   }
   function chk(){if(navigator.onLine===false)show('Tiada internet. Anda melihat paparan simpanan.',false,0);}
   window.addEventListener('offline',chk);
-  window.addEventListener('online',()=>{show('Sambungan pulih.',true,2200);setTimeout(()=>{try{render();}catch(e){}},1200);});
+  window.addEventListener('online',()=>{S.newsFailAt=0;show('Sambungan pulih.',true,2200);setTimeout(()=>{try{render();}catch(e){}},1200);});
   chk();
 })();
 const Z={s:1,x:0,y:0,d:0,s0:1,px:0,py:0,sx:0,sy:0,t:0,pinch:false,moved:false,vd:false,hd:false};
