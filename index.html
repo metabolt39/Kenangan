@@ -1646,7 +1646,7 @@ body:has(#mth){overflow:hidden}
 :root[data-skin^="kartun"] .jlist .jt{border:0!important;border-top:2px solid var(--ol)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
 :root[data-skin^="kartun"] .jlist .jt:first-child{border-top:0!important}
 :root[data-skin^="kartun"] .jlist .jt:active{transform:none}
-@media (min-width:900px){.jwrap{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}}
+@media (min-width:900px){.jwrap{display:block;column-count:2;column-gap:18px}.jwrap .jg{break-inside:avoid;-webkit-column-break-inside:avoid;display:block}.jwrap .jg{padding-bottom:20px}.jwrap .jg-h{margin-top:0}}
 .mp-flow{text-align:justify;text-align-last:center;line-height:2.2;padding:4px 2px;word-spacing:.05em}
 #mth:not(.mth-notr) [data-z]{display:none}
 #mth.mth-night .chip:not(.pri){background:#1a2220!important;background-image:none!important;color:#e6e0d0!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
@@ -7018,7 +7018,7 @@ function failMsg(e,v){
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
 /* catatan versi */
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
