@@ -3162,7 +3162,7 @@ function nwHtml(){
   nwLoad(false);
   const L=S.news&&S.news.items.length?S.news.items:null;
   let b;
-  if(L)b='<div class="nws-r" role="list">'+L.map(i=>'<a class="nwc'+(i.i?' has':'')+'" role="listitem" href="'+esc(i.u)+'" target="_blank" rel="noopener noreferrer">'+(i.i?'<img src="'+esc(i.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.remove()">':'')+'<span class="nwc-t">'+esc(i.t)+'</span><small>'+esc(i.s)+'</small></a>').join('')+'</div>';
+  if(L)b='<div class="nws-r" role="list">'+L.map(i=>{i=Object.assign({},i);if(navigator.onLine===false)i.i='';return i;}).map(i=>'<a class="nwc'+(i.i?' has':'')+'" role="listitem" href="'+esc(i.u)+'" target="_blank" rel="noopener noreferrer">'+(i.i?'<img src="'+esc(i.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has\');this.remove()">':'')+'<span class="nwc-t">'+esc(i.t)+'</span><small>'+esc(i.s)+'</small></a>').join('')+'</div>';
   else b='<p class="nws-m">'+(S.newsErr?'Berita tidak dapat dimuatkan sekarang.':'Memuatkan berita…')+'</p>';
   return '<section class="nws" aria-label="Berita ringkas"><div class="nws-h"><b><svg class="i" aria-hidden="true"><use href="#i-note"></use></svg> Berita ringkas</b><span><button type="button" class="lnk" data-act="nw-ref">'+(S.newsBusy?'Memuatkan…':'Segar semula')+'</button><button type="button" class="lnk" data-act="nw-hide">Sembunyi</button></span></div>'+b+'</section>';
 }
@@ -7012,6 +7012,7 @@ function failMsg(e,v){
 }
 /* catatan versi */
 const WN=[
+ {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Gambar berita dilangkau, dan dimuat semula bila sambungan pulih.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
  {v:'M',d:'8 Dis',n:'Susunan lebih kemas',t:[['b','Kotak di atas feed kini jaraknya sekata, tak lagi naik turun bila ada notifikasi.']]},
@@ -7038,7 +7039,7 @@ setTimeout(()=>{try{const k='kk-wnv',old=localStorage.getItem(k);localStorage.se
   }
   function chk(){if(navigator.onLine===false)show('Tiada internet. Anda melihat paparan simpanan.',false,0);}
   window.addEventListener('offline',chk);
-  window.addEventListener('online',()=>show('Sambungan pulih.',true,2200));
+  window.addEventListener('online',()=>{show('Sambungan pulih.',true,2200);setTimeout(()=>{try{render();}catch(e){}},1200);});
   chk();
 })();
 const Z={s:1,x:0,y:0,d:0,s0:1,px:0,py:0,sx:0,sy:0,t:0,pinch:false,moved:false,vd:false,hd:false};
