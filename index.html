@@ -7018,7 +7018,7 @@ function failMsg(e,v){
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
 /* catatan versi */
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
@@ -7044,7 +7044,7 @@ setTimeout(()=>{try{const k='kk-wnv',old=localStorage.getItem(k);localStorage.se
     if(!b)return;clearTimeout(t);b.textContent=msg;b.classList.toggle('ok',!!ok);b.hidden=false;
     if(auto)t=setTimeout(()=>{b.hidden=true;},auto);
   }
-  function chk(){if(navigator.onLine===false)show('Tiada internet. Anda melihat paparan simpanan.',false,0);}
+  function chk(){if(navigator.onLine===false)show('Tiada internet. Anda melihat paparan simpanan.',false,4000);}
   window.addEventListener('offline',chk);
   window.addEventListener('online',()=>{S.newsFailAt=0;show('Sambungan pulih.',true,2200);setTimeout(()=>{try{render();}catch(e){}},1200);});
   chk();
