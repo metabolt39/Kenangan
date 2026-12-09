@@ -3815,7 +3815,13 @@ function cbLang(){CBL=CBL==='ms'?'en':CBL==='en'?'ar':'ms';try{localStorage.setI
 let CBdone={};try{CBdone=JSON.parse(localStorage.getItem('kk-cbd')||'{}')||{};}catch(e){}
 let CBV='',CBR=.85,CBP='p';try{CBV=localStorage.getItem('kk-cbv')||'';CBR=+localStorage.getItem('kk-cbr')||.85;CBP=localStorage.getItem('kk-cbp')==='l'?'l':'p';}catch(e){}
 function cbVoices(){try{const re=CBL==='en'?/^en([-_]|$)/i:CBL==='ar'?/^ar([-_]|$)/i:/^ms([-_]|$)/i;return speechSynthesis.getVoices().filter(v=>re.test(v.lang));}catch(e){return [];}}
-function cbSpeak(on){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();if(on){const u=new SpeechSynthesisUtterance(cbText(CBS.s,CBS.p)),L=cbVoices(),v=L[0];if(v)u.voice=v;u.lang=v?v.lang:(CBL==='en'?'en-US':CBL==='ar'?'ar-SA':'ms-MY');u.rate=CBR;u.pitch=1;speechSynthesis.speak(u);}}catch(e){}}
+let CBA=false,CBtok=0,CBlast='';
+function cbAuto(on){CBA=!!on;if(!CBA){CBtok++;cbSpeak(false);}}
+function cbSpeak(on){try{CBtok++;const tok=CBtok;if(!window.speechSynthesis)return;speechSynthesis.cancel();if(on){CBlast=CBS.s+':'+CBS.p+':'+CBL;const txt=cbText(CBS.s,CBS.p),u=new SpeechSynthesisUtterance(txt),L=cbVoices(),v=L[0],t0=Date.now();if(v)u.voice=v;u.lang=v?v.lang:(CBL==='en'?'en-US':CBL==='ar'?'ar-SA':'ms-MY');u.rate=CBR;u.pitch=1;
+u.onerror=()=>{if(CBA&&tok===CBtok){CBA=false;toast('Bacaan tidak dapat dimainkan pada peranti ini.');try{cbPaint();}catch(e){}}};
+u.onend=()=>{if(!CBA||tok!==CBtok)return;if(Date.now()-t0<900&&txt.length>40){CBA=false;toast('Tiada suara untuk bahasa ini pada peranti.');try{cbPaint();}catch(e){}return;}
+setTimeout(()=>{if(!CBA||tok!==CBtok||CBS.s<0)return;const n=CB[CBS.s].p.length;if(CBS.p<n-1){CBS.p++;cbPaint('n');}else{CBA=false;cbPaint();}},800);};
+speechSynthesis.speak(u);}}catch(e){}}
 function cbVoiceNext(){const L=cbVoices();if(!L.length){toast('Tiada suara Melayu. Pasang di Tetapan telefon (Suara/Pertuturan)');return;}let i=L.findIndex(x=>x.voiceURI===CBV);i=(i+1)%L.length;CBV=L[i].voiceURI;try{localStorage.setItem('kk-cbv',CBV);}catch(e){}toast('Suara: '+L[i].name+' ('+(i+1)+'/'+L.length+')');cbSpeak(true);}
 function cbGender(){CBP=CBP==='p'?'l':'p';try{localStorage.setItem('kk-cbp',CBP);}catch(e){}toast(CBP==='p'?'Suara perempuan 👩':'Suara lelaki 👨');cbSpeak(true);}
 function cbRateNext(){const R=[.7,.85,1];CBR=R[(R.indexOf(CBR)+1)%R.length]||.85;try{localStorage.setItem('kk-cbr',CBR);}catch(e){}toast('Kelajuan: '+CBR+'×');cbSpeak(true);}
@@ -3827,10 +3833,11 @@ function cbPaint(dir){
     return;
   }
   const c=CB[CBS.s],n=c.p.length,pg=c.p[CBS.p],last=CBS.p===n-1,rt=CBL==='ar'?' dir="rtl" lang="ar"':CBL==='en'?' lang="en"':'';
-  b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">'+CBU[CBL].list+'</button><button type="button" class="chip" data-say="1" aria-label="Bacakan"><svg class="i" aria-hidden="true"><use href="#i-speaker"></use></svg></button><button type="button" class="chip" data-rt="1" aria-label="Tukar kelajuan">'+CBR+'×</button><button type="button" class="chip" data-lg="1" aria-label="Tukar bahasa cerita">'+CBU[CBL].lb+'</button></div>'
+  b.innerHTML='<div class="cb-top"><button type="button" class="chip" data-l="1">'+CBU[CBL].list+'</button><button type="button" class="chip" data-say="1" aria-label="Bacakan"><svg class="i" aria-hidden="true"><use href="#i-speaker"></use></svg></button><button type="button" class="chip" data-rt="1" aria-label="Tukar kelajuan">'+CBR+'×</button><button type="button" class="chip" data-lg="1" aria-label="Tukar bahasa cerita">'+CBU[CBL].lb+'</button><button type="button" class="chip'+(CBA?' pri':'')+'" data-au="1" aria-pressed="'+CBA+'" aria-label="Baca automatik">Auto</button></div>'
    +'<div class="cb-sc"><div class="cb-pp'+(dir?' cb-f'+(dir==='n'?'p':'n'):'')+'"><div class="cb-art'+(typeof pg[0]==='string'?' img':'')+'" id="cb-art">'+cbPic(pg)+'</div><div class="cb-tx"'+rt+'>'+esc(cbText(CBS.s,CBS.p))+'</div>'+(last?'<div class="cb-mor"'+rt+'><b>'+CBU[CBL].mor+'</b><span>'+esc(cbMoral(CBS.s))+'</span></div>':'')+'<div class="cb-pn">'+(CBS.p+1)+' / '+n+'</div></div></div>'
    +'<div class="cb-nav"><button type="button" class="chip" data-n="-1"'+(CBS.p?'':' disabled')+'>'+CBU[CBL].prev+'</button><button type="button" class="chip pri" data-n="1">'+(last?CBU[CBL].end:CBU[CBL].next)+'</button></div>';
   const sc=b.querySelector('.cb-sc');if(sc)sc.scrollTop=0;
+  if(CBA&&CBlast!==CBS.s+':'+CBS.p+':'+CBL){CBlast=CBS.s+':'+CBS.p+':'+CBL;setTimeout(()=>{if(CBA&&CBS.s>=0&&document.getElementById('cb'))cbSpeak(true);},400);}
 }
 function cbOpen(){
   if(document.getElementById('cb'))return;
@@ -3838,20 +3845,21 @@ function cbOpen(){
   const o=document.createElement('div');o.id='cb';o.className='ucw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Buku Cerita');
   o.innerHTML='<div class="ucb cb-box"><div class="ls-h"><h2><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg> Buku Cerita</h2><button type="button" class="chip" data-x="1" aria-label="Tutup">Tutup</button></div><div id="cb-b" class="cb-b"></div></div>';
   document.body.appendChild(o);cbPaint();
-  const rm=o.remove.bind(o);o.remove=function(){cbSpeak(false);rm();};
+  const rm=o.remove.bind(o);o.remove=function(){CBA=false;cbSpeak(false);rm();};
   o.addEventListener('click',e=>{
     const t=e.target.closest('button');
     if(!t){if(e.target===o){o.remove();}return;}
     if(t.dataset.x){o.remove();if(S.tab==='keluarga')render();}
     else if(t.dataset.s!==undefined){CBS.s=+t.dataset.s;CBS.p=0;cbPaint();}
-    else if(t.dataset.l){cbSpeak(false);CBS.s=-1;cbPaint();}
+    else if(t.dataset.l){CBA=false;cbSpeak(false);CBS.s=-1;cbPaint();}
     else if(t.dataset.say){cbSpeak(true);}
+    else if(t.dataset.au){if(CBA){cbAuto(false);}else{CBA=true;cbSpeak(true);}cbPaint();}
     else if(t.dataset.lg){cbSpeak(false);cbLang();cbPaint();}
     else if(t.dataset.gd){cbGender();cbPaint();}
     else if(t.dataset.rt){cbRateNext();cbPaint();}
     else if(t.dataset.n){
       cbSpeak(false);const d=+t.dataset.n,n=CB[CBS.s].p.length;
-      if(d>0&&CBS.p===n-1){CBdone[CB[CBS.s].t]=1;try{localStorage.setItem('kk-cbd',JSON.stringify(CBdone));}catch(_){}toast('Tamat! 🌟 Bagus!');CBS.s=-1;cbPaint();return;}
+      if(d>0&&CBS.p===n-1){CBdone[CB[CBS.s].t]=1;try{localStorage.setItem('kk-cbd',JSON.stringify(CBdone));}catch(_){}CBA=false;toast('Tamat! 🌟 Bagus!');CBS.s=-1;cbPaint();return;}
       CBS.p=Math.max(0,Math.min(n-1,CBS.p+d));cbPaint(d>0?'n':'p');
     }
   });
@@ -7027,7 +7035,7 @@ function failMsg(e,v){
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
 /* catatan versi */
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
