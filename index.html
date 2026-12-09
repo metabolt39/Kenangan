@@ -1814,6 +1814,11 @@ body:has(#cb){overflow:hidden}
 
 .wq{display:inline-block;min-width:.85em;text-align:center;font-size:.8em;line-height:1;vertical-align:.12em;margin:0 .06em;white-space:nowrap}
 .sjm{display:inline-block;font-size:.95em;line-height:1;vertical-align:-.05em;margin:0 .15em;font-family:'Amiri Quran','Noto Naskh Arabic',serif}
+
+#mth.mth-sp .mth-box{max-width:1180px}
+.mp-sp{display:flex;flex-direction:row;direction:rtl;gap:14px;align-items:flex-start}
+.mp-sp>.mp,.mp-sp>.mp-e{flex:1 1 0;min-width:0}
+.mp-sp .mp-n{direction:ltr}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -3642,18 +3647,26 @@ function mthCard(){
   const p=mthPet();
   return '<div class="nws nws-off mthb"><span><svg class="i" aria-hidden="true"><use href="#i-moon"></use></svg> Al-Ma\u2019thurat \u00b7 '+(p?'Petang':'Pagi')+'</span><button type="button" class="chip pri" data-act="mth-open">Baca</button></div>';
 }
+function mthSpr(L,i){const n=L[i].n||0;let a=i,b=-1;
+  if(n%2===1&&i>0&&L[i-1].n===n-1)a=i-1;
+  if(L[a]&&(L[a].n||0)%2===0&&L[a+1]&&L[a+1].n===L[a].n+1)b=a+1;
+  return {a:a,b:b,last:b>=0?b:a};}
+function mthWide(){try{return matchMedia('(min-width:900px) and (orientation:landscape)').matches;}catch(e){return false;}}
+function mthSpread(L,sp){const A=L[sp.a],B=sp.b>=0?L[sp.b]:null;
+  return '<div class="mp-sp">'+(A.n%2===0?mthMp(A)+(B?mthMp(B):'<div class="mp-e"></div>'):'<div class="mp-e"></div>'+mthMp(A))+'</div>';}
 function mthPaint(){
   const b=document.getElementById('mth-b');if(!b)return;
   const L=mthList();if(MTS.i>=L.length)MTS.i=L.length-1;if(MTS.i<0)MTS.i=0;
   if(MTS.sur)try{localStorage.setItem('kk-mpg-'+MTS.sur,MTS.i);}catch(e){}
+  const sp=MTS.sur&&!MTS.tr&&L[0]&&L[0].l&&mthWide()?mthSpr(L,MTS.i):null;if(sp)MTS.i=sp.a;MTS.sp=!!sp;
   const x=L[MTS.i],n=x.n||0,k=x.t+MTS.pet,c=MTS.c[k]||0,ks=MTS.kids?kdStars():[],got=ks.indexOf(x.t)>=0;
-  b.innerHTML='<div class="mth-top">'+(MTS.sur?'':MTS.kids?'<span class="chip pri" style="pointer-events:none">⭐ '+ks.length+' / '+DKD.length+'</span>':'<button type="button" class="chip'+(MTS.pet?'':' pri')+'" data-p="0">Pagi</button><button type="button" class="chip'+(MTS.pet?' pri':'')+'" data-p="1">Petang</button>')+'<span class="mth-pg">'+(MTS.i+1)+' / '+L.length+'</span>'+(MTS.sur?'<button type="button" class="chip'+(MTS.tr?' pri':'')+'" data-tr="1" aria-pressed="'+MTS.tr+'">Terjemah</button>':'')+'<button type="button" class="chip" data-z="1" aria-label="Saiz tulisan mushaf">Aa'+(MTS.mz?' '+MTS.mz:'')+'</button><button type="button" class="chip" data-f="-1" aria-label="Kecilkan">A−</button><button type="button" class="chip" data-f="1" aria-label="Besarkan">A+</button>'+(MTS.sur?'<button type="button" class="chip'+(MTS.nt?' pri':'')+'" data-nt="1" aria-pressed="'+MTS.nt+'" aria-label="Mod malam">🌙</button>':'')+'</div>'
-  +'<div class="mth-sc"><div class="mth-t">'+esc(x.t)+'</div>'+(x.l&&!MTS.tr?mthMp(x):x.v?x.v.map(q=>'<div class="sv"><div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+mthArH(q[0])+'</div><div class="mth-ms">'+esc(q[1])+'</div>'+(q[2]?'<div class="sj-b">۩ Ayat Sujud Sajadah · sujud tilawah ketika membaca atau mendengar ayat ini</div>':'')+'</div>').join(''):'<div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+mthArH(mthSub(x.ar))+'</div><div class="mth-ms">'+esc(mthSub(x.ms))+'</div>')+'</div>'
+  b.innerHTML='<div class="mth-top">'+(MTS.sur?'':MTS.kids?'<span class="chip pri" style="pointer-events:none">⭐ '+ks.length+' / '+DKD.length+'</span>':'<button type="button" class="chip'+(MTS.pet?'':' pri')+'" data-p="0">Pagi</button><button type="button" class="chip'+(MTS.pet?' pri':'')+'" data-p="1">Petang</button>')+'<span class="mth-pg">'+(sp?(sp.b>=0?(sp.a+1)+'\u2013'+(sp.b+1):(sp.a+1))+' / '+L.length:(MTS.i+1)+' / '+L.length)+'</span>'+(MTS.sur?'<button type="button" class="chip'+(MTS.tr?' pri':'')+'" data-tr="1" aria-pressed="'+MTS.tr+'">Terjemah</button>':'')+'<button type="button" class="chip" data-z="1" aria-label="Saiz tulisan mushaf">Aa'+(MTS.mz?' '+MTS.mz:'')+'</button><button type="button" class="chip" data-f="-1" aria-label="Kecilkan">A−</button><button type="button" class="chip" data-f="1" aria-label="Besarkan">A+</button>'+(MTS.sur?'<button type="button" class="chip'+(MTS.nt?' pri':'')+'" data-nt="1" aria-pressed="'+MTS.nt+'" aria-label="Mod malam">🌙</button>':'')+'</div>'
+  +'<div class="mth-sc"><div class="mth-t">'+esc(sp&&sp.b>=0?x.t.replace(/\d+\s*$/,x.n+'\u2013'+L[sp.b].n):x.t)+'</div>'+(x.l&&!MTS.tr?(sp?mthSpread(L,sp):mthMp(x)):x.v?x.v.map(q=>'<div class="sv"><div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+mthArH(q[0])+'</div><div class="mth-ms">'+esc(q[1])+'</div>'+(q[2]?'<div class="sj-b">۩ Ayat Sujud Sajadah · sujud tilawah ketika membaca atau mendengar ayat ini</div>':'')+'</div>').join(''):'<div class="mth-ar" style="font-size:'+MTS.fs+'px;font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+mthArH(mthSub(x.ar))+'</div><div class="mth-ms">'+esc(mthSub(x.ms))+'</div>')+'</div>'
   +(MTS.sur?'':MTS.kids?'<button type="button" class="mth-cnt" data-k="1">'+(got?'⭐ Dah dapat bintang! Tekan untuk batal':'Dah hafal? Tekan untuk dapat ⭐')+'</button>':'')
   +(!MTS.kids&&!MTS.sur&&n?'<button type="button" class="mth-cnt" data-c="1">Baca '+n+'× · Tekan untuk kira: <b>'+c+'</b> / '+n+(c>=n?' ✓':'')+'</button>':'')
-  +'<div class="mth-nav"><button type="button" class="chip" data-n="-1"'+(MTS.i?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1"'+(MTS.i<L.length-1?'':' disabled')+'>Seterusnya ›</button></div>'
+  +'<div class="mth-nav"><button type="button" class="chip" data-n="-1"'+(MTS.i?'':' disabled')+'>‹ Sebelum</button><button type="button" class="chip pri" data-n="1"'+((sp?sp.last:MTS.i)<L.length-1?'':' disabled')+'>Seterusnya ›</button></div>'
   +'<div class="mth-cr">'+(MTS.sur?'Teks Arab ikut mushaf Madinah (riwayat Hafs); terjemahan oleh Abdullah Muhammad Basmeih (Tafsir Pimpinan Ar-Rahman). Semak semula dengan mushaf anda.':MTS.kids?'Baca perlahan-lahan bersama ibu atau ayah. Rujuk guru atau buku doa untuk sebutan yang betul.':'Teks Arab disalin daripada buku Al-Ma’thurat JAKIM; terjemahan ringkas. Rujuk buku asal untuk kepastian.')+'</div>';
-  const bx=document.getElementById('mth');if(bx)bx.classList.toggle('mth-notr',!!(MTS.sur&&!MTS.tr));bx.classList.toggle('mth-night',!!(MTS.sur&&MTS.nt));
+  const bx=document.getElementById('mth');if(bx)bx.classList.toggle('mth-notr',!!(MTS.sur&&!MTS.tr));bx.classList.toggle('mth-night',!!(MTS.sur&&MTS.nt));bx.classList.toggle('mth-sp',!!sp);
   mthFit();try{document.fonts&&document.fonts.ready.then(mthFit);}catch(e){}
   const s=b.querySelector('.mth-sc');if(s)s.scrollTop=0;
 }
@@ -3665,14 +3678,17 @@ function mthMp(x){
    +(x.sj?'<div class="sj-n">۩ Ayat 15 ialah Ayat Sujud Sajadah</div>':'')+'<div class="mp-n">'+x.n+'</div></div>';
 }
 function mthFit(){
-  const m=document.querySelector('#mth .mp');if(!m)return;
-  const rows=[].slice.call(m.querySelectorAll('.mp-l')),W=m.clientWidth;if(!W||!rows.length)return;
-  m.style.setProperty('--mpf','20px');
-  rows.forEach(r=>{r.style.width='max-content';});
-  let mx=1;rows.forEach(r=>{mx=Math.max(mx,r.scrollWidth);});
-  rows.forEach(r=>{r.style.width='';});
-  const f=Math.max(12,Math.min(34,Math.floor(20*W/(mx*1.06)*10)/10));
-  m.style.setProperty('--mpf',f+'px');
+  const ms=[].slice.call(document.querySelectorAll('#mth .mp'));if(!ms.length)return;
+  let f0=99;
+  ms.forEach(m=>{
+    const rows=[].slice.call(m.querySelectorAll('.mp-l')),W=m.clientWidth;if(!W||!rows.length)return;
+    m.style.setProperty('--mpf','20px');
+    rows.forEach(r=>{r.style.width='max-content';});
+    let mx=1;rows.forEach(r=>{mx=Math.max(mx,r.scrollWidth);});
+    rows.forEach(r=>{r.style.width='';});
+    f0=Math.min(f0,Math.max(12,Math.min(34,Math.floor(20*W/(mx*1.06)*10)/10)));
+  });
+  if(f0<99)ms.forEach(m=>m.style.setProperty('--mpf',f0+'px'));
 }
 function mthOpen(kids,sur){
   if(document.getElementById('mth'))return;
@@ -3680,6 +3696,7 @@ function mthOpen(kids,sur){
   const o=document.createElement('div');o.id='mth';o.className='ucw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Al-Ma’thurat');
   o.innerHTML='<div class="ucb mth-box"><div class="ls-h"><h2><svg class="i" aria-hidden="true"><use href="#i-moon"></use></svg> '+(MTS.sur?(MTS.sur==='kahfi'?'Surah Al-Kahfi':MTS.sur==='sajdah'?'Surah As-Sajdah':MTS.sur==='yasin'?'Surah Yasin':'Surah Al-Mulk'):MTS.kids?'Doa Anak-anak':'Al-Ma’thurat Sughra')+'</h2><button type="button" class="chip" data-x="1" aria-label="Tutup">Tutup</button></div><div id="mth-b"></div></div>';
   document.body.appendChild(o);mthPaint();
+  {let rt=0,was=MTS.sp;const rz=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!document.getElementById('mth')){window.removeEventListener('resize',rz);return;}if(!!MTS.sur&&mthWide()!==!!was){was=mthWide();mthPaint();}},200);};window.addEventListener('resize',rz);}
   if(MTS.sur&&MTS.i>0)toast('Sambung di halaman '+(MTS.i+1)+' / '+mthList().length);
   try{const rm=o.remove.bind(o);o.remove=function(){try{o._wl&&o._wl.release();}catch(e){}rm();};if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{o._wl=l;}).catch(()=>{});}catch(e){}
   o.addEventListener('click',e=>{
@@ -3689,7 +3706,9 @@ function mthOpen(kids,sur){
     else if(t.dataset.p!==undefined){MTS.pet=t.dataset.p==='1';MTS.i=0;mthPaint();}
     else if(t.dataset.k){const L=mthList(),nm=L[MTS.i].t,a=kdStars(),j=a.indexOf(nm);if(j>=0)a.splice(j,1);else{a.push(nm);try{navigator.vibrate&&navigator.vibrate(20);}catch(_){}toast('Hebat! ⭐ '+a.length+' bintang');}try{localStorage.setItem('kk-kds',JSON.stringify(a));}catch(_){}mthPaint();}
     else if(t.dataset.tr){MTS.tr=!MTS.tr;try{localStorage.setItem('kk-mtr',MTS.tr?'1':'0');}catch(_){}mthPaint();}
-    else if(t.dataset.n){MTS.i+=+t.dataset.n;mthPaint();}
+    else if(t.dataset.n){const d=+t.dataset.n,L=mthList();
+      if(MTS.sp){const sp=mthSpr(L,MTS.i);if(d>0)MTS.i=Math.min(L.length-1,sp.last+1);else MTS.i=mthSpr(L,Math.max(0,sp.a-1)).a;}else MTS.i+=d;
+      mthPaint();}
     else if(t.dataset.z){MTS.mz=(MTS.mz+1)%3;try{localStorage.setItem('kk-mz',MTS.mz);}catch(_){}mthPaint();}
     else if(t.dataset.nt){MTS.nt=!MTS.nt;try{localStorage.setItem('kk-mnt',MTS.nt?'1':'0');}catch(_){}mthPaint();}
     else if(t.dataset.g){MTS.ff=(MTS.ff+1)%3;try{localStorage.setItem('kk-mff2',MTS.ff);}catch(_){}toast('Gaya: '+MTF[MTS.ff][0]);mthPaint();}
@@ -7038,7 +7057,7 @@ function failMsg(e,v){
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
 /* catatan versi */
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
