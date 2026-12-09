@@ -1835,6 +1835,15 @@ body:has(#cb){overflow:hidden}
 .mp.mp-g .mp-h,.mp.mp-g .mp-b{margin:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:0}
 .mp.mp-g .mp-h{padding:0 8px;line-height:1}
 .mp-sp{align-items:stretch}
+
+.pst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 12px}
+.pst>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.pst b{font-size:22px;line-height:1.1;color:var(--accent,var(--teal))}.pst span{font-size:11.5px;opacity:.72;text-align:center}
+.pseg{display:flex;gap:4px;padding:4px;margin:0 auto 12px;max-width:760px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.pseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.pseg button .i{width:18px;height:18px}
+.pseg button[aria-selected="true"]{background:var(--accent,var(--teal));color:#fff}
+.pst{max-width:760px;margin-left:auto;margin-right:auto}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4211,7 +4220,8 @@ const glUp=e=>{
 };
 window.addEventListener('pointerup',glUp);window.addEventListener('pointercancel',glUp);
 function glOpen(){
-  if(S.tab!=='peta')go('peta');
+  S.petaTab='gl';try{localStorage.setItem('kk-ptab','gl');}catch(e){}
+  if(S.tab!=='peta')go('peta');else render();
   setTimeout(()=>{const e=$('gl-sec');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},300);
 }
 function glStop(){GB.on=false;cancelAnimationFrame(GB.raf);GB.P.clear();GB.drag=null;}
@@ -5939,8 +5949,14 @@ function yearHdr(tl,ix){
 }
 function petaHtml(){
   const md=mapData();
-  let h=(DEMO?demoBanner():'')+sec('Peta memori')+'<div class="mapc"><div class="mapw">'+mapSvg(md)+popHtml(md)+'</div><p class="hint">'+(DEMO?'Contoh pin. ':'')+(md.pins.length?'Tekan pin untuk lihat gambar di tempat itu. Garis putus-putus ialah perjalanan mengikut tarikh.':'Pin akan muncul bila awak simpan nama tempat.')+'</p></div>';
-  if(!DEMO)h+='<div id="gl-sec">'+sec('Bumi memori')+'</div><div class="mapc"><div id="gl-b"></div></div>';
+  if(DEMO)S.petaTab='my';
+  if(!S.petaTab){try{S.petaTab=localStorage.getItem('kk-ptab')==='gl'?'gl':'my';}catch(e){S.petaTab='my';}}
+  const nPin=md.pins.length+md.ab.length,nPost=md.pins.reduce((a,x)=>a+x.posts.length,0)+md.ab.reduce((a,x)=>a+x.posts.length,0);
+  let h=(DEMO?demoBanner():'')+sec('Peta memori')
+   +'<div class="pst"><div><b>'+nPost+'</b><span>kenangan bertanda</span></div><div><b>'+nPin+'</b><span>tempat</span></div><div><b>'+md.ab.length+'</b><span>luar negara</span></div></div>'
+   +(DEMO?'':'<div class="pseg" id="gl-sec" role="tablist"><button type="button" role="tab" data-act="ptab" data-v="my" aria-selected="'+(S.petaTab==='my')+'">'+icon('map')+' Malaysia</button><button type="button" role="tab" data-act="ptab" data-v="gl" aria-selected="'+(S.petaTab==='gl')+'">'+icon('compass')+' Bumi</button></div>');
+  if(S.petaTab==='gl'&&!DEMO)h+='<div class="mapc"><div id="gl-b"></div></div>';
+  else h+='<div class="mapc"><div class="mapw">'+mapSvg(md)+popHtml(md)+'</div><p class="hint">'+(DEMO?'Contoh pin. ':'')+(md.pins.length?'Tekan pin untuk lihat gambar di tempat itu. Garis putus-putus ialah perjalanan mengikut tarikh.':'Pin akan muncul bila awak simpan nama tempat.')+'</p></div>';
   const pn=md.pins.find(x=>x.key===S.pin)||md.ab.find(x=>x.key===S.pin);
   PL=[];
   if(pn){
@@ -7012,6 +7028,7 @@ document.addEventListener('click',e=>{
   else if(a==='photo'){const p=findPost(id);LB.from=t;if(p)openLB(p.photos.map(pid=>({id:pid,post:p})),+t.dataset.idx);}
   else if(a==='gphoto'){LB.from=t;openLB(GL,+t.dataset.i);}
   else if(false)openLB(GL,+t.dataset.i);
+  else if(a==='ptab'){S.petaTab=v==='gl'?'gl':'my';try{localStorage.setItem('kk-ptab',S.petaTab);}catch(x){}render();}
   else if(a==='pphoto'){LB.from=t;openLB(PL,+t.dataset.i);}
   else if(false)openLB(PL,+t.dataset.i);
   else if(a==='demo')toast('Ini hanya contoh. Tambah kenangan pertama awak.');
@@ -7078,7 +7095,7 @@ function failMsg(e,v){
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
 /* catatan versi */
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Tab Peta lebih kemas: ringkasan kenangan, tempat dan luar negara, serta suis Malaysia / Bumi supaya tak perlu skrol panjang.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
