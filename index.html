@@ -29,7 +29,7 @@
 </head>
 <body>
 <div class="gate" id="gate">
-  <div class="gate-c" id="gate-c"><img src="icon-180.png" alt=""><h1>Kenangan Keluarga Ahmad</h1><p>Memuat…</p></div>
+  <div class="gate-c" id="gate-c"><img src="icon-180.png" alt=""><h1>Kenangan</h1><p>Memuat<span class="gd"><i>.</i><i>.</i><i>.</i></span></p></div>
 </div>
 <script>
 (function(){var r;var ready=new Promise(function(x){r=x;});
@@ -1869,6 +1869,17 @@ body:has(#cb){overflow:hidden}
 .phero .mapc{padding:64px 8px 18px}
 .phero .pop{display:none}
 @media (min-width:1000px){.psheet{margin-top:0}}
+
+.gate{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--accent,#2F6B52) 20%,var(--bg)),var(--bg) 70%)}
+.gate-c>img:first-child{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);animation:gpulse 2.6s ease-in-out infinite}
+.gate-c>h1:nth-child(2){margin:6px 0 0;font:italic 600 clamp(30px,9vw,40px)/1.1 var(--font-display,Georgia,serif);color:var(--gold-ink,var(--ink))}
+.gate-c>h1:nth-child(2)+p{margin:0;font-size:14px;opacity:.7;letter-spacing:.04em}
+.gd i{font-style:normal;animation:gdot 1.2s infinite both}.gd i:nth-child(2){animation-delay:.2s}.gd i:nth-child(3){animation-delay:.4s}
+.gate-c{animation:gin .5s ease both}
+@keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes gdot{0%,80%,100%{opacity:.2}40%{opacity:1}}
+@keyframes gin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gate-c>img:first-child,.gd i,.gate-c{animation:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2086,7 +2097,7 @@ body:has(#cb){overflow:hidden}
     </div>
     <div id="bdn-box" hidden>
       <p class="set-p">Peringatan hari lahir ahli keluarga: pagi pada hari itu (8 pagi) dan petang sehari sebelumnya (7 petang), walaupun app ditutup.</p>
-      <div class="set-row"><button type="button" class="btn sm" data-act="bdn-tg" id="bdn-b">Hidupkan peringatan hari lahir</button></div>
+      <div class="set-row"><button type="button" class="btn sm" data-act="bdn-tg" id="bdn-b">Hidupkan peringatan hari lahir &amp; kenangan</button></div>
       <p class="set-p" id="bdn-st"></p>
     </div>
       </div></details>
@@ -4890,7 +4901,7 @@ S.bdnOn=false;try{S.bdnOn=localStorage.getItem('kk-bdn')==='1';}catch(e){}
 function bdnUi(){
   const bx=$('bdn-box');if(!bx)return;
   bx.hidden=!(PUSH_URL&&S.myId);
-  const b=$('bdn-b');if(b){b.textContent=S.bdnOn?'Matikan peringatan hari lahir':'Hidupkan peringatan hari lahir';b.classList.toggle('ghost',!!S.bdnOn);}
+  const b=$('bdn-b');if(b){b.textContent=S.bdnOn?'Matikan peringatan hari lahir & kenangan':'Hidupkan peringatan hari lahir & kenangan';b.classList.toggle('ghost',!!S.bdnOn);}
   const st=$('bdn-st');if(st)st.textContent=S.bdnOn?(S.bdnSt||'✓ Hidup.'):'';
 }
 async function bdnSync(force){
@@ -4902,11 +4913,12 @@ async function bdnSync(force){
     const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub)return;
     const j=sub.toJSON();
     const items=S.bd.filter(b=>b.date).map(b=>{const p=b.date.split('-');return {n:b.name,m:p[1]+'-'+p[2],y:+p[0]>=1900?+p[0]:0};});
+    try{const yr=new Date().getFullYear(),seen={};(P||[]).forEach(q=>{const d=q.takenOn||'';if(!/^\d{4}-\d\d-\d\d$/.test(d)||+d.slice(0,4)>=yr)return;const t=String(q.place||q.text||'Kenangan keluarga').replace(/\s+/g,' ').trim().slice(0,40),k=d.slice(5)+'|'+t;if(seen[k]||items.length>=250)return;seen[k]=1;items.push({n:t,m:d.slice(5),y:+d.slice(0,4),k:1});});}catch(e){}
     const sig=JSON.stringify(items)+j.endpoint.slice(-20);
     let last='';try{last=localStorage.getItem('kk-bdnsig')||'';}catch(e){}
     if(!force&&last===sig)return;
     const r=await fetch(PUSH_URL+'/bday',{method:'POST',headers:hd,body:JSON.stringify({on:true,sub:{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},items})});
-    if(r.ok){try{localStorage.setItem('kk-bdnsig',sig);}catch(e){}S.bdnSt='✓ Hidup. '+items.length+' hari lahir didaftarkan.';}
+    if(r.ok){try{localStorage.setItem('kk-bdnsig',sig);}catch(e){}S.bdnSt='✓ Hidup. '+items.filter(x=>!x.k).length+' hari lahir dan '+items.filter(x=>x.k).length+' kenangan didaftarkan.';}
     else{S.bdnSt='✗ Pelayan belum dikemas kini untuk hari lahir (kod '+r.status+'). Lihat langkah Cloudflare.';try{localStorage.removeItem('kk-bdnsig');}catch(e){}}
     bdnUi();
   }catch(e){S.bdnSt='✗ Tidak dapat menghubungi pelayan.';bdnUi();}
@@ -7124,7 +7136,7 @@ function failMsg(e,v){
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
 /* catatan versi */
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
