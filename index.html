@@ -1707,10 +1707,29 @@ body:has(#mth){overflow:hidden}
 .mbk-h,.mbk-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#f3ead8;font-weight:600}
 .mbk-s{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px}
 .mbk-s img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fbf6ec}
+.pgo{position:fixed;inset:0;z-index:97;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,26,20,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:pgf .35s ease both}
+.pgo.out{animation:pgo .26s ease both}
+@keyframes pgf{from{opacity:0}to{opacity:1}}@keyframes pgo{to{opacity:0}}
+.pgc{position:relative;width:min(100%,380px);padding:26px 22px 20px;border-radius:26px;text-align:center;color:#F7F2E8;background:radial-gradient(120% 90% at 50% 0%,#24604b 0%,#163d31 60%,#0f2d24 100%);border:1.5px solid #B8893B;box-shadow:0 0 0 5px rgba(184,137,59,.18),0 24px 60px rgba(0,0,0,.5);animation:pgi .55s cubic-bezier(.2,.9,.25,1.1) both;overflow:hidden}
+@keyframes pgi{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+.pg-ow{position:relative;width:124px;height:124px;margin:0 auto 6px}.pg-orn{display:block;width:100%;height:100%;animation:pgr 60s linear infinite}.pg-kb{position:absolute;left:50%;top:50%;width:20.4%;transform:translate(-50%,-50%)}
+@keyframes pgr{to{transform:rotate(360deg)}}
+.pg-s{margin:0;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#d9b66a}
+.pg-n{margin:4px 0 0;font:700 46px/1.1 var(--font-display);letter-spacing:.06em;color:#f6e3ac}
+.pg-t{margin:2px 0 0;font-size:20px;font-weight:600;color:#e9e0cc}
+.pg-c{margin:14px auto 2px;font:700 52px/1 var(--font-display);font-variant-numeric:tabular-nums;color:#fff}
+.pg-c[hidden]{display:none}
+.pg-ar{margin:16px 0 0;font-family:'Amiri',serif;font-size:23px;line-height:1.9;color:#f3ead6}
+.pg-m{margin:6px 6px 0;font-size:13px;line-height:1.5;color:#bcc9bf}
+.pg-b{display:flex;gap:10px;margin-top:18px}
+.pg-b button{flex:1;padding:13px 10px;border-radius:14px;border:1.5px solid #B8893B;background:transparent;color:#f0d58a;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.pg-b button.pri{background:#B8893B;color:#1b2a22}
+.pgo.in .pgc{animation:pgi .55s cubic-bezier(.2,.9,.25,1.1) both,pgg 2.6s ease-in-out .6s infinite}
+@keyframes pgg{0%,100%{box-shadow:0 0 0 5px rgba(184,137,59,.18),0 24px 60px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 9px rgba(184,137,59,.30),0 0 46px rgba(240,213,138,.35),0 24px 60px rgba(0,0,0,.5)}}
+.pgo.flash .pgc{background:radial-gradient(120% 90% at 50% 0%,#2f7a5e 0%,#1b4d3e 60%,#0f2d24 100%)}
+@media(prefers-reduced-motion:reduce){.pg-orn,.pgo.in .pgc{animation:none}}
 .qbw{position:fixed;inset:0;z-index:95;color:#F7F2E8;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);overflow:auto;background:radial-gradient(120% 80% at 50% 38%,#1b4638 0%,#12312a 62%,#0e2822 100%);transition:background-color .4s}
 .qbw.ok{background:radial-gradient(120% 80% at 50% 38%,#215542 0%,#15392f 62%,#0e2822 100%)}
-#qb::before{content:'';position:fixed;left:50%;top:41%;width:150vmin;height:150vmin;transform:translate(-50%,-50%);background:url(kiblat-hiasan.png) center/contain no-repeat;opacity:.07;pointer-events:none;z-index:0}
-#qb>*{position:relative;z-index:1}
 .qb-h{align-self:stretch;display:flex;align-items:center;gap:12px}.qb-h h2{margin:0;font:700 22px/1.2 var(--font-display)}
 .qb-b{width:40px;height:40px;border:1px solid rgba(247,242,232,.35);border-radius:12px;background:transparent;color:#F7F2E8;display:grid;place-items:center;cursor:pointer}
 .qb-loc{margin:16px 0 0;font-size:13.5px;color:#cfc6b0;display:flex;align-items:center;gap:6px}
@@ -5513,7 +5532,7 @@ const ZON={'Selangor':'SGR01','Kuala Lumpur':'WLY01','Labuan':'WLY02','Johor':'J
 const INFO={d:null,busy:false,key:''};
 try{const c=JSON.parse(localStorage.getItem('kk-live')||'null');if(c&&c.l&&Date.now()-c.at<6*36e5)S.live=c.l;}catch(e){}
 S.ptAll=false;try{S.ptAll=localStorage.getItem('kk-ptall')==='1';}catch(e){}
-S.infoOpen=false;try{S.infoOpen=localStorage.getItem('kk-info2')==='1';}catch(e){}
+S.infoOpen=true;try{S.infoOpen=localStorage.getItem('kk-info3')!=='0';}catch(e){}
 function infoCoord(){const m=/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(S.lk||'');return m?{lat:+m[1],lon:+m[2],ok:true}:{lat:3.139,lon:101.687,ok:false};}
 const tj=(u,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||9000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json();}).finally(()=>clearTimeout(t));};
 const ymdI=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -5585,6 +5604,7 @@ function infoNext(d){
   const m=arr[0][1].split(':');return {n:arr[0][0],t:arr[0][1],r:+m[0]*60+(+m[1])+1440-now,esok:true};
 }
 function qiblaDeg(lat,lon){const r=x=>x*Math.PI/180,p1=r(lat),p2=r(21.4225),dl=r(39.8262-lon);return Math.round((Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))*180/Math.PI+360)%360);}
+function pgTs(nx){const m=nx.t.split(':'),d=new Date();d.setHours(+m[0],+m[1],0,0);return Math.floor(d.getTime()/1000)+(nx.esok?86400:0);}
 function paintPty(){
   try{
     const r=$('pty'),d=INFO.d;if(!r)return;
@@ -5596,10 +5616,11 @@ function paintPty(){
       const c=infoCoord(),kb=c&&c.ok?qiblaDeg(c.lat,c.lon):qiblaDeg(3.139,101.687);
       const chips=list.map(x=>'<span class="'+(nx&&nx.n===x[0]?'on':'')+(x[0]==='Dhuha'?' dh':'')+'">'+ptIc(x[0])+'<small>'+esc(x[0])+'</small><b>'+esc(t12(x[1]))+'<i>'+ap(x[1])+'</i></b></span>').join('');
       const h='<div class="ptc"><div class="ptm">'+(d.hj?'<span>'+esc(d.hj)+'</span>':'')+'<button type="button" class="qbl" data-act="qb-open">Kiblat '+kb+'° ›</button></div>'
-        +(nx?'<div class="ptn"><span class="ptn-l">'+esc(nx.n.toUpperCase())+'</span><b>'+esc(t12(nx.t))+'<i>'+ap(nx.t)+'</i></b><span class="ptn-c">'+(nx.esok?'esok · ':'')+remTxt(nx.r)+'</span></div>':'')
+        +(nx?'<div class="ptn"><span class="ptn-l">'+esc(nx.n.toUpperCase())+'</span><b>'+esc(t12(nx.t))+'<i>'+ap(nx.t)+'</i></b><span class="ptn-c" data-ts="'+pgTs(nx)+'">'+(nx.esok?'esok · ':'')+remTxt(nx.r)+'</span></div>':'')
         +'<div class="ptg '+(all?'g4':'g5')+'">'+chips+'</div>'
         +'<button type="button" class="ptt" data-act="pt-all">'+(all?'Tunjuk waktu fardu sahaja ▴':'Tunjuk semua waktu ▾')+'</button></div>';
       r.hidden=false;if(r.dataset.h!==h){r.innerHTML=h;r.dataset.h=h;}
+      if(!S.pgDone){S.pgDone=true;setTimeout(grandCheck,700);}
     }else r.hidden=true;
   }catch(e){}
 }
@@ -5626,17 +5647,16 @@ function infoHtml(){
   const d=INFO.d,c=infoCoord(),n=new Date();
   const doa=DOA[dayOfYear()%DOA.length];
   const nx=d&&infoNext(d);
-  const sum=!d?'Memuatkan waktu solat…':(nx?esc(nx.n)+' '+esc(t12(nx.t))+' '+ap(nx.t)+' · '+(nx.esok?'esok · ':'')+remTxt(nx.r)+(d.hj?' · '+esc(d.hj):''):(d.hj?esc(d.hj):'Info hari ini'));
+  const sum=esc(doa[0]);
   let b='';
   if(S.infoOpen){
     b+='<div class="ib">';
     if(d&&!d.pt)b+='<p class="in">Waktu solat tidak dapat dimuatkan sekarang.</p>';
     {const di=dayOfYear();b+='<div class="idos" aria-label="Doa hari ini">'+[0,1,2].map(k=>{const x=DOA[(di+k)%DOA.length];return '<div class="idoa"><small>'+(k?'Doa seterusnya':'Doa hari ini')+' · '+esc(x[0])+'</small><div class="ar" dir="rtl" lang="ar">'+x[1]+'</div><p>'+esc(x[2])+'</p></div>';}).join('')+'</div>';}
-    if(d&&d.hol&&d.hol.length)b+='<div class="irow"><small>Cuti umum akan datang</small>'+d.hol.map(x=>{const dt=new Date(x.date+'T00:00:00'),k=Math.round((dt-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return '<div><b>'+esc(x.name)+'</b><span>'+esc(fmtDate(x.date))+' · '+(k===0?'Hari ini':k===1?'Esok':k+' hari lagi')+'</span></div>';}).join('')+'</div>';
     if(d&&d.pt)b+='<details class="isrc"><summary>ⓘ Sumber data</summary><p class="in">Waktu solat: '+esc(d.src||'')+', lokasi '+(c.ok?esc(S.cityName||'anda'):'Kuala Lumpur (lokasi belum ditetapkan)')+'.'+(d.src==='anggaran Aladhan'?' Tarikh Hijrah tidak dipaparkan kerana sumber utama tidak dapat dihubungi.':'')+' Kualiti udara (IPU di header) ialah AQI AS, anggaran dan bukan bacaan IPU rasmi.</p></details>';
     b+='</div>';
   }
-  return '<div class="icard"><button type="button" class="ih" data-act="info-tg" aria-expanded="'+S.infoOpen+'"><span class="ih-i" aria-hidden="true">'+icon('clock')+'</span><span class="ih-t"><b>Info hari ini</b><span>'+sum+'</span></span><span class="ih-c" aria-hidden="true">'+(S.infoOpen?'▲':'▼')+'</span></button>'+b+'</div>';
+  return '<div class="icard"><button type="button" class="ih" data-act="info-tg" aria-expanded="'+S.infoOpen+'"><span class="ih-i" aria-hidden="true">'+icon('book')+'</span><span class="ih-t"><b>Doa hari ini</b><span>'+sum+'</span></span><span class="ih-c" aria-hidden="true">'+(S.infoOpen?'▲':'▼')+'</span></button>'+b+'</div>';
 }
 
 /* ===== Gerak, selingan dan muzik ===== */
@@ -6982,7 +7002,7 @@ document.addEventListener('click',e=>{
   else if(a==='nt')ntToggle();
   else if(a==='qb-open')qbOpen();
   else if(a==='pt-all'){S.ptAll=!S.ptAll;try{localStorage.setItem('kk-ptall',S.ptAll?'1':'0');}catch(x){}paintPty();}
-  else if(a==='info-tg'){S.infoOpen=!S.infoOpen;try{localStorage.setItem('kk-info2',S.infoOpen?'1':'0');}catch(e){}render();}
+  else if(a==='info-tg'){S.infoOpen=!S.infoOpen;try{localStorage.setItem('kk-info3',S.infoOpen?'1':'0');}catch(e){}render();}
   else if(a==='mz-pp')mzPP();
   else if(a==='mz-stop')mzStop();
   else if(a==='mz-sp'){MZ.sp=!MZ.sp;const h=document.getElementById('mz-host');if(h)h.classList.toggle('show',MZ.sp);mzRefresh();}
@@ -7300,6 +7320,54 @@ function failMsg(e,v){
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
 /* catatan versi */
+/* ---------- Paparan masuk waktu solat ---------- */
+const PG_AR='إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا';
+function pgTimes(){const d=INFO.d;if(!d||!d.pt)return [];return d.pt.filter(x=>['Subuh','Zohor','Asar','Maghrib','Isyak'].includes(x[0])).map(x=>{const m=String(x[1]).split(':');return {n:x[0],t:x[1],s:(+m[0])*3600+(+m[1])*60};});}
+function pgNow(){const n=new Date();return n.getHours()*3600+n.getMinutes()*60+n.getSeconds();}
+function pgMark(k){try{localStorage.setItem(k,'1');}catch(e){}}
+function pgSeen(k){try{return localStorage.getItem(k)==='1';}catch(e){return false;}}
+function grandCheck(){
+  if(DEMO||S.tab!=='utama'||document.getElementById('ptg')||document.getElementById('qb')||document.getElementById('qbar'))return;
+  const day=new Date().toDateString(),ns=pgNow();
+  for(const p of pgTimes()){
+    const d=p.s-ns,ph=d>0&&d<=900?'pre':d<=0&&d>-1800?'in':null;
+    if(!ph)continue;
+    const k='kk-pg-'+day+'-'+p.n+'-'+ph;
+    if(pgSeen(k))continue;
+    pgMark(k);pgShow(p,ph,day);return;
+  }
+}
+function pgShow(p,ph,day){
+  const o=document.createElement('div');o.id='ptg';o.className='pgo';o.setAttribute('role','dialog');o.setAttribute('aria-label','Waktu solat');
+  const tm=t12(p.t)+' '+ap(p.t);
+  o.innerHTML='<div class="pgc"><div class="pg-ow"><img class="pg-orn" src="kiblat-hiasan.png" alt="" onerror="this.remove()"><img class="pg-kb" src="kiblat-kaabah.png" alt="" onerror="this.remove()"></div>'
+   +'<p class="pg-s" id="pg-s"></p><h2 class="pg-n">'+esc(p.n.toUpperCase())+'</h2><p class="pg-t">'+esc(tm)+'</p>'
+   +'<div class="pg-c" id="pg-c" aria-live="off"></div>'
+   +'<div class="pg-ar" dir="rtl" lang="ar">'+PG_AR+'</div>'
+   +'<p class="pg-m">Sesungguhnya solat itu satu kewajipan yang ditentukan waktunya ke atas orang-orang yang beriman. (An-Nisa’ 4:103)</p>'
+   +'<div class="pg-b"><button type="button" data-g="qb">Arah Kiblat</button><button type="button" class="pri" data-g="x">Tutup</button></div></div>';
+  document.body.appendChild(o);
+  const s=o.querySelector('#pg-s'),c=o.querySelector('#pg-c');let cur=ph,tk=0;
+  const paint=()=>{
+    const d=p.s-pgNow();
+    if(cur==='pre'&&d<=0){cur='in';pgMark('kk-pg-'+day+'-'+p.n+'-in');try{navigator.vibrate&&navigator.vibrate([120,60,120]);}catch(e){}o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),1600);}
+    if(cur==='pre'){s.textContent='Menjelang waktu';const m=Math.floor(d/60),ss=d%60;c.textContent=pad(m)+':'+pad(ss);c.hidden=false;o.classList.remove('in');}
+    else{s.textContent='Telah masuk waktu';c.hidden=true;o.classList.add('in');}
+  };
+  paint();tk=setInterval(paint,1000);
+  const close=()=>{clearInterval(tk);o.classList.add('out');setTimeout(()=>o.remove(),260);};
+  o.addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t){if(t.dataset.g==='qb'){close();setTimeout(qbOpen,280);}else close();}else if(e.target===o)close();});
+}
+function pgTick(){
+  if(document.hidden)return;
+  const e=document.querySelector('.ptn-c[data-ts]');if(!e)return;
+  const r=(+e.dataset.ts)-Math.floor(Date.now()/1000);
+  if(r<=0){paintPty();return;}
+  if(r<=600){e.textContent=pad(Math.floor(r/60))+':'+pad(r%60);}
+}
+setInterval(pgTick,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(grandCheck,500);});
+
 /* ---------- Kompas Kiblat + AR sejadah ---------- */
 const QB={h:null,raf:0,on:false,acc:-1,evs:false,sm:null,aligned:false};
 function qbCoord(){const c=infoCoord();return QB.pos||{lat:c.lat,lon:c.lon,ok:c.ok};}
@@ -7401,7 +7469,7 @@ async function qbAR(){
 }
 function qbTile(){return '<button type="button" class="jt" data-act="qb-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-compass"></use></svg></span><span class="jt-t"><b>Kompas Kiblat</b><span>Arah solat dengan kompas dan AR sejadah</span></span></button>';}
 
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Kompas Kiblat baharu (Jelajah → Ibadah, atau tekan Kiblat di papan waktu solat): kompas hidup dengan penunjuk Kaabah, berapa darjah ke kiri/kanan, jarak ke Mekah, dan mod AR yang menghampar sejadah pada kamera (Beta).'],['n','Papan waktu solat di header disusun semula: kad kaca dengan tarikh Hijrah, arah Kiblat, solat seterusnya bersama kiraan detik, dan butang untuk tunjuk semua waktu (termasuk Imsak, Syuruk, Dhuha) atau fardu sahaja.'],['n','Skrin utama lebih ringan dan padat: waktu solat sebaris boleh digeser dengan baris "solat seterusnya", kad Info hari ini tertutup (doa boleh digeser, AQI berulang dibuang), cuaca terakhir dipaparkan serta-merta, gambar masjid muncul perlahan selepas kenangan, dan titik hujan dikurangkan.'],['n','Header disusun semula: cuaca dan IPU di sebelah ikon cuaca, nama tempat penuh, IPU hanya titik hijau jika baik, dan setiap waktu solat ada ikon matahari/bulan.'],['n','Waktu solat di header kini format 12 jam (AM/PM) dan ada waktu Dhuha (kira-kira 28 minit selepas Syuruk). Cip cuaca dan IPU dikemaskan.'],['n','Latar header kini gambar masjid Malaysia, siang atau malam mengikut waktu dan bertukar setiap hari. Hujan dan mendung menggelapkan gambar.'],['n','Buku Kenangan baharu (Jelajah → Keluarga & kenangan): semua kenangan masuk sendiri mengikut tarikh, ada muka bab setiap tahun, makin banyak kenangan makin tebal. Boleh dibaca dalam app atau disimpan sebagai PDF.'],['n','Kad ucapan ada 5 pilihan ayat yang lebih panjang dan bermakna; tekan butang Ayat untuk tukar.'],['n','Kad ucapan juga untuk ulang tahun (💍), dengan ucapan dan doa sendiri.'],['n','Ulang tahun (💍) boleh didaftarkan bersama hari lahir, dengan notis dan kiraan tahun sendiri.'],['n','Dua cerita baharu di Buku Cerita: Kebun Sirih Tok Wan dan Jambatan Buluh Pak Samad, dengan gambar cat air.'],['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Paparan khas bila waktu solat hampir masuk (15 minit sebelum, dengan kiraan detik) dan bila telah masuk waktu, ditunjukkan sekali setiap waktu bila app dibuka. Kad Info hari ini kini hanya untuk doa.'],['n','Kompas Kiblat baharu (Jelajah → Ibadah, atau tekan Kiblat di papan waktu solat): kompas hidup dengan penunjuk Kaabah, berapa darjah ke kiri/kanan, jarak ke Mekah, dan mod AR yang menghampar sejadah pada kamera (Beta).'],['n','Papan waktu solat di header disusun semula: kad kaca dengan tarikh Hijrah, arah Kiblat, solat seterusnya bersama kiraan detik, dan butang untuk tunjuk semua waktu (termasuk Imsak, Syuruk, Dhuha) atau fardu sahaja.'],['n','Skrin utama lebih ringan dan padat: waktu solat sebaris boleh digeser dengan baris "solat seterusnya", kad Info hari ini tertutup (doa boleh digeser, AQI berulang dibuang), cuaca terakhir dipaparkan serta-merta, gambar masjid muncul perlahan selepas kenangan, dan titik hujan dikurangkan.'],['n','Header disusun semula: cuaca dan IPU di sebelah ikon cuaca, nama tempat penuh, IPU hanya titik hijau jika baik, dan setiap waktu solat ada ikon matahari/bulan.'],['n','Waktu solat di header kini format 12 jam (AM/PM) dan ada waktu Dhuha (kira-kira 28 minit selepas Syuruk). Cip cuaca dan IPU dikemaskan.'],['n','Latar header kini gambar masjid Malaysia, siang atau malam mengikut waktu dan bertukar setiap hari. Hujan dan mendung menggelapkan gambar.'],['n','Buku Kenangan baharu (Jelajah → Keluarga & kenangan): semua kenangan masuk sendiri mengikut tarikh, ada muka bab setiap tahun, makin banyak kenangan makin tebal. Boleh dibaca dalam app atau disimpan sebagai PDF.'],['n','Kad ucapan ada 5 pilihan ayat yang lebih panjang dan bermakna; tekan butang Ayat untuk tukar.'],['n','Kad ucapan juga untuk ulang tahun (💍), dengan ucapan dan doa sendiri.'],['n','Ulang tahun (💍) boleh didaftarkan bersama hari lahir, dengan notis dan kiraan tahun sendiri.'],['n','Dua cerita baharu di Buku Cerita: Kebun Sirih Tok Wan dan Jambatan Buluh Pak Samad, dengan gambar cat air.'],['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
