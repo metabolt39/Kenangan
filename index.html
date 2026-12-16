@@ -1707,8 +1707,10 @@ body:has(#mth){overflow:hidden}
 .mbk-h,.mbk-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#f3ead8;font-weight:600}
 .mbk-s{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px}
 .mbk-s img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fbf6ec}
-.qbw{position:fixed;inset:0;z-index:95;color:#F7F2E8;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);overflow:auto;background:#12312a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='-32 -32 64 64' fill='none' stroke='%23B8893B' stroke-opacity='.13'%3E%3Crect x='-14' y='-14' width='28' height='28'/%3E%3Crect x='-14' y='-14' width='28' height='28' transform='rotate(45)'/%3E%3C/svg%3E");transition:background-color .4s}
-.qbw.ok{background-color:#17483a}
+.qbw{position:fixed;inset:0;z-index:95;color:#F7F2E8;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);overflow:auto;background:radial-gradient(120% 80% at 50% 38%,#1b4638 0%,#12312a 62%,#0e2822 100%);transition:background-color .4s}
+.qbw.ok{background:radial-gradient(120% 80% at 50% 38%,#215542 0%,#15392f 62%,#0e2822 100%)}
+#qb::before{content:'';position:fixed;left:50%;top:41%;width:150vmin;height:150vmin;transform:translate(-50%,-50%);background:url(kiblat-hiasan.png) center/contain no-repeat;opacity:.07;pointer-events:none;z-index:0}
+#qb>*{position:relative;z-index:1}
 .qb-h{align-self:stretch;display:flex;align-items:center;gap:12px}.qb-h h2{margin:0;font:700 22px/1.2 var(--font-display)}
 .qb-b{width:40px;height:40px;border:1px solid rgba(247,242,232,.35);border-radius:12px;background:transparent;color:#F7F2E8;display:grid;place-items:center;cursor:pointer}
 .qb-loc{margin:16px 0 0;font-size:13.5px;color:#cfc6b0;display:flex;align-items:center;gap:6px}
