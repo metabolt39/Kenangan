@@ -1678,6 +1678,10 @@ body:has(#mth){overflow:hidden}
 .mth-nav{display:flex;gap:8px}.mth-nav .chip{flex:1;justify-content:center;padding:12px}
 .mth-nav .chip[disabled]{opacity:.4}
 .mth-cr{font-size:11px;opacity:.55;text-align:center}
+.mbk{position:fixed;inset:0;z-index:90;background:#1b1712;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.mbk-h,.mbk-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#f3ead8;font-weight:600}
+.mbk-s{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.mbk-s img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fbf6ec}
 .ucw{position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
 .ucb{background:var(--surface);color:var(--ink);border-radius:24px;padding:14px;max-width:420px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .ucc{width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:16px}
@@ -2012,7 +2016,7 @@ body:has(#cb){overflow:hidden}
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="bk-t">
     <div class="sheet-h"><h2 id="bk-t">Buku kenangan siap</h2><button type="button" class="icon-btn" data-act="bk-close" aria-label="Tutup"><svg class="i" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
     <p id="bk-m" style="margin:12px 0 16px;color:var(--ink-2)"></p>
-    <div style="display:grid;gap:10px"><button type="button" class="btn block" data-act="bk-share">Kongsi / Simpan</button><button type="button" class="btn block ghost" data-act="bk-open">Buka PDF</button></div>
+    <div style="display:grid;gap:10px"><button type="button" class="btn block" data-act="bk-share">Kongsi / Simpan</button><button type="button" class="btn block ghost" data-act="bk-read">Baca dalam app</button><button type="button" class="btn block ghost" data-act="bk-open">Buka PDF</button></div>
   </section>
 </div>
 <div class="scrim" id="nt" hidden>
@@ -5173,6 +5177,14 @@ async function bkMemPage(cv,c,o,pn){
   c.fillText(o.by,BKM,by);
   return {page:{jpg:await bkJpg(cv),w:BKW,h:BKH},rest:lines.slice(take)};
 }
+async function bkYearPage(cv,c,yy,cnt,pn){
+  bkBase(c,pn);
+  c.fillStyle='rgba(249,115,22,.10)';c.beginPath();c.arc(BKW/2,BKH/2-40,420,0,7);c.fill();
+  c.textAlign='center';c.fillStyle='#2B2620';c.font='italic 700 230px '+BK.fd;c.fillText(yy,BKW/2,BKH/2+40);
+  c.fillStyle='#F97316';c.fillRect(BKW/2-60,BKH/2+100,120,8);
+  c.fillStyle='#6B6253';c.font='500 40px '+BK.fb;c.fillText(cnt+' kenangan',BKW/2,BKH/2+190);c.textAlign='left';
+  return {page:{jpg:await bkJpg(cv),w:BKW,h:BKH}};
+}
 async function bkTextPage(cv,c,lines,pn){
   bkBase(c,pn);
   c.fillStyle='#9A8F7D';c.font='italic 600 30px '+BK.fd;c.fillText('… sambungan cerita',BKM,130);
@@ -5182,15 +5194,15 @@ async function bkTextPage(cv,c,lines,pn){
   c.fillStyle='#F97316';c.fillRect(BKM,176,8,use.length*lh+4);
   return {page:{jpg:await bkJpg(cv),w:BKW,h:BKH},rest:lines.slice(mx)};
 }
-async function makeBook(){
-  const f=filt(P).filter(p=>!p.demo).slice().sort((a,b)=>dateOf(a).localeCompare(dateOf(b)));
+async function makeBook(all){
+  const f=(all?P:filt(P)).filter(p=>!p.demo).slice().sort((a,b)=>dateOf(a).localeCompare(dateOf(b)));
   if(!f.length){toast('Tiada kenangan untuk dicetak.');return;}
   const cs=getComputedStyle(document.documentElement);
   BK.fd=(cs.getPropertyValue('--font-display')||'Georgia,serif').trim();BK.fb=(cs.getPropertyValue('--font-body')||'sans-serif').trim();
   try{await document.fonts.load('italic 700 40px '+BK.fd);await document.fonts.load('400 30px '+BK.fb);await document.fonts.ready;}catch(e){}
   const al=albumById(S.album), ct=CAT[S.cat];
-  const title=al?al.name:S.place?placeName(S.place):(S.cat!=='semua'&&ct?ct[1]:'Kenangan Keluarga');
-  const emo=al?al.emoji:S.place?'📍':(S.cat!=='semua'&&ct?ct[2]:'🏡');
+  const title=all?'Buku Kenangan Keluarga':al?al.name:S.place?placeName(S.place):(S.cat!=='semua'&&ct?ct[1]:'Kenangan Keluarga');
+  const emo=all?'📖':al?al.emoji:S.place?'📍':(S.cat!=='semua'&&ct?ct[2]:'🏡');
   const d0=fmtDate(dateOf(f[0])), d1=fmtDate(dateOf(f[f.length-1]));
   const sub=f.length+' kenangan'+(d0?' · '+d0+(d1&&d1!==d0?' – '+d1:''):'');
   const total=f.reduce((a,p)=>a+Math.min(p.photos.length,4),0);
@@ -5199,8 +5211,10 @@ async function makeBook(){
   const loadImgs=async p=>{const a=[];for(const id of p.photos.slice(0,4)){toast('Menyediakan buku… '+(++n)+' / '+total);const u=await fullData(id);if(u&&u.indexOf('data:image/')===0){const im=await bkLoad(u);if(im)a.push(im);}}return a;};
   const first=await loadImgs(f[0]);coverImg=first[0]||null;
   pages.push(await bkCoverPage(cv,c,{title,emo,sub,img:coverImg}));
+  let lastY='';
   for(let i=0;i<f.length;i++){
     const p=f[i], imgs=i?await loadImgs(p):first, tg=tagNames(p);
+    if(all){const yy=(dateOf(p)||'').slice(0,4);if(yy&&yy!==lastY){lastY=yy;const cnt=f.filter(q=>(dateOf(q)||'').slice(0,4)===yy).length;pages.push((await bkYearPage(cv,c,yy,cnt,pages.length+1)).page);}}
     const r=await bkMemPage(cv,c,{date:fmtDate(dateOf(p)),place:p.place,text:p.text,imgs,by:'Oleh '+nameOf(p.authorId)+(tg.length?' · bersama '+tg.join(', '):'')},pages.length+1);
     pages.push(r.page);
     let rest=r.rest;
@@ -5212,7 +5226,7 @@ async function makeBook(){
   const blob=bkPdf(pages);
   const name=(title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'Kenangan')+'.pdf';
   if(BK.url)try{URL.revokeObjectURL(BK.url);}catch(e){}
-  BK.file=new File([blob],name,{type:'application/pdf'});BK.url=URL.createObjectURL(blob);BK.name=name;
+  BK.pages=pages;BK.file=new File([blob],name,{type:'application/pdf'});BK.url=URL.createObjectURL(blob);BK.name=name;
   $('bk-m').textContent=pages.length+' muka surat siap. Tekan “Kongsi / Simpan”, kemudian pilih “Simpan ke Fail” untuk simpan PDF.';
   $('bk').hidden=false;document.body.style.overflow='hidden';
 }
@@ -5223,9 +5237,27 @@ async function bkShare(){
   }catch(e){if(e&&e.name==='AbortError')return;}
   const a=document.createElement('a');a.href=BK.url;a.download=BK.name;document.body.appendChild(a);a.click();a.remove();
 }
+function bkRead(){
+  const pg=BK.pages;if(!pg||!pg.length)return;
+  closeBk();let i=0,u='';
+  const o=document.createElement('div');o.id='mbk';o.className='mbk';o.setAttribute('role','dialog');o.setAttribute('aria-label','Buku Kenangan');
+  o.innerHTML='<div class="mbk-h"><span id="mbk-n"></span><button type="button" class="chip" data-m="x">Tutup</button></div><div class="mbk-s"><img id="mbk-i" alt=""></div><div class="mbk-f"><button type="button" class="chip" data-m="p">‹ Sebelum</button><button type="button" class="chip" data-m="n">Seterusnya ›</button></div>';
+  document.body.appendChild(o);document.body.style.overflow='hidden';
+  const im=o.querySelector('#mbk-i'),nn=o.querySelector('#mbk-n');
+  const show=()=>{if(u)URL.revokeObjectURL(u);u=URL.createObjectURL(new Blob([pg[i].jpg],{type:'image/jpeg'}));im.src=u;nn.textContent=(i+1)+' / '+pg.length;};
+  const close=()=>{if(u)URL.revokeObjectURL(u);o.remove();document.body.style.overflow='';document.removeEventListener('keydown',kd);};
+  const go=d=>{const j=i+d;if(j<0||j>=pg.length)return;i=j;show();};
+  const kd=e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='Escape')close();};
+  document.addEventListener('keydown',kd);
+  o.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t)return;const k=t.dataset.m;if(k==='x')close();else go(k==='n'?1:-1);});
+  let sx=null;o.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  o.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1);},{passive:true});
+  show();
+}
+function mbTile(){const n=P.filter(p=>!p.demo).length;return '<button type="button" class="jt" data-act="mb-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-book"></use></svg></span><span class="jt-t"><b>Buku Kenangan</b><span>'+(n?'Semua '+n+' kenangan jadi buku':'Belum ada kenangan')+'</span></span></button>';}
 function bkOpen(){const a=document.createElement('a');a.href=BK.url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
-async function printBook(){
-  try{await makeBook();}
+async function printBook(all){
+  try{await makeBook(all===true);}
   catch(e){try{console.error(e);}catch(x){} toast('Tak dapat sediakan PDF, guna cetak biasa.');return printBookLegacy();}
 }
 async function printBookLegacy(){
@@ -5915,7 +5947,7 @@ function keluargaHtml(){
     +jg('Ibadah',usTile()+kdTile())
     +jg('Anak-anak',lsTile()+cbTile()+lkTile()+bbTile())
     +jg('Urusan keluarga',bjTile()+dkTile()+capTile())
-    +jg('Keluarga &amp; kenangan',trTile()+statTile())
+    +jg('Keluarga &amp; kenangan',mbTile()+trTile()+statTile())
     +jg('Akaun','<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('gear')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button>')
     +'</div>';
   {const bk=backupBanner();if(bk)h+=sec('Simpanan Selamat')+bk;}
@@ -6970,6 +7002,8 @@ document.addEventListener('click',e=>{
   else if(a==='cap-del-yes'){S.capDel='';S.db.doc('capsules/'+id).delete().then(()=>toast('Warkah dipadam.')).catch(()=>toast('Tak dapat dipadam.'));renderCap();}
   else if(a==='bk-share')bkShare();
   else if(a==='bk-open')bkOpen();
+  else if(a==='bk-read')bkRead();
+  else if(a==='mb-open')printBook(true);
   else if(a==='bk-close')closeBk();
   else if(a==='nt-open')openNt();
   else if(a==='nt-close')closeNt();
@@ -7162,7 +7196,7 @@ function failMsg(e,v){
   return 'Tak dapat '+v+' sekarang. Cuba lagi sebentar.';
 }
 /* catatan versi */
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Kad ucapan ada 5 pilihan ayat yang lebih panjang dan bermakna; tekan butang Ayat untuk tukar.'],['n','Kad ucapan juga untuk ulang tahun (💍), dengan ucapan dan doa sendiri.'],['n','Ulang tahun (💍) boleh didaftarkan bersama hari lahir, dengan notis dan kiraan tahun sendiri.'],['n','Dua cerita baharu di Buku Cerita: Kebun Sirih Tok Wan dan Jambatan Buluh Pak Samad, dengan gambar cat air.'],['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Buku Kenangan baharu (Jelajah → Keluarga & kenangan): semua kenangan masuk sendiri mengikut tarikh, ada muka bab setiap tahun, makin banyak kenangan makin tebal. Boleh dibaca dalam app atau disimpan sebagai PDF.'],['n','Kad ucapan ada 5 pilihan ayat yang lebih panjang dan bermakna; tekan butang Ayat untuk tukar.'],['n','Kad ucapan juga untuk ulang tahun (💍), dengan ucapan dan doa sendiri.'],['n','Ulang tahun (💍) boleh didaftarkan bersama hari lahir, dengan notis dan kiraan tahun sendiri.'],['n','Dua cerita baharu di Buku Cerita: Kebun Sirih Tok Wan dan Jambatan Buluh Pak Samad, dengan gambar cat air.'],['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
