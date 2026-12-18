@@ -1841,6 +1841,27 @@ body:has(#mth){overflow:hidden}
 .st-idle{animation:ldrbr 3s ease-in-out infinite}.ldr-an.ikan.st-idle{animation:ldw 3.4s ease-in-out infinite}
 .st-love{animation:ldrwg .9s ease-in-out}.st-eat{animation:ldrea 1.2s ease-in-out}.st-play{animation:ldrpl 1s ease-in-out}.st-bath{animation:ldrba .25s linear 5}.st-sleep{animation:ldrsl 4.5s ease-in-out infinite;filter:brightness(.82) saturate(.85) drop-shadow(0 10px 8px rgba(0,0,0,.3))}
 @media (prefers-reduced-motion:reduce){.ldr-an{animation:none!important}}
+
+.ld-fl{display:block;transition:transform .25s}
+.ld-a.walking .ld-i{animation:ldwk .45s ease-in-out infinite}
+.ld-a.ikan.walking .ld-i{animation:ldw .7s ease-in-out infinite}
+.ld-i.pounce{animation:ldpn .55s ease-out}
+.ld-toy{position:absolute;transform:translate(-50%,-100%);font-size:30px;z-index:90;animation:ldty .5s ease-out;pointer-events:none}
+.ld-toy.pop{animation:ldtp .4s forwards}
+.ldr-stage .ld-toy{z-index:3}
+.ldr-mv{position:relative;z-index:2;transform-origin:50% 100%;display:flex;align-items:flex-end;justify-content:center}
+.ldr-an.walking{animation:ldrwk .42s ease-in-out infinite}
+.ldr-an.fd1{animation:ldrf1 1.2s ease-in-out}.ldr-an.fd2{animation:ldrf2 1s ease-in-out}.ldr-an.fd3{animation:ldrf3 1.1s ease-in-out}
+.ldr-an.pounce2{animation:ldrp2 .6s ease-out}
+@keyframes ldwk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes ldpn{0%,100%{transform:scale(1)}30%{transform:translateY(-22px) scale(.95,1.08)}60%{transform:translateY(0) scale(1.1,.9)}}
+@keyframes ldty{from{transform:translate(-50%,-260%) scale(.6);opacity:0}60%{transform:translate(-50%,-100%) scale(1.15);opacity:1}to{transform:translate(-50%,-100%) scale(1);opacity:1}}
+@keyframes ldtp{to{transform:translate(-50%,-170%) scale(1.5);opacity:0}}
+@keyframes ldrwk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes ldrf1{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg) translateX(-6px)}70%{transform:rotate(4deg) translateX(5px)}}
+@keyframes ldrf2{0%,100%{transform:translateY(0)}20%{transform:translateY(-18px) scale(.97,1.04)}40%{transform:translateY(0) scale(1.04,.96)}60%{transform:translateY(-10px)}80%{transform:translateY(0)}}
+@keyframes ldrf3{0%,100%{transform:scale(1)}40%{transform:scale(.96,1.07)}70%{transform:scale(1.05,.95)}}
+@keyframes ldrp2{0%{transform:scale(1)}30%{transform:translateY(-34px) scale(.95,1.08)}60%{transform:translateY(0) scale(1.1,.9)}100%{transform:scale(1)}}
 .ucw{position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
 .ucb{background:var(--surface);color:var(--ink);border-radius:24px;padding:14px;max-width:420px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .ucc{width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:16px}
@@ -7577,27 +7598,27 @@ function ldDecay(){const n=Date.now();LDG.an.forEach(a=>{const hr=Math.min(24,Ma
 function ldSel(){return LDG.an.find(a=>a.id===LDG.sel)||null;}
 function ldGain(a,g){const l0=ldLv(a);a.x=(a.x||0)+g;const l1=ldLv(a);if(l1>l0){LDG.c+=l1*5;toast(a.n+' naik tahap '+l1+'! Hadiah '+(l1*5)+' 🪙');}}
 function ldName(t){let n=null;try{n=window.prompt('Beri nama untuk '+LDT[t].n.toLowerCase()+' anda',LDT[t].d);}catch(e){}n=(n||'').trim().slice(0,12);return n||LDT[t].d;}
-function ldAdd(t){const now=Date.now(),a={id:'a'+now+Math.floor(Math.random()*999),t:t,n:ldName(t),h:80,c:80,f:80,e:80,x:0,ts:now,egg:t==='ayam'?now+72e5:0};LDG.an.push(a);LDG.sel=a.id;}
+function ldAdd(t){const now=Date.now(),a={id:'a'+now+Math.floor(Math.random()*999),t:t,n:ldName(t),h:80,c:80,f:80,e:80,x:0,ts:now,egg:t==='ayam'?now+72e5:0};LDG.an.push(a);LDG.sel=a.id;ldProbe();}
 function ldDaily(){const d=new Date().toDateString();return LDG.day!==d;}
 function ldEggReady(a){return a.t==='ayam'&&a.egg&&Date.now()>=a.egg&&a.h>=40;}
 function ldAct(k){
   const a=ldSel();if(!a)return;let fx='',g=0;
   if(k==='makan'){if(a.h>=95){toast(a.n+' sudah kenyang');return;}if(LDG.c<3){toast('Duit tak cukup. Ambil hadiah harian atau kutip telur.');return;}LDG.c-=3;a.h=ldCl(a.h+35);fx=LDT[a.t].f;g=6;}
   else if(k==='mandi'){if(a.c>=95){toast(a.n+' sudah bersih');return;}a.c=ldCl(a.c+40);fx='💦';g=5;}
-  else if(k==='main'){if(a.e<=18){toast(a.n+' penat. Biar dia tidur dahulu.');return;}a.f=ldCl(a.f+30);a.e=ldCl(a.e-8);fx=a.t==='kucing'?'🧶':a.t==='ikan'?'✨':'⚽';g=6;if(Math.random()<.25){LDG.c+=1;fx+='🪙';}}
+  else if(k==='main'){ldPlayAuto();return;}
   else if(k==='tidur'){if(a.e>=90){toast(a.n+' belum mengantuk');return;}a.e=ldCl(a.e+45);fx='💤';g=3;}
   else if(k==='sayang'){const nw=Date.now();a.f=ldCl(a.f+3);fx='❤️';if(nw-(a.lp||0)>3000){a.lp=nw;g=1;}}
   else if(k==='telur'){if(!ldEggReady(a))return;a.egg=Date.now()+144e5;LDG.c+=8;fx='🥚';g=2;toast('Dapat telur! +8 🪙');}
   LDST={makan:'eat',mandi:'bath',main:'play',tidur:'sleep',sayang:'love',telur:'love'}[k]||'';
   ldGain(a,g);ldSave();ldPaint(fx);
 }
-function ldPaint(fx){
+function ldPaint(fx,soft){
   const o=document.getElementById('ldw');if(!o)return;ldDecay();
   const G=LDG,sel=ldSel();if(!sel&&G.an.length)G.sel=G.an[0].id;const cur=ldSel();
   o.querySelector('#ld-c').textContent='🪙 '+G.c;
-  let sc='';G.an.forEach((a,i)=>{const sl=LDSL[i%LDSL.length],lv=ldLv(a),sz=Math.round(40+lv*2.8),av=ldAvg(a),mood=av<40?'😢':av>82?'💛':'',egg=ldEggReady(a)?'<img src="haiwan-telur.png" alt="" width="26" style="width:26px;height:auto" onerror="this.replaceWith(document.createTextNode(\'🥚\'))">':'';
-    sc+='<button type="button" class="ld-a '+a.t+(a.id===G.sel?' on':'')+'" data-l="sel" data-v="'+a.id+'" style="left:'+sl[0]+'%;top:'+sl[1]+'%;z-index:'+(Math.round(sl[1]))+'" aria-label="'+esc(a.n)+'"><span class="ld-i" style="font-size:'+sz+'px;animation-delay:-'+(i*.7).toFixed(1)+'s">'+ldPic(a.t,Math.round(70+lv*6),lv<3)+'</span><span class="ld-n">'+esc(a.n)+' · T'+lv+'</span>'+((mood||egg)?'<span class="ld-m">'+(egg||mood)+'</span>':'')+'</button>';});
-  o.querySelector('#ld-sc').innerHTML=sc||'<p style="position:absolute;inset:auto 0 18%;text-align:center;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4);margin:0">Kandang masih kosong</p>';
+  let sc='';G.an.forEach((a,i)=>{const sl=LDP[a.id]||(LDP[a.id]={x:LDSL[i%LDSL.length][0],y:LDSL[i%LDSL.length][1],f:0}),lv=ldLv(a),sz=Math.round(40+lv*2.8),av=ldAvg(a),mood=av<40?'😢':av>82?'💛':'',egg=ldEggReady(a)?'<img src="haiwan-telur.png" alt="" width="26" style="width:26px;height:auto" onerror="this.replaceWith(document.createTextNode(\'🥚\'))">':'';
+    sc+='<button type="button" class="ld-a '+a.t+(a.id===G.sel?' on':'')+'" data-l="sel" data-v="'+a.id+'" style="left:'+sl.x+'%;top:'+sl.y+'%;z-index:'+(Math.round(sl.y))+'" aria-label="'+esc(a.n)+'"><span class="ld-fl" style="transform:scaleX('+(sl.f?-1:1)+')"><span class="ld-i" style="font-size:'+sz+'px;animation-delay:-'+(i*.7).toFixed(1)+'s">'+ldPic(a.t,Math.round(70+lv*6),lv<3)+'</span></span><span class="ld-n">'+esc(a.n)+' · T'+lv+'</span>'+((mood||egg)?'<span class="ld-m">'+(egg||mood)+'</span>':'')+'</button>';});
+  if(!soft)o.querySelector('#ld-sc').innerHTML=sc||'<p style="position:absolute;inset:auto 0 18%;text-align:center;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4);margin:0">Kandang masih kosong</p>';
   if(fx){const on=o.querySelector('.ld-a.on');if(on){const f=document.createElement('span');f.className='ld-fx';f.textContent=fx;on.appendChild(f);setTimeout(()=>f.remove(),1000);}}
   let h='';
   if(!G.an.length||G.v==='start'){
@@ -7617,7 +7638,7 @@ function ldPaint(fx){
   }
   o.querySelector('#ld-p').innerHTML=h;
   o.querySelector('#ld-tip').textContent=LDTIP[(G.tip||0)%LDTIP.length];
-  ldRoomPaint(fx);
+  ldRoomPaint(fx,soft);
 }
 function ldOpen(){
   if(document.getElementById('ldw'))return;
@@ -7625,9 +7646,10 @@ function ldOpen(){
   const o=document.createElement('div');o.className='ldw';o.id='ldw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Kandang Kita');
   o.innerHTML='<div class="ld-h"><button type="button" class="ld-b" data-l="x" aria-label="Kembali">‹</button><h2>Kandang Kita</h2><span class="ld-c" id="ld-c"></span></div><div class="ld-sc" id="ld-sc"></div><div class="ld-p" id="ld-p"></div><p class="ld-tip" id="ld-tip"></p>';
   document.body.appendChild(o);document.body.style.overflow='hidden';
-  const tm=setInterval(()=>{ldPaint();ldSave();},30000);
-  const close=()=>{clearInterval(tm);clearTimeout(LDTM);ldSave();const rm=document.getElementById('ldr');if(rm)rm.remove();o.remove();document.body.style.overflow='';};
-  o.addEventListener('click',e=>{const t=e.target.closest('[data-l]');if(!t||t.disabled)return;const l=t.dataset.l,v=t.dataset.v;
+  ldProbe();const tm=setInterval(()=>{ldPaint();ldSave();},30000),tw=setInterval(ldWander,3300);
+  const close=()=>{clearInterval(tm);clearInterval(tw);clearInterval(LDRT);clearTimeout(LDTM);ldSave();const rm=document.getElementById('ldr');if(rm)rm.remove();o.remove();document.body.style.overflow='';};
+  o.addEventListener('click',e=>{const sc0=e.target.closest('#ld-sc');if(sc0&&!e.target.closest('.ld-a')&&LDG.an.length){const r0=sc0.getBoundingClientRect();ldToss((e.clientX-r0.left)/r0.width*100,(e.clientY-r0.top)/r0.height*100);return;}
+    const t=e.target.closest('[data-l]');if(!t||t.disabled)return;const l=t.dataset.l,v=t.dataset.v;
     if(l==='x')return close();
     if(l==='room'){ldRoomOpen();return;}
     if(l==='sel'){if(LDG.sel===v){ldRoomOpen();return;}LDG.sel=v;LDG.v='main';ldSave();ldPaint();return;}
@@ -7647,7 +7669,7 @@ let LDST='',LDTM=0;
 const LDNEED={h:'Saya lapar…',c:'Saya kotor…',f:'Saya bosan…',e:'Saya mengantuk…'};
 const LDSAY={eat:'Sedapnya!',bath:'Segarnya!',play:'Seronok!',sleep:'Zzz…',love:'Hehe, sayang!'};
 function ldRoomNav(d){const n=LDG.an.length;if(n<2)return;const i=LDG.an.findIndex(x=>x.id===LDG.sel);LDG.sel=LDG.an[(i+(d>0?1:n-1))%n].id;LDST='';ldSave();ldPaint();}
-function ldRoomPaint(fx){
+function ldRoomPaint(fx,soft){
   const o=document.getElementById('ldr');if(!o)return;const a=ldSel();if(!a){o.remove();return;}
   const lv=ldLv(a),pct=lv>=10?100:Math.round(((a.x||0)%40)/40*100),fish=a.t==='ikan',baby=lv<3,k=(a.t==='ayam'&&baby)?'anakayam':a.t,em=(a.t==='ayam'&&baby)?'🐥':LDT[a.t].e,hr=new Date().getHours();
   o.classList.toggle('ldn',hr>=19||hr<6);o.classList.toggle('ldz',LDST==='sleep');
@@ -7656,12 +7678,17 @@ function ldRoomPaint(fx){
   const ic={h:'🍽️',c:fish?'💧':'🛁',f:'🎾',e:'🌙'};
   const dock=[['makan',LDT[a.t].f,'Makan','3'],['mandi',fish?'💧':'🛁',fish?'Tukar air':'Mandi',''],['main','🎾','Main','']].concat(fish?[]:[['tidur','🌙','Tidur','']]);
   const fr=o.querySelector('#ldr-fr');if(fr)fr.innerHTML=ldPic(a.t,64,baby);
+  if(soft){const t0=o.querySelector('.ldr-top'),s0=o.querySelector('.ldr-ss');
+    if(t0)t0.outerHTML='<div class="ldr-top"><button type="button" class="ldr-bk" data-r="x" aria-label="Kembali">‹</button><div class="ldr-lv" style="background:conic-gradient(#f3bd5a '+pct+'%,rgba(0,0,0,.4) 0)"><b>'+lv+'</b></div><div class="ldr-nm">'+esc(a.n)+'</div><div class="ldr-co">🪙 '+LDG.c+'</div></div>';
+    if(s0)s0.outerHTML='<div class="ldr-ss">'+st.map(x=>'<span class="ldr-s'+(x[1]<35?' lo':'')+'">'+ic[x[0]]+'<i><b style="width:'+Math.round(x[1])+'%"></b></i></span>').join('')+'</div>';
+    ldRoomFx(o,fx);return;}
+  const pose=LDST==='eat'?'makan':LDST==='sleep'?'tidur':(LDST==='love'||LDST==='play')?'gembira':(!LDST&&ldAvg(a)<40)?'sedih':'';
   o.querySelector('#ldr-ui').innerHTML=
    '<div class="ldr-top"><button type="button" class="ldr-bk" data-r="x" aria-label="Kembali">‹</button><div class="ldr-lv" style="background:conic-gradient(#f3bd5a '+pct+'%,rgba(0,0,0,.4) 0)"><b>'+lv+'</b></div><div class="ldr-nm">'+esc(a.n)+'</div><div class="ldr-co">🪙 '+LDG.c+'</div></div>'
    +'<div class="ldr-ss">'+st.map(x=>'<span class="ldr-s'+(x[1]<35?' lo':'')+'">'+ic[x[0]]+'<i><b style="width:'+Math.round(x[1])+'%"></b></i></span>').join('')+'</div>'
    +'<div class="ldr-stage"><div class="ldr-rug"></div>'+(say?'<div class="ldr-sp">'+esc(say)+'</div>':'')
    +(LDG.an.length>1?'<button type="button" class="ldr-nv l" data-r="prev" aria-label="Sebelum">‹</button><button type="button" class="ldr-nv r" data-r="next" aria-label="Seterusnya">›</button>':'')
-   +'<img class="ldr-an st-'+(LDST||'idle')+(fish?' ikan':'')+'" src="haiwan-'+k+'.png" alt="'+esc(a.n)+'" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'ldr-an ldr-em\',textContent:\''+em+'\'}))">'
+   +'<div class="ldr-mv" id="ldr-mv" style="'+ldMvStyle()+'"><img class="ldr-an st-'+(LDST||'idle')+(fish?' ikan':'')+'" src="'+(pose?ldSrc(k,pose):'haiwan-'+k+'.png')+'" alt="'+esc(a.n)+'" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'ldr-an ldr-em\',textContent:\''+em+'\'}))">'+'</div>'
    +(ldEggReady(a)?'<img class="ldr-eg" data-r="egg" src="haiwan-telur.png" alt="Telur" onerror="this.replaceWith(document.createTextNode(\'🥚\'))">':'')+'</div>'
    +'<div class="ldr-dock">'+dock.map(d=>'<button type="button" class="ldr-k" data-r="a" data-v="'+d[0]+'"><span>'+d[1]+(d[3]?'<em>'+d[3]+'</em>':'')+'</span>'+d[2]+'</button>').join('')+'</div>';
   if(fx){const st2=o.querySelector('.ldr-stage'),L=fx.indexOf('❤️')>=0?[40,50,60]:[50];L.forEach((l,i)=>{const f=document.createElement('span');f.className='ldr-fx';f.style.left=l+'%';f.style.animationDelay=(i*.15)+'s';f.textContent=fx;st2.appendChild(f);setTimeout(()=>f.remove(),1400);});}
@@ -7671,18 +7698,65 @@ function ldRoomOpen(){
   if(!ldSel()||document.getElementById('ldr'))return;
   const o=document.createElement('div');o.className='ldr';o.id='ldr';o.setAttribute('role','dialog');o.setAttribute('aria-label','Bilik haiwan');
   o.innerHTML='<div class="ldr-bg"></div><div class="ldr-wall ldr-deco"></div><div class="ldr-floor ldr-deco"></div><div class="ldr-win ldr-deco">☀️</div><div class="ldr-fr ldr-deco" id="ldr-fr"></div><div class="ldr-pl ldr-deco">🪴</div><div class="ldr-night"></div><div class="ldr-ui" id="ldr-ui"></div>';
-  document.body.appendChild(o);LDST='';
+  document.body.appendChild(o);LDST='';ldProbe();LDMV={x:0,y:0,s:1,f:0};LDRB=false;{const n0=Date.now();LDNX={fd:n0+2000,bl:n0+1500,wk:n0+3500};}clearInterval(LDRT);LDRT=setInterval(ldRoomLife,1100);
   const im=new Image();im.onload=()=>o.classList.add('hasbg');im.src='bilik-latar.jpg';
-  o.addEventListener('click',e=>{const t=e.target.closest('[data-r]');const r=t?t.dataset.r:(e.target.closest('.ldr-stage')?'pet':'');if(!r)return;const v=t&&t.dataset.v;
-    if(r==='x'){clearTimeout(LDTM);LDST='';o.remove();ldPaint();return;}
+  o.addEventListener('click',e=>{const t=e.target.closest('[data-r]');let r=t?t.dataset.r:'';if(!r&&e.target.closest('.ldr-stage'))r=e.target.closest('.ldr-an')?'pet':'toss';if(!r)return;const v=t&&t.dataset.v;
+    if(r==='x'){clearTimeout(LDTM);clearInterval(LDRT);LDST='';o.remove();ldPaint();return;}
+    if(r==='toss')return ldRoomToss(e.clientX,e.clientY);
     if(r==='prev')return ldRoomNav(-1);if(r==='next')return ldRoomNav(1);
     if(r==='a')return ldAct(v);if(r==='pet')return ldAct('sayang');if(r==='egg')return ldAct('telur');});
   let sx=null;o.addEventListener('touchstart',e=>{sx=e.target.closest('.ldr-stage')?e.touches[0].clientX:null;},{passive:true});
   o.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70)ldRoomNav(dx<0?1:-1);},{passive:true});
   ldRoomPaint();
 }
+
+const LDP={},LDBUSY={},LDHAS={};let LDMV={x:0,y:0,s:1,f:0},LDRB=false,LDRT=0,LDNX={fd:0,bl:0,wk:0};
+const LDPOSE=['tutup','makan','tidur','gembira','sedih'];
+const LDTOY={kucing:'🧶',arnab:'🥕',ayam:'🌽',burung:'🌻',ikan:'✨'};
+const ldKey=a=>(a.t==='ayam'&&ldLv(a)<3)?'anakayam':a.t;
+function ldProbe(){const ks={};LDG.an.forEach(a=>{ks[ldKey(a)]=1;ks[a.t]=1;});Object.keys(ks).forEach(k=>LDPOSE.forEach(p=>{const f='haiwan-'+k+'-'+p+'.png';if(f in LDHAS)return;LDHAS[f]=false;const im=new Image();im.onload=()=>{LDHAS[f]=true;};im.src=f;}));}
+function ldSrc(k,pose){const f='haiwan-'+k+'-'+pose+'.png';return LDHAS[f]?f:'haiwan-'+k+'.png';}
+function ldMvStyle(){const m=LDMV;return 'transform:translate('+Math.round(m.x)+'px,'+Math.round(m.y)+'px) scale('+(m.f?-m.s:m.s).toFixed(3)+','+m.s.toFixed(3)+')';}
+function ldMoveEl(el,id,x,y,spd){const p=LDP[id];if(!p)return 0;const fish=el.classList.contains('ikan'),d=Math.hypot(x-p.x,(y-p.y)*1.6),ms=Math.max(900,Math.min(4800,d/spd*1000));
+  if(Math.abs(x-p.x)>1.5)p.f=fish?(x<p.x?1:0):(x>p.x?1:0);
+  p.x=x;p.y=y;el.style.transition='left '+ms+'ms linear,top '+ms+'ms linear';el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=Math.round(y);
+  const fl=el.querySelector('.ld-fl');if(fl)fl.style.transform='scaleX('+(p.f?-1:1)+')';
+  el.classList.add('walking');clearTimeout(el._wt);el._wt=setTimeout(()=>el.classList.remove('walking'),ms);return ms;}
+function ldWander(){const sc=document.getElementById('ld-sc');if(!sc||document.getElementById('ldr'))return;
+  LDG.an.forEach(a=>{if(LDBUSY[a.id]||Math.random()>.5)return;const el=sc.querySelector('.ld-a[data-v="'+a.id+'"]');if(!el)return;const fish=a.t==='ikan';ldMoveEl(el,a.id,18+Math.random()*64,fish?(72+Math.random()*18):(66+Math.random()*28),10);});}
+function ldCatch(a){if(a.e<=18){toast(a.n+' penat. Biar dia tidur dahulu.');return;}
+  a.f=ldCl(a.f+8);a.e=ldCl(a.e-5);const n=Date.now();let g=0,fx='✨';if(n-(a.lc||0)>2500){a.lc=n;g=2;}if(Math.random()<.25){LDG.c+=1;fx='🪙';}
+  ldGain(a,g);ldSave();ldPaint(fx,true);}
+function ldToss(px,py){const a=ldSel();if(!a||LDBUSY[a.id])return;if(a.e<=18){toast(a.n+' penat. Biar dia tidur dahulu.');return;}
+  const sc=document.getElementById('ld-sc'),el=sc&&sc.querySelector('.ld-a[data-v="'+a.id+'"]');if(!el)return;
+  const x=Math.max(14,Math.min(86,px)),y=Math.max(66,Math.min(94,py));
+  const toy=document.createElement('span');toy.className='ld-toy';toy.textContent=LDTOY[a.t];toy.style.left=x+'%';toy.style.top=y+'%';sc.appendChild(toy);
+  LDBUSY[a.id]=1;const ms=ldMoveEl(el,a.id,x+(x>50?-5:5),y,22);
+  setTimeout(()=>{const i=el.querySelector('.ld-i');if(i){i.classList.remove('pounce');void i.offsetWidth;i.classList.add('pounce');}toy.classList.add('pop');setTimeout(()=>toy.remove(),450);LDBUSY[a.id]=0;ldCatch(a);},ms+60);}
+function ldRoomGo(dx,dy,s){const mv=document.querySelector('#ldr-mv'),im=mv&&mv.querySelector('.ldr-an');if(!mv)return 0;
+  {const W=mv.parentElement.clientWidth,iw=im?im.offsetWidth:200,lim=Math.max(0,(W-iw*s)/2-6);dx=Math.max(-lim,Math.min(lim,dx));}
+  const ms=Math.max(700,Math.min(2400,Math.hypot(dx-LDMV.x,(dy-LDMV.y)*1.5)/.38));
+  if(Math.abs(dx-LDMV.x)>8)LDMV.f=(LDG&&ldSel()&&ldSel().t==='ikan')?(dx<LDMV.x?1:0):(dx>LDMV.x?1:0);
+  LDMV.x=dx;LDMV.y=dy;LDMV.s=s;mv.style.transition='transform '+ms+'ms linear';mv.style.transform=ldMvStyle().replace('transform:','');
+  if(im){im.classList.remove('fd1','fd2','fd3');im.classList.add('walking');clearTimeout(im._wt);im._wt=setTimeout(()=>im.classList.remove('walking'),ms);}return ms;}
+function ldRoomWalk(){const o=document.getElementById('ldr'),stg=o&&o.querySelector('.ldr-stage');if(!stg||LDRB||LDST)return;const r=stg.getBoundingClientRect(),dy=-Math.random()*r.height*.14;
+  ldRoomGo((Math.random()*2-1)*r.width*.26,dy,1+dy/r.height*.9);}
+function ldRoomToss(px,py){const o=document.getElementById('ldr'),a=ldSel(),stg=o&&o.querySelector('.ldr-stage'),mv=o&&o.querySelector('#ldr-mv');if(!a||!stg||!mv||LDRB||LDST==='sleep')return;
+  if(a.e<=18){toast(a.n+' penat. Biar dia tidur dahulu.');return;}
+  const r=stg.getBoundingClientRect(),x=Math.max(30,Math.min(r.width-30,px-r.left)),y=Math.max(r.height*.45,Math.min(r.height-34,py-r.top));
+  const toy=document.createElement('span');toy.className='ld-toy';toy.textContent=LDTOY[a.t];toy.style.left=x+'px';toy.style.top=y+'px';stg.appendChild(toy);
+  LDRB=true;const cx=r.width/2,by=r.height-38,s=Math.max(.7,Math.min(1,.72+.28*((y/r.height-.45)/.55))),ms=ldRoomGo(x-cx+(x>cx?-45:45),y-by,s);
+  setTimeout(()=>{const im=mv.querySelector('.ldr-an');if(im){im.classList.remove('walking','fd1','fd2','fd3','pounce2');void im.offsetWidth;im.classList.add('pounce2');setTimeout(()=>im.classList.remove('pounce2'),700);}toy.classList.add('pop');setTimeout(()=>toy.remove(),450);LDRB=false;ldCatch(a);},ms+60);}
+function ldPlayAuto(){const o=document.getElementById('ldr');try{if(!localStorage.getItem('kk-ld-hint')){localStorage.setItem('kk-ld-hint','1');toast('Tip: tekan lantai atau padang untuk baling mainan');}}catch(e){}
+  if(o){const q=o.querySelector('.ldr-stage').getBoundingClientRect();ldRoomToss(q.left+30+Math.random()*(q.width-60),q.top+q.height*(.5+Math.random()*.4));}else ldToss(20+Math.random()*60,68+Math.random()*24);}
+function ldBlink(im){const a=ldSel();if(!a)return;const f='haiwan-'+ldKey(a)+'-tutup.png';if(!LDHAS[f])return;const old=im.getAttribute('src');im.setAttribute('src',f);setTimeout(()=>{if(im.isConnected)im.setAttribute('src',old);},180);}
+function ldRoomLife(){const o=document.getElementById('ldr');if(!o){clearInterval(LDRT);return;}if(LDRB||LDST)return;const n=Date.now(),im=o.querySelector('.ldr-an');if(!im)return;
+  if(n>LDNX.bl){LDNX.bl=n+2600+Math.random()*3200;ldBlink(im);}
+  if(n>LDNX.fd&&!im.classList.contains('walking')){LDNX.fd=n+3500+Math.random()*4500;const c='fd'+(1+Math.floor(Math.random()*3));im.classList.remove('fd1','fd2','fd3');void im.offsetWidth;im.classList.add(c);setTimeout(()=>im.classList.remove(c),1300);}
+  if(n>LDNX.wk){LDNX.wk=n+6000+Math.random()*6000;if(Math.random()<.6)ldRoomWalk();}}
+function ldRoomFx(o,fx){if(!fx)return;const st2=o.querySelector('.ldr-stage');if(!st2)return;const L=fx.indexOf('❤️')>=0?[40,50,60]:[50];L.forEach((l,i)=>{const f=document.createElement('span');f.className='ldr-fx';f.style.left=l+'%';f.style.animationDelay=(i*.15)+'s';f.textContent=fx;st2.appendChild(f);setTimeout(()=>f.remove(),1400);});}
 function ldTile(){return '<button type="button" class="jt" data-act="ld-open"><span class="jt-i emo" aria-hidden="true">🐾</span><span class="jt-t"><b>Kandang Kita</b><span>Jaga kucing, arnab, ayam, burung dan ikan</span></span></button>';}
-const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Kandang Kita: tekan haiwan sekali lagi (atau Masuk bilik) untuk masuk bilik. Haiwan besar di tengah, ikon makan, mandi, main dan tidur, serta reaksi comel.'],['n','Game baharu: Kandang Kita (Keluarga → Anak-anak). Jaga kucing, arnab, ayam, burung dan ikan: beri makan, mandi, main, kutip telur dan besarkan kandang.'],['b','Semakan paparan: header tak lagi menunjukkan kandungan di celah atas, label peta Malaysia tak terpotong, label Makkah/Madinah kelihatan, kompas dengan huruf tegak, AR lebih jelas, hero lebih kecil di tab selain Utama.'],['n','Paparan khas bila waktu solat hampir masuk (15 minit sebelum, dengan kiraan detik) dan bila telah masuk waktu, ditunjukkan sekali setiap waktu bila app dibuka. Kad Info hari ini kini hanya untuk doa.'],['n','Kompas Kiblat baharu (Jelajah → Ibadah, atau tekan Kiblat di papan waktu solat): kompas hidup dengan penunjuk Kaabah, berapa darjah ke kiri/kanan, jarak ke Mekah, dan mod AR yang menghampar sejadah pada kamera (Beta).'],['n','Papan waktu solat di header disusun semula: kad kaca dengan tarikh Hijrah, arah Kiblat, solat seterusnya bersama kiraan detik, dan butang untuk tunjuk semua waktu (termasuk Imsak, Syuruk, Dhuha) atau fardu sahaja.'],['n','Skrin utama lebih ringan dan padat: waktu solat sebaris boleh digeser dengan baris "solat seterusnya", kad Info hari ini tertutup (doa boleh digeser, AQI berulang dibuang), cuaca terakhir dipaparkan serta-merta, gambar masjid muncul perlahan selepas kenangan, dan titik hujan dikurangkan.'],['n','Header disusun semula: cuaca dan IPU di sebelah ikon cuaca, nama tempat penuh, IPU hanya titik hijau jika baik, dan setiap waktu solat ada ikon matahari/bulan.'],['n','Waktu solat di header kini format 12 jam (AM/PM) dan ada waktu Dhuha (kira-kira 28 minit selepas Syuruk). Cip cuaca dan IPU dikemaskan.'],['n','Latar header kini gambar masjid Malaysia, siang atau malam mengikut waktu dan bertukar setiap hari. Hujan dan mendung menggelapkan gambar.'],['n','Buku Kenangan baharu (Jelajah → Keluarga & kenangan): semua kenangan masuk sendiri mengikut tarikh, ada muka bab setiap tahun, makin banyak kenangan makin tebal. Boleh dibaca dalam app atau disimpan sebagai PDF.'],['n','Kad ucapan ada 5 pilihan ayat yang lebih panjang dan bermakna; tekan butang Ayat untuk tukar.'],['n','Kad ucapan juga untuk ulang tahun (💍), dengan ucapan dan doa sendiri.'],['n','Ulang tahun (💍) boleh didaftarkan bersama hari lahir, dengan notis dan kiraan tahun sendiri.'],['n','Dua cerita baharu di Buku Cerita: Kebun Sirih Tok Wan dan Jambatan Buluh Pak Samad, dengan gambar cat air.'],['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
+const WN=[{v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['n','Kandang Kita lebih hidup: haiwan berjalan sendiri di padang, tekan lantai/padang untuk baling mainan dan haiwan mengejarnya. Di bilik haiwan bergerak, melompat kecil dan boleh berkelip bila ada gambar pose.'],['n','Kandang Kita: tekan haiwan sekali lagi (atau Masuk bilik) untuk masuk bilik. Haiwan besar di tengah, ikon makan, mandi, main dan tidur, serta reaksi comel.'],['n','Game baharu: Kandang Kita (Keluarga → Anak-anak). Jaga kucing, arnab, ayam, burung dan ikan: beri makan, mandi, main, kutip telur dan besarkan kandang.'],['b','Semakan paparan: header tak lagi menunjukkan kandungan di celah atas, label peta Malaysia tak terpotong, label Makkah/Madinah kelihatan, kompas dengan huruf tegak, AR lebih jelas, hero lebih kecil di tab selain Utama.'],['n','Paparan khas bila waktu solat hampir masuk (15 minit sebelum, dengan kiraan detik) dan bila telah masuk waktu, ditunjukkan sekali setiap waktu bila app dibuka. Kad Info hari ini kini hanya untuk doa.'],['n','Kompas Kiblat baharu (Jelajah → Ibadah, atau tekan Kiblat di papan waktu solat): kompas hidup dengan penunjuk Kaabah, berapa darjah ke kiri/kanan, jarak ke Mekah, dan mod AR yang menghampar sejadah pada kamera (Beta).'],['n','Papan waktu solat di header disusun semula: kad kaca dengan tarikh Hijrah, arah Kiblat, solat seterusnya bersama kiraan detik, dan butang untuk tunjuk semua waktu (termasuk Imsak, Syuruk, Dhuha) atau fardu sahaja.'],['n','Skrin utama lebih ringan dan padat: waktu solat sebaris boleh digeser dengan baris "solat seterusnya", kad Info hari ini tertutup (doa boleh digeser, AQI berulang dibuang), cuaca terakhir dipaparkan serta-merta, gambar masjid muncul perlahan selepas kenangan, dan titik hujan dikurangkan.'],['n','Header disusun semula: cuaca dan IPU di sebelah ikon cuaca, nama tempat penuh, IPU hanya titik hijau jika baik, dan setiap waktu solat ada ikon matahari/bulan.'],['n','Waktu solat di header kini format 12 jam (AM/PM) dan ada waktu Dhuha (kira-kira 28 minit selepas Syuruk). Cip cuaca dan IPU dikemaskan.'],['n','Latar header kini gambar masjid Malaysia, siang atau malam mengikut waktu dan bertukar setiap hari. Hujan dan mendung menggelapkan gambar.'],['n','Buku Kenangan baharu (Jelajah → Keluarga & kenangan): semua kenangan masuk sendiri mengikut tarikh, ada muka bab setiap tahun, makin banyak kenangan makin tebal. Boleh dibaca dalam app atau disimpan sebagai PDF.'],['n','Kad ucapan ada 5 pilihan ayat yang lebih panjang dan bermakna; tekan butang Ayat untuk tukar.'],['n','Kad ucapan juga untuk ulang tahun (💍), dengan ucapan dan doa sendiri.'],['n','Ulang tahun (💍) boleh didaftarkan bersama hari lahir, dengan notis dan kiraan tahun sendiri.'],['n','Dua cerita baharu di Buku Cerita: Kebun Sirih Tok Wan dan Jambatan Buluh Pak Samad, dengan gambar cat air.'],['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
  {v:'P',d:'8 Dis',n:'Mesej ralat mesra',t:[['b','Mesej bila gagal simpan kini jelas: tiada internet, akses ditolak atau cuba lagi.'],['b','Butang Cuba semula bila data tak dapat dimuat.']]},
  {v:'O',d:'8 Dis',n:'Bacaan Quran',t:[['b','Bacaan Al-Kahfi, Al-Mulk, As-Sajdah dan Yasin guna tulisan Amiri Quran, huruf bersambung dengan betul.']]},
