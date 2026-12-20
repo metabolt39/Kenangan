@@ -2202,6 +2202,15 @@ body:has(#cb){overflow:hidden}
 :root[data-theme="dark"]:not([data-skin^="kartun"]) .tabs{background:#0C1310!important;box-shadow:none!important;border-color:rgba(255,255,255,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
 :root[data-theme="dark"]:not([data-skin^="kartun"]) .bar{background:#14201A!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 .tbd-d.fest .i{width:26px;height:26px;color:var(--gold)}
+/* Pusingan 2: perincian halus */
+.wx{display:inline-flex!important;align-items:center;gap:8px}
+.wx .hic{display:inline-flex;flex:none}.wx .hic .sky,.top.cmp .wx .hic .sky{width:26px;height:26px}
+.wx #wx-t{min-width:0}
+.hrow{display:block}.hrow .wxrow{display:flex;flex-wrap:wrap;gap:8px}
+.top .mnm .i{width:13px;height:13px;vertical-align:-2px;margin-right:5px}
+.fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main#view{padding-bottom:96px}
+@media (min-width:1100px){.fab{bottom:32px}main#view{padding-bottom:40px}}
 /* Susun atur 2 lajur tablet */
 @media (min-width:768px){
   .wrap{max-width:1000px}.tabs-in{max-width:1000px}
@@ -2295,7 +2304,7 @@ body:has(#cb){overflow:hidden}
   <header class="top" id="top" data-sky="siang">
     <div class="bgm" id="bgm" aria-hidden="true"></div>
     <div class="fx" id="fx" aria-hidden="true"></div>
-    <div class="hrow"><span id="hi-ic" class="hic"></span><div class="wxrow"><button type="button" class="wx" id="wx" data-act="wx"></button><span class="aq" id="aq" hidden></span></div></div>
+    <div class="hrow"><div class="wxrow"><button type="button" class="wx" id="wx" data-act="wx"><span id="hi-ic" class="hic"></span><span id="wx-t"></span></button><span class="aq" id="aq" hidden></span></div></div>
     <p class="hi"><span id="hi-t">Selamat datang</span></p>
     <p class="mood" id="mood"></p>
     <p class="sub hsub" id="sub"></p>
@@ -6561,7 +6570,7 @@ function paintMasjid(night){
   const L=night?MPN:MPD,n=L.length,d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),i=doy%n,e=L[i],f='mj-'+e[0]+(night?'-n':'-d')+'.jpg',old='masjid-'+(night?'n':'d')+(i+1)+'.jpg',nm=$('mnm');
   if(f===mpKey)return;mpKey=f;
   const im=new Image();
-  im.onload=()=>{if(mpKey!==f)return;el.style.setProperty('--mimg','url('+f+')');el.classList.add('has-m');if(nm){nm.innerHTML=icon('mosque')+esc(e[1]+' · '+e[2]);nm.title=e[1]+', '+e[2];nm.hidden=false;}};
+  im.onload=()=>{if(mpKey!==f)return;el.style.setProperty('--mimg','url('+f+')');el.classList.add('has-m');if(nm){nm.innerHTML=icon('pin')+esc(e[1]+' · '+e[2]);nm.title=e[1]+', '+e[2];nm.hidden=false;}};
   im.onerror=()=>{if(mpKey!==f)return;if(nm)nm.hidden=true;const i2=new Image();i2.onload=()=>{if(mpKey!==f)return;el.style.setProperty('--mimg','url('+old+')');el.classList.add('has-m');};i2.onerror=()=>{if(mpKey===f)el.classList.remove('has-m');};i2.src=old;};
   im.src=f;
 }
@@ -6571,11 +6580,11 @@ function paintSky(){
   { const nn=nt==null?(h<6||h>=19):nt; $('top').dataset.sky=nn?'malam':wxk==='hujan'?'hujan':wxk==='mendung'?'mendung':h<9?'pagi':h>=17?'senja':'siang'; paintMasjid(nn); }
   const w=WXS.find(x=>x[0]===wxk)||WXS[0];
   if(L){
-    $('wx').innerHTML='<b>'+esc(w[1])+'</b> · '+esc(L.temp)+'° · <span class="wc">'+esc(L.city)+'</span>';
+    $('wx-t').innerHTML='<b>'+esc(w[1])+'</b> · '+esc(L.temp)+'° · <span class="wc">'+esc(L.city)+'</span>';
     $('wx').setAttribute('aria-label','Cuaca semasa di '+L.city+': '+L.phrase+', '+L.temp+' darjah.');
     $('wx').title=L.phrase;
   }else{
-    $('wx').innerHTML='Cuaca: <b>'+w[1]+'</b> · tukar';
+    $('wx-t').innerHTML='Cuaca: <b>'+w[1]+'</b> · tukar';
     $('wx').setAttribute('aria-label','Cuaca ditetapkan: '+w[1]+'. Tekan untuk tukar.');
     $('wx').title=S.wxMsg;
   }
@@ -7671,6 +7680,7 @@ function pgBadge(){
   let b=document.getElementById('pgb');
   const gone=()=>{if(b)b.hidden=true;};
   if(DEMO||document.getElementById('ptg')){gone();return;}
+  try{const pt=document.getElementById('pty');if(S.tab==='utama'&&pt&&!pt.hidden){const r=pt.getBoundingClientRect();if(r.bottom>70&&r.top<innerHeight-70){gone();return;}}}catch(e){}
   const ns=pgNow();let hit=null;
   for(const p of pgTimes()){const d=p.s-ns;if(d<=900&&d>-600){hit={p,d};break;}}
   if(!hit){gone();return;}
