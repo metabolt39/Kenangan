@@ -1,4 +1,4 @@
-const C='kk-v5';
+const C='kk-v6';
 const SHELL=['./','badge-96.png','index.html','app.js','firebase-config.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='kk-share').map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
@@ -20,7 +20,23 @@ self.addEventListener('fetch',e=>{
     return;
   }
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))));
+  const nav=e.request.mode==='navigate';
+  const core=nav||/\/(index\.html|app\.js|firebase-config\.js)$/.test(u.pathname);
+  e.respondWith((async()=>{
+    const cache=await caches.open(C);
+    const hit=await cache.match(e.request,{ignoreSearch:nav})||(nav?await cache.match('index.html'):null);
+    const net=fetch(e.request,{cache:'no-cache'}).then(async r=>{
+      if(r&&r.ok){
+        const tag=r.headers.get('etag')||r.headers.get('last-modified')||r.headers.get('content-length')||'';
+        const old=hit&&(hit.headers.get('etag')||hit.headers.get('last-modified')||hit.headers.get('content-length')||'');
+        await cache.put(e.request,r.clone());
+        if(core&&hit&&tag&&old&&tag!==old){const cl=await self.clients.matchAll({type:'window'});cl.forEach(c=>c.postMessage({t:'upd'}));}
+      }
+      return r;
+    });
+    if(hit){e.waitUntil(net.catch(()=>{}));return hit;}
+    try{return await net;}catch(x){return (await cache.match('index.html'))||Response.error();}
+  })());
 });
 
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c)return c.focus();}return self.clients.openWindow('./');}));});

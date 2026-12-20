@@ -8217,7 +8217,7 @@ init();
 })();
 </script>
 <script type="module" src="app.js"></script>
-<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.t==="upd"){var f=function(){try{toast("Versi baharu sudah sedia. Tutup app dan buka semula.");}catch(x){}};setTimeout(f,300);}});</script>
 <script>(function(){try{var m=matchMedia('(prefers-color-scheme: dark)');function u(){var bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(!bg)return;document.querySelectorAll('meta[name=theme-color]').forEach(function(e){e.setAttribute('content',bg);e.removeAttribute('media')})}
 window.addEventListener('load',u);m.addEventListener&&m.addEventListener('change',u);new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-skin']})}catch(e){}})()</script>
 </body>
