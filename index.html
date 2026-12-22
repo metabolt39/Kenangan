@@ -25,6 +25,7 @@
 .phero .pseg{background:var(--surface)!important}
 .tl-y{background:var(--bg)!important}
 .with{display:flex;align-items:flex-start;gap:8px;line-height:1.4}.with>span{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:1.4em}.with>span svg{width:16px;height:16px;display:block}
+.tl-m .i{width:22px;height:22px;color:var(--gold)}
 </style>
 <title>Kenangan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6557,7 +6558,7 @@ function galeriHtml(){
   h+='<div class="chips"><button type="button" class="chip" data-act="asc" aria-pressed="'+S.asc+'">'+(S.asc?'Terlama dahulu':'Terbaru dahulu')+'</button></div>';
   const yrs=Array.from(new Set(tl.map(p=>dateOf(p).slice(0,4)).filter(Boolean)));
   if(yrs.length>1)h=h.replace(/<\/div>$/,yrs.map(y=>'<button type="button" class="chip" data-act="yjump" data-v="'+esc(y)+'">'+esc(y)+'</button>').join('')+'</div>');
-  return h+'<ol class="tl">'+tl.map((p,ix)=>yearHdr(tl,ix)+'<li class="tl-i"><span class="tl-m" aria-hidden="true">'+(p.emoji||CAT[p.cat][2])+'</span><div class="tl-c"><div class="tl-d">'+esc(fmtDate(dateOf(p)))+'</div><h3 class="tl-p">'+esc(p.place||CAT[p.cat][1])+'</h3>'+(p.text?'<p class="tl-x">'+esc(p.text)+'</p>':'')+
+  return h+'<ol class="tl">'+tl.map((p,ix)=>yearHdr(tl,ix)+'<li class="tl-i"><span class="tl-m" aria-hidden="true">'+(p.emoji||icon({keluarga:'home',jalan:'compass',makan:'utensils',lain:'camera'}[p.cat]||'image'))+'</span><div class="tl-c"><div class="tl-d">'+esc(fmtDate(dateOf(p)))+'</div><h3 class="tl-p">'+esc(p.place||CAT[p.cat][1])+'</h3>'+(p.text?'<p class="tl-x">'+esc(p.text)+'</p>':'')+
     (p.photos.length?'<div class="tl-ph">'+p.photos.map((id,i)=>'<button type="button" data-act="photo" data-id="'+esc(p.id)+'" data-idx="'+i+'" aria-label="Buka gambar"><img'+isrc(id)+' alt="" loading="lazy" decoding="async"></button>').join('')+'</div>':'')+'</div></li>').join('')+'</ol>';
 }
 function yearHdr(tl,ix){
