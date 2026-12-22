@@ -35,7 +35,7 @@
 /* Skrin pembuka: mozek gambar kenangan (guna senarai gambar sesi lepas, tidak melambatkan app) */
 (function(){try{
   if(sessionStorage.getItem('kk-spl-s'))return;
-  var ids=JSON.parse(localStorage.getItem('kk-spl')||'[]');
+  var ids=JSON.parse(localStorage.getItem('kk-spl2')||'[]').map(function(x){return x&&x.u;}).filter(Boolean);
   if(!Array.isArray(ids)||ids.length<8)return;
   sessionStorage.setItem('kk-spl-s','1');
   var w=innerWidth,nc=w<600?3:w<1100?4:6,cols=[],i,k,seed=7;
@@ -48,7 +48,7 @@
   var h='<div class="spl-g">';
   cols.forEach(function(c,ci){
     h+='<div class="spl-c'+(ci%2?' dn':' up')+'" style="animation-delay:-'+(ci*0.9).toFixed(1)+'s">';
-    c.forEach(function(id){h+='<div class="spl-t" style="aspect-ratio:1/'+ar[Math.floor(rnd()*ar.length)]+'"><img alt="" decoding="async" src="/_blob/'+id+'" onload="this.classList.add(\'on\')" onerror="this.remove()"></div>';});
+    c.forEach(function(id){h+='<div class="spl-t" style="aspect-ratio:1/'+ar[Math.floor(rnd()*ar.length)]+'"><img alt="" decoding="async" src="'+id+'" onload="this.classList.add(\'on\')" onerror="this.remove()"></div>';});
     h+='</div>';
   });
   h+='</div><div class="spl-v"></div><div class="spl-l"><img src="icon-180.png" alt=""><b>Kenangan</b></div>';
@@ -7167,6 +7167,30 @@ function imgUrl(id){
   return IMG.get(id)||BLANK;
 }
 async function imgData(id){return fullData(id);}
+/* Simpan kecil gambar untuk skrin pembuka (tampal sendiri, tidak perlu rangkaian) */
+let SPLB=false;
+async function splBuild(){
+  if(SPLB||!S.posts||!S.posts.length)return;SPLB=true;
+  try{
+    let cur=[];try{cur=JSON.parse(localStorage.getItem('kk-spl2')||'[]');}catch(e){}
+    const have=new Set(cur.map(x=>x.i));
+    const ids=[];S.posts.slice(0,60).forEach(p=>(p.photos||[]).slice(0,2).forEach(x=>{if(x.slice(0,3)!=='ex_'&&!have.has(x))ids.push(x);}));
+    for(let a=ids.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[ids[a],ids[b]]=[ids[b],ids[a]];}
+    for(const id of ids.slice(0,10)){
+      const u=imgUrl(id);if(!u||u===BLANK)continue;
+      const im=await loadEl(u);if(!im||!im.width)continue;
+      const c=document.createElement('canvas');c.width=200;c.height=260;const x=c.getContext('2d');
+      const k=Math.max(200/im.width,260/im.height),dw=im.width*k,dh=im.height*k;x.drawImage(im,(200-dw)/2,(260-dh)/2,dw,dh);
+      cur.push({i:id,u:c.toDataURL('image/jpeg',.62)});
+      while(cur.length>20)cur.splice(Math.floor(Math.random()*cur.length),1);
+      localStorage.setItem('kk-spl2',JSON.stringify(cur));
+    }
+  }catch(e){}
+  SPLB=false;
+}
+setTimeout(splBuild,7000);setTimeout(splBuild,30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)splBuild();});
+
 function loadEl(src){return new Promise(r=>{if(!src)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src;});}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function cover(c,im,x,y,w,h,r,more){
@@ -8448,7 +8472,6 @@ async function init(){
   S.db.collection('posts').onSnapshot(snap=>{
     S.posts=snap.docs.map(d=>normPost(d.id,d.data()||{}));ntScan('posts',snap);if($('bb')&&!$('bb').hidden&&!S.bbMode)renderBb();
     if(!snap.metadata.fromCache||snap.size>0)S.ready=true;
-    try{const hx=[];S.posts.slice(0,60).forEach(p=>p.photos.forEach((x,j)=>{if(j<2&&/^[0-9a-f]{32}$/i.test(x))hx.push(x);}));if(hx.length>=8){for(let a=hx.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[hx[a],hx[b]]=[hx[b],hx[a]];}localStorage.setItem('kk-spl',JSON.stringify(hx.slice(0,24)));}}catch(e){}
     live(snap);render();runShortcut();
   },fail);
   S.db.collection('likes').onSnapshot(snap=>{S.likes=snap.docs.map(d=>normLike(d.id,d.data()||{}));ntScan('likes',snap);render();},fail);
