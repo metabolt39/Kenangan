@@ -36,7 +36,7 @@
 function kkSpl(){try{
   if(document.getElementById('spl'))return;
   var now=Date.now(),last=+(localStorage.getItem('kk-spl-t')||0);
-  if(now-last<90000)return;
+  if(now-last<12000)return;
   var ids=JSON.parse(localStorage.getItem('kk-spl2')||'[]').map(function(x){return x&&x.u;}).filter(Boolean);
   if(!Array.isArray(ids)||ids.length<8)return;
   localStorage.setItem('kk-spl-t',String(now));
@@ -61,7 +61,7 @@ function kkSpl(){try{
   setTimeout(bye,1800);
 }catch(e){}}
 kkSpl();
-var kkHid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){kkHid=Date.now();}else if(kkHid&&Date.now()-kkHid>300000){kkHid=0;kkSpl();}});
+var kkHid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){kkHid=Date.now();}else if(kkHid&&Date.now()-kkHid>120000){kkHid=0;kkSpl();}});
 </script>
 <script>
 (function(){var r;var ready=new Promise(function(x){r=x;});
