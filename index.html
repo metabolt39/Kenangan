@@ -2361,6 +2361,13 @@ body{overflow-x:clip;max-width:100%;touch-action:manipulation}
 .ls-pair>div{font-size:24px!important;gap:2px;min-width:0;overflow:hidden}
 .ls-o.lg .ls-opt{font-size:16px}
 .ls-opt{overflow-wrap:anywhere;font-size:20px}
+
+/* Mana lebih banyak: dua kotak berasingan */
+.ls-pair{gap:12px;margin-bottom:6px}
+.ls-pair>i{display:none}
+.ls-pair>div{position:relative;flex:1 1 0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px 3px;padding:26px 8px 10px;min-height:150px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);font-size:26px!important;line-height:1.15}
+.ls-pair>div::before{content:attr(data-l);position:absolute;top:7px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.ls-pair>div span{display:block}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -3781,7 +3788,7 @@ function lsBody(){
   if(LST.done){const st=LST.sc>=9?3:LST.sc>=7?2:LST.sc>=5?1:0;
     return '<div class="ls-end"><div class="ls-ring" style="--p:'+LST.sc*10+'"><b>'+LST.sc+'</b><small>/ 10</small></div><div class="ls-big">'+lsStar(st)+'</div><p>'+(st===3?'Hebat sekali! Alhamdulillah.':st===2?'Bagus! Sikit lagi.':st===1?'Boleh tahan. Cuba lagi, pasti lebih baik.':'Jangan putus asa. Cuba sekali lagi!')+'</p><div class="ls-a"><button type="button" class="chip pri" data-m="'+LST.mode+'">Main lagi</button><button type="button" class="chip" data-b="1">Kembali</button></div></div>';}
   const q=LST.q[LST.i];
-  return '<div class="ls-p"><span>Soalan '+(LST.i+1)+' / 10</span><span class="ls-sc">'+lsSv(1)+' '+LST.sc+'</span></div><div class="ls-bar"><i style="width:'+(LST.i*10)+'%"></i></div><div class="ls-q">'+(q.big?(q.big.indexOf(' | ')>0?'<div class="ls-pair">'+q.big.split(' | ').map(g=>'<div>'+g+'</div>').join('<i></i>')+'</div>':'<div class="ls-e" style="font-size:'+(function(n){return n<=3?60:n<=5?46:n<=7?38:32;})(Array.from(q.big).length)+'px">'+Array.from(q.big).map(c=>'<span>'+c+'</span>').join('')+'</div>'):'')+'<h3 class="'+(q.t.length>70?'xs':q.t.length>40?'sm':'')+'">'+esc(q.t)+'</h3></div><div class="ls-o'+(q.o.some(o=>String(o).length>12)?' lg':'')+'">'+q.o.map(o=>'<button type="button" class="ls-opt" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
+  return '<div class="ls-p"><span>Soalan '+(LST.i+1)+' / 10</span><span class="ls-sc">'+lsSv(1)+' '+LST.sc+'</span></div><div class="ls-bar"><i style="width:'+(LST.i*10)+'%"></i></div><div class="ls-q">'+(q.big?(q.big.indexOf('|')>0?'<div class="ls-pair">'+q.big.split('|').map((g,gi)=>'<div data-l="'+(gi?'Kanan':'Kiri')+'">'+Array.from(g.trim()).map(c=>'<span>'+c+'</span>').join('')+'</div>').join('')+'</div>':'<div class="ls-e" style="font-size:'+(function(n){return n<=3?60:n<=5?46:n<=7?38:32;})(Array.from(q.big).length)+'px">'+Array.from(q.big).map(c=>'<span>'+c+'</span>').join('')+'</div>'):'')+'<h3 class="'+(q.t.length>70?'xs':q.t.length>40?'sm':'')+'">'+esc(q.t)+'</h3></div><div class="ls-o'+(q.o.some(o=>String(o).length>12)?' lg':'')+'">'+q.o.map(o=>'<button type="button" class="ls-opt" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>';
 }
 function lsPaint(){const b=document.getElementById('ls-b');if(b)b.innerHTML=lsBody();}
 function lsOpen(){
