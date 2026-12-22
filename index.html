@@ -35,10 +35,9 @@
 /* Skrin pembuka: mozek gambar kenangan (guna senarai gambar sesi lepas, tidak melambatkan app) */
 function kkSpl(){try{
   if(document.getElementById('spl'))return;
-  var now=Date.now(),last=+(localStorage.getItem('kk-spl-t')||0);
-  if(now-last<12000)return;
+  var now=Date.now();
   var ids=JSON.parse(localStorage.getItem('kk-spl2')||'[]').map(function(x){return x&&x.u;}).filter(Boolean);
-  if(!Array.isArray(ids)||ids.length<8)return;
+  if(!Array.isArray(ids)||ids.length<4)return;
   localStorage.setItem('kk-spl-t',String(now));
   var w=innerWidth,nc=w<600?3:w<1100?4:6,cols=[],i,k,seed=7;
   var rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280;};
@@ -61,7 +60,7 @@ function kkSpl(){try{
   setTimeout(bye,1800);
 }catch(e){}}
 kkSpl();
-var kkHid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){kkHid=Date.now();}else if(kkHid&&Date.now()-kkHid>120000){kkHid=0;kkSpl();}});
+var kkHid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){kkHid=Date.now();}else if(kkHid&&Date.now()-kkHid>20000){kkHid=0;kkSpl();}});
 </script>
 <script>
 (function(){var r;var ready=new Promise(function(x){r=x;});
