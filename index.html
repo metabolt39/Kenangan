@@ -2541,6 +2541,38 @@ body{overflow-x:clip;max-width:100%;touch-action:manipulation}
 .fr-mz.on{display:flex}
 .fr-mz .eq{flex:none;transform:scale(1.2)}
 .fr-mz b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== Kalendar cuti ===== */
+.kd-box{max-width:520px}
+.kd-nav{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.kd-nav .chip{width:44px;height:44px;padding:0;font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.kd-m{flex:1;text-align:center}.kd-m b{display:block;font-family:var(--font-display,Georgia,serif);font-size:22px}.kd-m small{font-size:12px;color:var(--ink-2)}
+.kd-w,.kd-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.kd-w span{text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-2);padding:4px 0}
+.kd-w .r{color:#D9534F}
+.kd-c{position:relative;min-height:48px;border-radius:12px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.kd-c.e{background:none}
+.kd-c b{font-size:15px;font-weight:600;line-height:1}
+.kd-c.s b,.kd-c.h b{color:#D9534F}
+.kd-c.h{background:color-mix(in srgb,#D9534F 16%,var(--surface-2));box-shadow:inset 0 0 0 1px color-mix(in srgb,#D9534F 40%,transparent)}
+.kd-c.t{box-shadow:inset 0 0 0 2px var(--teal)}
+.kd-c.t b{color:var(--teal)}
+.kd-d{display:flex;gap:3px;height:6px}
+.kd-d i,.kd-lg i,.kd-l i{display:inline-block;width:6px;height:6px;border-radius:50%}
+i.a{background:#D9534F}i.b{background:#E5A93B}i.c{background:#E26FA0}
+.kd-lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 0 4px;font-size:12px;color:var(--ink-2)}
+.kd-lg span{display:inline-flex;align-items:center;gap:6px}.kd-lg .chip{margin-left:auto}
+.kd-l{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.kd-l li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:14px}
+.kd-l li b{min-width:24px;font-family:var(--font-display,Georgia,serif);font-size:17px}
+.kd-l li span{min-width:0}
+
+.kd-c.sc:not(.h){background:color-mix(in srgb,#F2C94C 30%,var(--surface-2))}
+.kd-c.hs{box-shadow:inset 0 0 0 1px color-mix(in srgb,#D9534F 38%,transparent)}
+.kd-j{position:absolute;top:3px;right:5px;font-size:9.5px;font-weight:600;color:var(--ink-2);opacity:.8;line-height:1}
+i.a.o{background:transparent;box-shadow:inset 0 0 0 1.5px #D9534F}
+i.d{border-radius:3px!important;background:#F2C94C}
+.kd-fn{margin-top:12px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -6762,7 +6794,7 @@ function keluargaHtml(){
     +jg('Ibadah',usTile()+kdTile()+qbTile())
     +jg('Anak-anak',lsTile()+cbTile()+lkTile()+bbTile()+ldTile())
     +jg('Urusan keluarga',bjTile()+dkTile()+capTile())
-    +jg('Keluarga &amp; kenangan',mbTile()+yrTile()+frTile()+trTile()+statTile())
+    +jg('Keluarga &amp; kenangan',mbTile()+kdTile()+yrTile()+frTile()+trTile()+statTile())
     +jg('Akaun','<button type="button" class="jt" data-act="settings"><span class="jt-i emo" aria-hidden="true">'+icon('gear')+'</span><span class="jt-t"><b>Tetapan</b><span>Simpanan &amp; akaun</span></span></button>')
     +'</div>';
   {const bk=backupBanner();if(bk)h+=sec('Simpanan Selamat')+bk;}
@@ -7418,6 +7450,91 @@ function yrOpen(){
   document.body.appendChild(o);
   const paint=y=>{o.querySelector('#yr-b').innerHTML=yrBody(y);};paint(ys[0]);
   o.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(e.target===o)o.remove();return;}if(t.dataset.x)o.remove();else if(t.dataset.y)paint(+t.dataset.y);});
+}
+/* ---------- Kalendar cuti umum Malaysia ---------- */
+const KD={y:0,m:0,hol:{},err:{}};
+const KDD={
+ hol:[
+ ['2027-01-01','Tahun Baharu','n'],['2027-01-06','Israk dan Mikraj','s'],['2027-01-14','Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan','s'],['2027-01-22','Thaipusam','s'],
+ ['2027-02-01','Hari Wilayah Persekutuan','s'],['2027-02-06','Tahun Baharu Cina','n'],['2027-02-07','Tahun Baharu Cina (hari kedua)','n'],['2027-02-08','Awal Ramadan','s'],['2027-02-24','Nuzul Al-Quran','s'],
+ ['2027-03-04','Pertabalan Sultan Terengganu','s'],['2027-03-10','Hari Raya Aidilfitri','n'],['2027-03-11','Hari Raya Aidilfitri (hari kedua)','n'],['2027-03-12','Hari Raya Aidilfitri (hari ketiga)','s'],['2027-03-23','Hari Keputeraan Sultan Johor','s'],['2027-03-26','Good Friday (Sabah dan Sarawak)','s'],['2027-03-30','Hari Keputeraan Yang di-Pertua Negeri Sabah','s'],
+ ['2027-04-26','Hari Keputeraan Sultan Terengganu','s'],
+ ['2027-05-01','Hari Pekerja','n'],['2027-05-08','Awal Zulhijjah','s'],['2027-05-16','Hari Arafah','s'],['2027-05-17','Hari Raya Aidiladha','n'],['2027-05-17','Hari Keputeraan Raja Perlis','s'],['2027-05-18','Hari Raya Aidiladha (hari kedua)','s'],['2027-05-20','Hari Wesak','n'],['2027-05-22','Hari Hol Pahang','s'],['2027-05-30','Pesta Kaamatan (Sabah)','s'],['2027-05-31','Pesta Kaamatan (Sabah)','s'],
+ ['2027-06-01','Hari Gawai (Sarawak)','s'],['2027-06-02','Hari Gawai (Sarawak)','s'],['2027-06-06','Awal Muharram','n'],['2027-06-07','Hari Keputeraan Yang di-Pertuan Agong','n'],['2027-06-20','Hari Keputeraan Sultan Kedah','s'],
+ ['2027-07-07','Hari Warisan Dunia George Town (Pulau Pinang)','s'],['2027-07-10','Hari Keputeraan Yang di-Pertua Negeri Pulau Pinang','s'],['2027-07-11','Hari Hol Almarhum Sultan Iskandar (Johor)','s'],['2027-07-22','Hari Kemerdekaan Sarawak','s'],['2027-07-30','Hari Keputeraan Sultan Pahang','s'],
+ ['2027-08-15','Maulidur Rasul','n'],['2027-08-24','Hari Keputeraan Yang di-Pertua Negeri Melaka','s'],['2027-08-31','Hari Kebangsaan','n'],
+ ['2027-09-16','Hari Malaysia','n'],['2027-09-29','Hari Keputeraan Sultan Kelantan','s'],['2027-09-30','Hari Keputeraan Sultan Kelantan','s'],
+ ['2027-10-09','Hari Keputeraan Yang di-Pertua Negeri Sarawak','s'],['2027-10-28','Deepavali','n'],
+ ['2027-11-05','Hari Keputeraan Sultan Perak','s'],
+ ['2027-12-11','Hari Keputeraan Sultan Selangor','s'],['2027-12-25','Hari Krismas','n'],['2027-12-26','Israk dan Mikraj','s']
+ ],
+ sch:[['2027-02-05','2027-02-12'],['2027-03-05','2027-03-14'],['2027-05-16','2027-06-06'],['2027-08-27','2027-09-05'],['2027-10-27','2027-10-29'],['2027-12-03','2027-12-31']],
+ sn:{'2027-02-05':'Kumpulan B','2027-02-08':'Kumpulan A','2027-02-12':'Kumpulan B','2027-03-05':'Kumpulan A','2027-05-16':'Kumpulan A','2027-05-18':'Kumpulan B, termasuk Kedah','2027-06-06':'Kumpulan B','2027-08-27':'Kumpulan A','2027-09-05':'Kumpulan B','2027-10-29':'Kumpulan B, kecuali Sarawak','2027-12-03':'Kumpulan A'},
+ hj:[['2026-12-11','Rejab',1448],['2027-01-10','Syaaban',1448],['2027-02-08','Ramadan',1448],['2027-03-10','Syawal',1448],['2027-04-09','Zulkaedah',1448],['2027-05-08','Zulhijjah',1448],['2027-06-06','Muharram',1449],['2027-07-06','Safar',1449],['2027-08-04','Rabiulawal',1449],['2027-09-02','Rabiulakhir',1449],['2027-10-02','Jamadilawal',1449],['2027-10-31','Jamadilakhir',1449],['2027-11-30','Rejab',1449],['2027-12-29','Syaaban',1449]]
+};
+function kdHj(k){
+  const H=KDD.hj;let i=-1;for(let j=0;j<H.length;j++){if(H[j][0]<=k)i=j;else break;}
+  if(i<0)return null;
+  const a=H[i][0].split('-').map(Number),b=k.split('-').map(Number),df=Math.round((Date.UTC(b[0],b[1]-1,b[2])-Date.UTC(a[0],a[1]-1,a[2]))/864e5);
+  if(i===H.length-1&&df>29)return null;
+  return {d:df+1,m:H[i][1],y:H[i][2]};
+}
+function kdTile(){return '<button type="button" class="jt" data-act="kd-open"><span class="jt-i emo" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-cal"></use></svg></span><span class="jt-t"><b>Kalendar cuti</b><span>Cuti umum Malaysia &amp; acara keluarga</span></span></button>';}
+function kdLoad(y){
+  if(KD.hol[y])return Promise.resolve(KD.hol[y]);
+  if(y===2027){KD.hol[y]=KDD.hol.map(x=>({d:x[0],n:x[1],t:x[2]}));return Promise.resolve(KD.hol[y]);}
+  let c=null;try{c=JSON.parse(localStorage.getItem('kk-hol-'+y)||'null');}catch(e){}
+  return tj('https://date.nager.at/api/v3/PublicHolidays/'+y+'/MY',10000).then(a=>{
+    const L=a.filter(x=>x.global!==false).map(x=>({d:x.date,n:x.localName||x.name,t:'n'}));
+    KD.hol[y]=L;try{localStorage.setItem('kk-hol-'+y,JSON.stringify(L));}catch(e){}return L;
+  }).catch(()=>{if(c&&c.length){KD.hol[y]=c;return c;}KD.err[y]=true;return [];});
+}
+function kdBody(){
+  const y=KD.y,m=KD.m,pad=n=>String(n).padStart(2,'0'),mm=pad(m+1),ym=y+'-'+mm+'-',dim=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();
+  const H=KD.hol[y]||[],hm={},em={},bm={},add=(o,d,t)=>{(o[d]=o[d]||[]).push(t);};
+  H.forEach(h=>{if(h.d.slice(0,7)===y+'-'+mm)add(hm,+h.d.slice(8),{n:h.n,t:h.t||'n'});});
+  (S.cal||[]).forEach(c=>{const e=c.end||c.date;for(let d=1;d<=dim;d++){const k=ym+pad(d);if(k>=c.date&&k<=e)add(em,d,c.title);}});
+  (S.bd||[]).forEach(b=>{if(b.date&&b.date.slice(5,7)===mm)add(bm,+b.date.slice(8),b.name);});
+  const sc={};if(y===2027)KDD.sch.forEach(r=>{for(let d=1;d<=dim;d++){const k=ym+pad(d);if(k>=r[0]&&k<=r[1])sc[d]=1;}});
+  const t=new Date(),isT=d=>t.getFullYear()===y&&t.getMonth()===m&&t.getDate()===d;
+  let g='<div class="kd-w">'+['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'].map((x,i)=>'<span'+(i===0?' class="r"':'')+'>'+x+'</span>').join('')+'</div><div class="kd-g">';
+  for(let i=0;i<first;i++)g+='<div class="kd-c e"></div>';
+  for(let d=1;d<=dim;d++){
+    const sun=(first+d-1)%7===0,hs=hm[d]||[],nat=hs.some(x=>x.t==='n'),hj=kdHj(ym+pad(d));
+    g+='<div class="kd-c'+(nat?' h':(hs.length?' hs':''))+(sun?' s':'')+(sc[d]?' sc':'')+(isT(d)?' t':'')+'"><b>'+d+'</b>'+(hj?'<small class="kd-j">'+(hj.d===1?'1 '+esc(hj.m.slice(0,3)):hj.d)+'</small>':'')+'<span class="kd-d">'+(nat?'<i class="a"></i>':(hs.length?'<i class="a o"></i>':''))+(em[d]?'<i class="b"></i>':'')+(bm[d]?'<i class="c"></i>':'')+'</span></div>';
+  }
+  g+='</div>';
+  const rows=[];
+  if(y===2027){KDD.sch.forEach(r=>{if(r[1].slice(0,7)>=y+'-'+mm&&r[0].slice(0,7)<=y+'-'+mm){const f=r[0]<ym+'01'?1:+r[0].slice(8),l=r[1]>ym+pad(dim)?dim:+r[1].slice(8);rows.push([f,'d','Cuti sekolah, '+f+' – '+l+' '+BULAN[m]]);}});}
+  for(let d=1;d<=dim;d++){
+    (hm[d]||[]).forEach(x=>rows.push([d,x.t==='s'?'a o':'a',x.n+(x.t==='s'&&!/\(/.test(x.n)&&!/Sultan|Raja|Pertua|Pertuan|Hol|Wilayah|Pertabalan|Kemerdekaan Sarawak|Pesta|Gawai/.test(x.n)?' (negeri tertentu)':'')]));
+    (em[d]||[]).forEach(x=>rows.push([d,'b',x]));(bm[d]||[]).forEach(x=>rows.push([d,'c',x+' (hari lahir)']));
+    const sn=y===2027&&KDD.sn[ym+pad(d)];if(sn)rows.push([d,'d','Cuti sekolah · '+sn]);
+  }
+  rows.sort((a,b)=>a[0]-b[0]);
+  const note=KD.err[y]?'<p class="hint">Tiada sambungan, cuti umum tak dapat dimuat. Cuba lagi bila ada internet.</p>':(!KD.hol[y]?'<p class="hint">Memuat cuti umum…</p>':'');
+  const nh=H.filter(h=>(h.t||'n')==='n').length;
+  const h1=kdHj(ym+'01'),h2=kdHj(ym+pad(dim));
+  const hjl=h1&&h2?(h1.m===h2.m&&h1.y===h2.y?h1.m+' '+h1.y:(h1.y===h2.y?h1.m+' – '+h2.m+' '+h1.y:h1.m+' '+h1.y+' – '+h2.m+' '+h2.y)):'';
+  return '<div class="kd-nav"><button type="button" class="chip" data-n="-1" aria-label="Bulan sebelum">‹</button><div class="kd-m"><b>'+BULAN[m]+' '+y+'</b><small>'+(hjl?esc(hjl)+' · ':'')+(nh?nh+' cuti kebangsaan':'')+'</small></div><button type="button" class="chip" data-n="1" aria-label="Bulan depan">›</button></div>'
+   +g+'<div class="kd-lg"><span><i class="a"></i>Cuti kebangsaan</span><span><i class="a o"></i>Cuti negeri</span>'+(y===2027?'<span><i class="d"></i>Cuti sekolah</span>':'')+'<span><i class="b"></i>Acara</span><span><i class="c"></i>Hari lahir</span><button type="button" class="chip" data-t="1">Hari ini</button></div>'+note
+   +(y!==2027?'<p class="hint">Cuti negeri, cuti sekolah dan tarikh Hijrah penuh hanya ada untuk 2027.</p>':'')
+   +(rows.length?'<ul class="kd-l">'+rows.map(r=>'<li><i class="'+r[1]+'"></i><b>'+r[0]+'</b><span>'+esc(r[2])+'</span></li>').join('')+'</ul>':(note?'':'<p class="hint">Tiada cuti atau acara bulan ini.</p>'))
+   +(y===2027?'<p class="hint kd-fn">Cuti negeri hanya untuk negeri berkenaan. Cuti ganti bila cuti jatuh pada hari Ahad belum dimasukkan. Semak tarikh rasmi sebelum merancang.</p>':'');
+}
+function kdOpen(){
+  if(document.getElementById('kd'))return;
+  const n=new Date();KD.y=n.getFullYear();KD.m=n.getMonth();
+  const o=document.createElement('div');o.id='kd';o.className='ucw';o.setAttribute('role','dialog');o.setAttribute('aria-label','Kalendar cuti');
+  o.innerHTML='<div class="ucb yr-box kd-box"><div class="ls-h"><h2>'+icon('cal')+' Kalendar</h2><button type="button" class="chip" data-x="1" aria-label="Tutup">Tutup</button></div><div id="kd-b"></div></div>';
+  document.body.appendChild(o);
+  const paint=()=>{o.querySelector('#kd-b').innerHTML=kdBody();};
+  const load=()=>{const y=KD.y;if(KD.hol[y]||KD.err[y])return;kdLoad(y).then(()=>{if(document.getElementById('kd')&&KD.y===y)paint();});};
+  paint();load();
+  o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===o)o.remove();return;}
+    if(b.dataset.x)o.remove();
+    else if(b.dataset.n){KD.m+=+b.dataset.n;if(KD.m>11){KD.m=0;KD.y++;}if(KD.m<0){KD.m=11;KD.y--;}paint();load();}
+    else if(b.dataset.t){const t=new Date();KD.y=t.getFullYear();KD.m=t.getMonth();paint();load();}});
 }
 /* ---------- Peringatan lembut (dalam app sahaja) ---------- */
 function rmCheck(){
@@ -8089,6 +8206,7 @@ document.addEventListener('click',e=>{
   else if(a==='bk-read')bkRead();
   else if(a==='mb-open')printBook(true);
   else if(a==='yr-open')yrOpen();
+  else if(a==='kd-open')kdOpen();
   else if(a==='fr-open'){if(!$('set').hidden)closeSet();frOpen(true);}
   else if(a==='fr-set'){try{localStorage.setItem('kk-fr2',v);}catch(e){}frArm();renderSet();toast(v==='0'?'Mod bingkai dimatikan':'Mod bingkai selepas '+(+v<60?v+' saat':(+v/60)+' minit')+' tanpa sentuhan');}
   else if(a==='bk-close')closeBk();
@@ -8707,7 +8825,7 @@ function ldRoomLife(){const o=document.getElementById('ldr');if(!o){clearInterva
   if(n>LDNX.wk){LDNX.wk=n+6000+Math.random()*6000;if(Math.random()<.6)ldRoomWalk();}}
 function ldRoomFx(o,fx){if(!fx)return;const st2=o.querySelector('.ldr-stage');if(!st2)return;const L=fx.indexOf('❤️')>=0?[40,50,60]:[50];L.forEach((l,i)=>{const f=document.createElement('span');f.className='ldr-fx';f.style.left=l+'%';f.style.animationDelay=(i*.15)+'s';f.textContent=fx;st2.appendChild(f);setTimeout(()=>f.remove(),1400);});}
 function ldTile(){return '<button type="button" class="jt" data-act="ld-open"><span class="jt-i emo" aria-hidden="true">🐾</span><span class="jt-t"><b>Kandang Kita</b><span>Jaga kucing, arnab, ayam, burung dan ikan</span></span></button>';}
-const WN=[{v:'T',d:'21 Dis',n:'Menu, leret dan kemajuan',t:[['n','Mod bingkai: tajuk lagu yang sedang dimainkan turut dipaparkan.'],['n','Tetapan gaya baharu: ikon di kiri, ketuk ikon untuk buka bahagian di kanan dengan animasi lembut.'],['n','Mod bingkai: bila app dibiarkan, skrin tunjuk gambar kenangan, jam besar dan waktu solat. Pilihan dalam Tetapan.'],['n','Latar kad waktu solat: gambar tempat menarik negeri ikut lokasi dan waktu solat (pilihan dalam Tetapan). Masjid digunakan kalau gambar belum ada.'],['n','Ringkasan tahun (tab Keluarga), butang Simpan gambar dalam paparan gambar, dan peringatan lembut bila sudah seminggu tiada kenangan.'],['n','Bacaan surah: bingkai berhias macam halaman mushaf.'],['n','Skrin pembuka: mozek gambar kenangan bila app dibuka (ketik untuk langkau).'],['n','Tarik untuk muat semula: cincin kemajuan emas dan titik melantun.'],['n','Ruang Belajar: rupa baharu dengan ikon, bintang, skor bulat dan animasi jawapan.'],['n','Tablet besar: susun atur dibaiki, butang Tambah dalam menu sisi supaya tak menutup kad.'],['n','Skrin tak lagi boleh digeser ke tepi atau zum tersilap (ketuk dua kali dan cubit zum dimatikan).'],['n','Jarak antara kad hero dan kad doa dirapatkan. Senarai Apa yang baharu kini ikut tarikh sebenar.'],['n','Doa hari ini ringkas: satu doa sahaja, saiz kotak ikut panjang doa, tiada tajuk berulang.'],['n','Doa hari ini terus kelihatan (tak perlu buka). Sumber waktu solat dipindah ke bawah panel solat bila tekan Tunjuk semua waktu.'],['n','IPU kini dalam bar cuaca, di sebelah suhu. Nombor berwarna ikut tahap (hijau baik, kuning sederhana, dll).'],['n','Leret skrin kiri atau kanan untuk tukar tab.'],['n','Menu bawah gaya baharu: tab aktif dalam pil lembut, tanpa garis atas.'],['n','Paparan kemajuan baharu semasa menyimpan kenangan dan menyediakan Buku Kenangan: bar berwarna, peratus dan langkah.']]},
+const WN=[{v:'T',d:'21 Dis',n:'Menu, leret dan kemajuan',t:[['n','Kalendar 2027 lengkap: cuti kebangsaan dan negeri, cuti sekolah, serta tarikh Hijrah pada setiap hari.'],['n','Kalendar cuti (tab Keluarga): cuti umum Malaysia setiap bulan, serta acara dan hari lahir keluarga.'],['n','Mod bingkai: tajuk lagu yang sedang dimainkan turut dipaparkan.'],['n','Tetapan gaya baharu: ikon di kiri, ketuk ikon untuk buka bahagian di kanan dengan animasi lembut.'],['n','Mod bingkai: bila app dibiarkan, skrin tunjuk gambar kenangan, jam besar dan waktu solat. Pilihan dalam Tetapan.'],['n','Latar kad waktu solat: gambar tempat menarik negeri ikut lokasi dan waktu solat (pilihan dalam Tetapan). Masjid digunakan kalau gambar belum ada.'],['n','Ringkasan tahun (tab Keluarga), butang Simpan gambar dalam paparan gambar, dan peringatan lembut bila sudah seminggu tiada kenangan.'],['n','Bacaan surah: bingkai berhias macam halaman mushaf.'],['n','Skrin pembuka: mozek gambar kenangan bila app dibuka (ketik untuk langkau).'],['n','Tarik untuk muat semula: cincin kemajuan emas dan titik melantun.'],['n','Ruang Belajar: rupa baharu dengan ikon, bintang, skor bulat dan animasi jawapan.'],['n','Tablet besar: susun atur dibaiki, butang Tambah dalam menu sisi supaya tak menutup kad.'],['n','Skrin tak lagi boleh digeser ke tepi atau zum tersilap (ketuk dua kali dan cubit zum dimatikan).'],['n','Jarak antara kad hero dan kad doa dirapatkan. Senarai Apa yang baharu kini ikut tarikh sebenar.'],['n','Doa hari ini ringkas: satu doa sahaja, saiz kotak ikut panjang doa, tiada tajuk berulang.'],['n','Doa hari ini terus kelihatan (tak perlu buka). Sumber waktu solat dipindah ke bawah panel solat bila tekan Tunjuk semua waktu.'],['n','IPU kini dalam bar cuaca, di sebelah suhu. Nombor berwarna ikut tahap (hijau baik, kuning sederhana, dll).'],['n','Leret skrin kiri atau kanan untuk tukar tab.'],['n','Menu bawah gaya baharu: tab aktif dalam pil lembut, tanpa garis atas.'],['n','Paparan kemajuan baharu semasa menyimpan kenangan dan menyediakan Buku Kenangan: bar berwarna, peratus dan langkah.']]},
 {v:'S',d:'20 Dis',n:'Tema baharu, solat dan kalendar',t:[['n','Kalendar: tarikh mula dan tarikh akhir (pilihan) untuk acara beberapa hari.'],['n','Butang reaksi tukar perkataan ikut reaksi anda (Sedih, Amin, Sayang, dll).'],['n','Borang tambah hari lahir dikemas: medan seragam, tiada emoji.'],['n','Panel solat keluar serta-merta: tak tunggu data profil, cache ikut zon (bukan koordinat GPS).'],['n','Panel waktu solat dijamin keluar sendiri tanpa tarik skrin (cuba semula setiap 5 saat jika belum ada).'],['n','Waktu solat keluar lebih cepat: jadual sebulan disimpan dalam phone, dan cuba semula sendiri kalau rangkaian lambat.'],['n','Telefon bergetar bila masuk waktu solat (app dibuka, Android).'],['n','Lencana countdown solat sentiasa kelihatan semula (tidak disorok).'],['n','Lokasi GPS kini guna ketepatan tinggi dan nama kampung lebih tepat.'],['n','Tema Biru Laut dan skin lain kembali ikut warna sendiri (palet obsidian hanya untuk Hijau Kampung). Al-Ma\'thurat: butang 3×/7× dibuang, setiap bacaan dibaca sekali.'],['n','Skrin utama bertema baharu (Pusingan 1): fon Fraunces, palet gelap obsidian dan emas, permukaan rata, kad cuaca dan waktu solat jadi fokus, tablet 2 lajur, emoji diganti ikon. Fungsi sama.'],['n','Al-Ma’thurat kini ada mod Auto: tekan ▶ Auto, bacaan bergerak sendiri (kiraan dan halaman), tanpa sentuh skrin. Pilih Perlahan, Biasa atau Laju, dan boleh ulang ikut bilangan (3×) jika mahu. Butang kawalan dan butang kira bacaan (Baca 3×) direka semula supaya jelas boleh ditekan.'],['n','Nama masjid pada gambar header kini dipaparkan di bawah panel solat (contoh: Masjid Putra · Putrajaya). Gambar masjid dikemas kini sebagai fail mj-*.jpg.'],['n','Bulatan kecil waktu solat di kiri bawah skrin: baki minit sebelum waktu masuk, dan masa berlalu selepasnya (hilang 10 minit selepas waktu). Tekan untuk buka semula paparan penuh.'],['n','Barang hiasan Kandang Kita kini bergambar 3D comel (16 barang, termasuk kereta sorong dan layang-layang baharu).'],['n','Kandang Kita jadi lebih seperti game: misi harian dengan ganjaran, mini-game Tangkap Buah, hias kandang dengan syiling (seret untuk alih), serta bunyi, confetti dan getaran. Butang 🔊 di atas untuk senyapkan.'],['n','Panel Kandang Kita bergaya permainan: cincin status, butang bulat berwarna dan butang timbul, bukan lagi seperti borang pejabat.'],['n','Ikan di Kandang Kita kini berenang dalam kolam, bukan di atas rumput.'],['n','Kandang Kita lebih bernyawa: angin berhembus, daun gugur perlahan dan rama-rama terbang melintas.'],['n','Kandang Kita kini ada latar padang ladang yang cantik (reban, pagar, pokok, kolam), menggelap pada waktu malam.'],['n','Kandang Kita lebih hidup: haiwan berjalan sendiri di padang, tekan lantai/padang untuk baling mainan dan haiwan mengejarnya. Di bilik haiwan bergerak, melompat kecil dan boleh berkelip bila ada gambar pose.'],['n','Kandang Kita: tekan haiwan sekali lagi (atau Masuk bilik) untuk masuk bilik. Haiwan besar di tengah, ikon makan, mandi, main dan tidur, serta reaksi comel.'],['n','Game baharu: Kandang Kita (Keluarga → Anak-anak). Jaga kucing, arnab, ayam, burung dan ikan: beri makan, mandi, main, kutip telur dan besarkan kandang.']]},
 {v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['b','Semakan paparan: header tak lagi menunjukkan kandungan di celah atas, label peta Malaysia tak terpotong, label Makkah/Madinah kelihatan, kompas dengan huruf tegak, AR lebih jelas, hero lebih kecil di tab selain Utama.'],['n','Paparan khas bila waktu solat hampir masuk (15 minit sebelum, dengan kiraan detik) dan bila telah masuk waktu, ditunjukkan sekali setiap waktu bila app dibuka. Kad Info hari ini kini hanya untuk doa.'],['n','Kompas Kiblat baharu (Jelajah → Ibadah, atau tekan Kiblat di papan waktu solat): kompas hidup dengan penunjuk Kaabah, berapa darjah ke kiri/kanan, jarak ke Mekah, dan mod AR yang menghampar sejadah pada kamera (Beta).'],['n','Papan waktu solat di header disusun semula: kad kaca dengan tarikh Hijrah, arah Kiblat, solat seterusnya bersama kiraan detik, dan butang untuk tunjuk semua waktu (termasuk Imsak, Syuruk, Dhuha) atau fardu sahaja.'],['n','Skrin utama lebih ringan dan padat: waktu solat sebaris boleh digeser dengan baris "solat seterusnya", kad Info hari ini tertutup (doa boleh digeser, AQI berulang dibuang), cuaca terakhir dipaparkan serta-merta, gambar masjid muncul perlahan selepas kenangan, dan titik hujan dikurangkan.'],['n','Header disusun semula: cuaca dan IPU di sebelah ikon cuaca, nama tempat penuh, IPU hanya titik hijau jika baik, dan setiap waktu solat ada ikon matahari/bulan.'],['n','Waktu solat di header kini format 12 jam (AM/PM) dan ada waktu Dhuha (kira-kira 28 minit selepas Syuruk). Cip cuaca dan IPU dikemaskan.'],['n','Latar header kini gambar masjid Malaysia, siang atau malam mengikut waktu dan bertukar setiap hari. Hujan dan mendung menggelapkan gambar.'],['n','Buku Kenangan baharu (Jelajah → Keluarga & kenangan): semua kenangan masuk sendiri mengikut tarikh, ada muka bab setiap tahun, makin banyak kenangan makin tebal. Boleh dibaca dalam app atau disimpan sebagai PDF.'],['n','Kad ucapan ada 5 pilihan ayat yang lebih panjang dan bermakna; tekan butang Ayat untuk tukar.'],['n','Kad ucapan juga untuk ulang tahun (💍), dengan ucapan dan doa sendiri.'],['n','Ulang tahun (💍) boleh didaftarkan bersama hari lahir, dengan notis dan kiraan tahun sendiri.'],['n','Dua cerita baharu di Buku Cerita: Kebun Sirih Tok Wan dan Jambatan Buluh Pak Samad, dengan gambar cat air.'],['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
