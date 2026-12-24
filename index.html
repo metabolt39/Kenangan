@@ -5619,7 +5619,7 @@ async function statShare(){
   const d=statData(S.statY),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1F4D3F');g.addColorStop(1,'#B8742A');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle='#FFF8E8';x.textAlign='center';
-  x.font='600 44px Georgia,serif';x.fillText('Kenangan Keluarga Ahmad',W/2,140);
+  x.font='600 44px Georgia,serif';x.fillText('Kenangan Keluarga',W/2,140);
   x.font='700 190px Georgia,serif';x.fillText(String(d.y),W/2,360);
   const rows=[[d.n,'kenangan'],[d.ph,'gambar'],[d.pl,'tempat']];
   rows.forEach((r,i)=>{const cx=W/2+(i-1)*330;x.font='700 130px Georgia,serif';x.fillText(String(r[0]),cx,620);x.font='400 40px sans-serif';x.fillText(r[1],cx,680);});
@@ -5656,7 +5656,7 @@ function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').rep
 function calIcs(id){
   const c=S.cal.find(x=>x.id===id); if(!c)return;
   const d=c.date.replace(/-/g,''), now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kenangan Keluarga Ahmad//MS','BEGIN:VEVENT','UID:'+c.id+'@kenangan-keluarga','DTSTAMP:'+now,'SUMMARY:'+icsEsc(c.title)];
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kenangan Keluarga//MS','BEGIN:VEVENT','UID:'+c.id+'@kenangan-keluarga','DTSTAMP:'+now,'SUMMARY:'+icsEsc(c.title)];
   if(c.time){const hm=c.time.replace(':','')+'00',eh=pad((+c.time.slice(0,2)+1)%24)+c.time.slice(3,5)+'00';L.push('DTSTART:'+d+'T'+hm,'DTEND:'+(c.end?c.end.replace(/-/g,''):d)+'T'+eh);}
   else{const q=c.date.split('-').map(Number),nx=c.end?(()=>{const e=c.end.split('-').map(Number);return new Date(e[0],e[1]-1,e[2]+1);})():new Date(q[0],q[1]-1,q[2]+1);L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+ymd(nx).replace(/-/g,''));}
   if(c.place)L.push('LOCATION:'+icsEsc(c.place));
@@ -6256,7 +6256,7 @@ function bkBase(c,pn){
   c.fillStyle=g;c.fillRect(0,0,BKW,16);
   if(pn){
     c.strokeStyle='#E6DCC8';c.lineWidth=2;c.beginPath();c.moveTo(BKM,BKH-110);c.lineTo(BKW-BKM,BKH-110);c.stroke();
-    c.fillStyle='#9A8F7D';c.font='500 24px '+BK.fb;c.textAlign='left';c.fillText('Kenangan Keluarga Ahmad',BKM,BKH-66);
+    c.fillStyle='#9A8F7D';c.font='500 24px '+BK.fb;c.textAlign='left';c.fillText('Kenangan Keluarga',BKM,BKH-66);
     c.textAlign='right';c.fillText(String(pn),BKW-BKM,BKH-66);c.textAlign='left';
   }
 }
@@ -6298,7 +6298,7 @@ async function bkCoverPage(cv,c,o){
     bkRR(c,-s/2-22,-s/2-22,s+44,s+96,18);c.fill();c.shadowColor='transparent';
     bkCover(c,o.img,-s/2,-s/2,s,s,8);c.restore();
   }
-  c.fillStyle='#9A8F7D';c.font='italic 600 34px '+BK.fd;c.fillText('Kenangan Keluarga Ahmad',BKW/2,BKH-90);
+  c.fillStyle='#9A8F7D';c.font='italic 600 34px '+BK.fd;c.fillText('Kenangan Keluarga',BKW/2,BKH-90);
   c.textAlign='left';
   return {jpg:await bkJpg(cv),w:BKW,h:BKH};
 }
@@ -6462,7 +6462,7 @@ async function printBookLegacy(){
     parts.push('<section class="bkp"><div class="bkm">'+esc(meta)+'</div>'+(imgs.length?'<div class="bkph n'+imgs.length+'">'+imgs.map(u=>'<img src="'+u+'" alt="">').join('')+'</div>':'')+(p.text?'<div class="bkt">'+esc(p.text)+'</div>':'')+'<div class="bka">'+esc(nameOf(p.authorId))+(tg.length?' · bersama '+esc(tg.join(', ')):'')+'</div></section>');
   }
   const d0=fmtDate(dateOf(f[0])), d1=fmtDate(dateOf(f[f.length-1]));
-  $('pbook').innerHTML='<section class="bkcover"><div class="bke">'+emo+'</div><h1>'+esc(title)+'</h1><p>'+f.length+' kenangan'+(d0?' · '+esc(d0)+(d1&&d1!==d0?' hingga '+esc(d1):''):'')+'</p><p>Kenangan Keluarga Ahmad</p>'+(cover?'<img src="'+cover+'" alt="">':'')+'</section>'+parts.join('');
+  $('pbook').innerHTML='<section class="bkcover"><div class="bke">'+emo+'</div><h1>'+esc(title)+'</h1><p>'+f.length+' kenangan'+(d0?' · '+esc(d0)+(d1&&d1!==d0?' hingga '+esc(d1):''):'')+'</p><p>Kenangan Keluarga</p>'+(cover?'<img src="'+cover+'" alt="">':'')+'</section>'+parts.join('');
   document.body.classList.add('printing');
   const done=()=>{document.body.classList.remove('printing');$('pbook').innerHTML='';window.removeEventListener('afterprint',done);};
   window.addEventListener('afterprint',done);
@@ -8117,7 +8117,7 @@ async function sharePost(id,only){
   meta.forEach((t,i)=>{c.fillStyle=i===0?acc:ink2;c.font=(i===0?'700 34px':'italic 34px')+' system-ui,-apple-system,"Segoe UI",sans-serif';y+=50;c.fillText(t,M,y-10);});
   const fy=cvs.height-70;
   c.fillStyle=line;c.fillRect(M,fy-40,IW,2);
-  c.fillStyle=ink2;c.font='600 28px system-ui,-apple-system,"Segoe UI",sans-serif';c.textAlign='center';c.fillText('Kenangan Keluarga Ahmad',W/2,fy+8);
+  c.fillStyle=ink2;c.font='600 28px system-ui,-apple-system,"Segoe UI",sans-serif';c.textAlign='center';c.fillText('Kenangan Keluarga',W/2,fy+8);
   const blob=await new Promise(r=>cvs.toBlob(r,'image/jpeg',0.9));
   if(!blob){toast('Gambar tidak dapat disediakan.');return;}
   const file=new File([blob],'kenangan-'+(p.takenOn||'keluarga')+'.jpg',{type:'image/jpeg'});
@@ -8371,7 +8371,8 @@ async function backupAll(){
   const out={kind:'kenangan-export',v:2,exportedAt:new Date().toISOString(),
     posts:S.posts.map(p=>({id:p.id,authorId:p.authorId,authorName:nameOf(p.authorId),text:p.text,place:p.place,takenOn:p.takenOn,cat:p.cat,emoji:p.emoji,photos:p.photos,album:p.album,tags:p.tags,lat:p.lat,lon:p.lon,createdAt:p.createdAt})),
     comments:S.comments.map(c=>({id:c.id,postId:c.postId,authorId:c.authorId,authorName:nameOf(c.authorId),text:c.text,createdAt:c.createdAt})),
-    albums:S.albums.map(a=>({id:a.id,name:a.name,emoji:a.emoji,createdAt:a.createdAt})),capsules:S.caps.map(c=>({id:c.id,by:c.by,to:c.to,title:c.title,text:c.text,openOn:c.openOn,at:c.at})),imgs:{}};
+    albums:S.albums.map(a=>({id:a.id,name:a.name,emoji:a.emoji,createdAt:a.createdAt})),capsules:S.caps.map(c=>({id:c.id,by:c.by,to:c.to,title:c.title,text:c.text,openOn:c.openOn,at:c.at})),
+    events:S.cal.map(c=>({id:c.id,title:c.title,date:c.date,end:c.end||'',time:c.time||'',place:c.place||'',by:c.by})),birthdays:S.bd.map(b=>({id:b.id,name:b.name,date:b.date,anniv:!!b.a,by:b.by})),imgs:{}};
   let n=0,miss=0;
   for(const id of ids){
     toast('Menyandarkan gambar '+(++n)+' / '+ids.length+'…');
@@ -8404,7 +8405,7 @@ async function inviteMember(){
   try{localStorage.setItem('kk-invcode',code);}catch(e){}
   const url=location.origin+location.pathname+'?k='+encodeURIComponent(code);
   const text='Jom sertai album keluarga kita! Buka pautan ini, log masuk dengan Google, dan awak terus masuk.';
-  try{if(navigator.share){await navigator.share({title:'Kenangan Keluarga Ahmad',text:text,url:url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{if(navigator.share){await navigator.share({title:'Kenangan Keluarga',text:text,url:url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
   try{await navigator.clipboard.writeText(text+'\n'+url);toast('Pautan jemputan disalin. Tampal dalam WhatsApp.');}
   catch(e){await askBox({t:'Pautan jemputan',d:'Salin pautan ini dan hantar kepada ahli keluarga.',lbl:'Pautan',val:url,ok:'Tutup',ro:1});}
 }
