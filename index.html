@@ -2690,6 +2690,33 @@ i.d{border-radius:3px!important;background:#F2C94C}
 .lmap-c{position:absolute;right:6px;bottom:4px;font-size:10px;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,.8);color:#333}
 .lpl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.lpc{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:14px;font-weight:600}
 .lpc .i{width:16px;height:16px;stroke:var(--accent)}.lpc button{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer}.lpc button .i{width:14px;height:14px;stroke:currentColor}
+
+/* lokasi: kemasan */
+.lcard{border-radius:22px;padding:16px 18px;gap:6px;box-shadow:0 6px 22px rgba(0,0,0,.07)}
+.lcard.on{box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.lcard .lh{font-size:16.5px;gap:10px}
+.lpulse{position:relative;width:10px;height:10px;border-radius:50%;background:#3fae7a;flex:none;margin:0 4px}
+.lpulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #3fae7a;opacity:0;animation:lpl 1.8s ease-out infinite}
+@keyframes lpl{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lpulse::after{animation:none}}
+.lcard .lrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.lcard .lrow .btn{min-width:0;padding:0 8px;font-size:14px;white-space:nowrap;gap:6px}
+.lcard .lrow .btn{min-height:46px;border-radius:14px;justify-content:center;font-weight:650}
+.lcard .lrow .btn.full{grid-column:1/-1}
+.lcard .lrow .lstop{color:#d65a4a;border-color:rgba(214,90,74,.4)}.lcard .lrow .lstop .i{stroke:#d65a4a}
+.lcard .lfrom{display:flex;align-items:center;gap:6px;font-size:12.5px}.lcard .lfrom .i{width:14px;height:14px}
+.lmap{border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.14);margin:12px 0 8px}
+.lmap::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -40px 40px -30px rgba(0,0,0,.25);pointer-events:none}
+.lmk .av{width:40px;height:40px;border-width:3px}
+.lmk::after{content:"";width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--accent);border:2px solid #fff;order:3}
+.lmk-me .av{animation:lpop 2.4s ease-in-out infinite}
+@keyframes lpop{0%,100%{box-shadow:0 0 0 0 rgba(63,174,122,.55),0 2px 8px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 9px rgba(63,174,122,0),0 2px 8px rgba(0,0,0,.35)}}
+.lmem{gap:8px}
+.llc{border-radius:22px;padding:14px 16px;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.llc-h{font-size:15px;margin-bottom:2px}.llc-h b{font-weight:700}
+.llc-r{border-top:0;padding:8px 10px;margin-top:6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.llc-h+.llc-r{margin-top:8px}
+.llc-r .av{width:38px;height:38px}
+.lpl .lpc{background:var(--accent-soft)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5607,16 +5634,16 @@ function locDist(l){if(l.id===S.myId||!S.myPos)return '';const km=kmBetween(S.my
 function locRem(l){const m=Math.max(0,Math.round((l.until-Date.now())/6e4));return m<60?m+' min':Math.floor(m/60)+' j'+(m%60?' '+(m%60)+' min':'');}
 function locHrs(h){return h<1?Math.round(h*60)+' minit':h+' jam';}
 function locMapHtml(live){
-  const W=320,H=200,T=256,mx=l=>(l.lon+180)/360,my=l=>{const r=l.lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2;};
-  let z=16;
-  if(live.length>1){for(z=17;z>2;z--){const n=T*Math.pow(2,z),xs=live.map(l=>mx(l)*n),ys=live.map(l=>my(l)*n);
+  const W=640,H=400,T=256,mx=l=>(l.lon+180)/360,my=l=>{const r=l.lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2;};
+  let z=17;
+  if(live.length>1){for(z=18;z>2;z--){const n=T*Math.pow(2,z),xs=live.map(l=>mx(l)*n),ys=live.map(l=>my(l)*n);
     if(Math.max.apply(null,xs)-Math.min.apply(null,xs)<=W*.6&&Math.max.apply(null,ys)-Math.min.apply(null,ys)<=H*.6)break;}}
   const n=T*Math.pow(2,z),xs=live.map(l=>mx(l)*n),ys=live.map(l=>my(l)*n);
   const cx=(Math.max.apply(null,xs)+Math.min.apply(null,xs))/2,cy=(Math.max.apply(null,ys)+Math.min.apply(null,ys))/2;
   const ox=cx-W/2,oy=cy-H/2,N=Math.pow(2,z);let t='';
   for(let ty=Math.floor(oy/T);ty<=Math.floor((oy+H)/T);ty++){if(ty<0||ty>=N)continue;
     for(let tx=Math.floor(ox/T);tx<=Math.floor((ox+W)/T);tx++){
-      t+='<img class="lmap-t" alt="" loading="lazy" referrerpolicy="no-referrer" src="https://tile.openstreetmap.org/'+z+'/'+(((tx%N)+N)%N)+'/'+ty+'.png" style="left:'+((tx*T-ox)/W*100).toFixed(3)+'%;top:'+((ty*T-oy)/H*100).toFixed(3)+'%;width:'+(T/W*100).toFixed(3)+'%;height:'+(T/H*100).toFixed(3)+'%" onerror="this.remove()">';}}
+      t+='<img class="lmap-t" alt="" decoding="async" referrerpolicy="no-referrer" src="https://tile.openstreetmap.org/'+z+'/'+(((tx%N)+N)%N)+'/'+ty+'.png" style="left:'+((tx*T-ox)/W*100).toFixed(3)+'%;top:'+((ty*T-oy)/H*100).toFixed(3)+'%;width:'+(T/W*100).toFixed(3)+'%;height:'+(T/H*100).toFixed(3)+'%" onerror="this.remove()">';}}
   const mk=live.map((l,i)=>'<span class="lmk'+(l.id===S.myId?' lmk-me':'')+'" style="left:'+((xs[i]-ox)/W*100).toFixed(2)+'%;top:'+((ys[i]-oy)/H*100).toFixed(2)+'%">'+av(l.id,'sm')+'<small>'+(l.id===S.myId?'Anda':esc(nameOf(l.id)))+'</small></span>').join('');
   return '<div class="lmap" role="img" aria-label="Peta lokasi ahli keluarga">'+t+mk+'<span class="lmap-c">\u00a9 OpenStreetMap</span></div>';
 }
@@ -5642,9 +5669,9 @@ function lokasiHtml(){
   const ro=S.canWrite===false;
   h+='<div class="lcard'+(me?' on':'')+'">';
   if(me){
-    h+='<strong class="lh">'+icon('pin')+'Anda sedang berkongsi lokasi</strong><span>Sehingga '+esc(fmtTime(me.until))+' (baki '+esc(locRem(me))+') · dikemas kini '+esc(ago(me.at))+(me.msg?' · “'+esc(me.msg)+'”':'')+'</span>'+
+    h+='<strong class="lh"><i class="lpulse" aria-hidden="true"></i>Anda sedang berkongsi lokasi</strong><span>Sehingga '+esc(fmtTime(me.until))+' (baki '+esc(locRem(me))+') · dikemas kini '+esc(ago(me.at))+(me.msg?' · “'+esc(me.msg)+'”':'')+'</span>'+
       (me.sAt?'<span class="lfrom">'+icon('clock')+'Mula '+esc(fmtTime(me.sAt))+(me.sP?' di '+esc(me.sP):'')+'</span>':'')+
-      '<div class="lrow g2"><button type="button" class="btn sm" data-act="loc-now"'+(LS.busy?' disabled':'')+'>'+icon('refresh')+(LS.busy?'Mencari…':'Kemas kini')+'</button><button type="button" class="btn sm ghost" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button><button type="button" class="btn sm ghost" data-act="loc-plus">'+icon('plus')+'Tambah 1 jam</button><button type="button" class="btn sm ghost full" data-act="loc-stop">'+icon('x')+'Hentikan perkongsian</button></div>';
+      '<div class="lrow g2"><button type="button" class="btn sm" data-act="loc-now"'+(LS.busy?' disabled':'')+'>'+icon('refresh')+(LS.busy?'Mencari…':'Kemas kini')+'</button><button type="button" class="btn sm ghost" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button><button type="button" class="btn sm ghost" data-act="loc-plus">'+icon('plus')+'Tambah 1 jam</button><button type="button" class="btn sm ghost lstop" data-act="loc-stop" aria-label="Hentikan perkongsian">'+icon('x')+'Hentikan</button></div>';
   }else{
     h+='<strong>Kongsi lokasi dengan keluarga</strong><span>Pilihan anda sahaja. Hanya ahli keluarga boleh lihat, dan boleh dihentikan bila-bila masa.</span>'+
       (ro?'':'<div class="lrow g2">'+[[0.5,'30 min'],[1,'1 jam'],[4,'4 jam'],[8,'8 jam'],[6,'Sehingga sampai']].map(x=>'<button type="button" class="btn sm" data-act="loc-start" data-v="'+x[0]+'"'+(LS.busy?' disabled':'')+'>'+icon('pin')+x[1]+'</button>').join('')+'<button type="button" class="btn sm ghost full" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button></div>');
@@ -5802,6 +5829,7 @@ function locSnap(snap){
   }
   if(S.tab==='keluarga'||S.tab==='utama')render();
 }
+setInterval(()=>{if(document.hidden||!locLive().length||LS.busy)return;if(S.tab==='utama'||(S.tab==='keluarga'&&!document.querySelector('.sheet:not([hidden]),.ucw:not([hidden])')))render();},30000);
 document.addEventListener('visibilitychange',()=>{locWatch();if(!document.hidden)locTick(false);});
 /* ---------- hari lahir ---------- */
 function normBd(id,d){const raw=str(d.name).trim(),a=/^\u{1F48D}/u.test(raw);return {id:id,name:(a?raw.replace(/^\u{1F48D}\s*/u,''):raw).slice(0,40),date:validDate(d.date)?d.date:'',by:str(d.by),a:a};}
