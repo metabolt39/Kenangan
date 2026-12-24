@@ -2717,6 +2717,14 @@ i.d{border-radius:3px!important;background:#F2C94C}
 .llc-h+.llc-r{margin-top:8px}
 .llc-r .av{width:38px;height:38px}
 .lpl .lpc{background:var(--accent-soft)}
+
+.lcard .lrow.one{grid-template-columns:1fr;margin-top:12px}
+.lcard .lrow .btn.lbeg,.lcard .lrow .btn.lend{min-height:54px;border-radius:99px;font-size:17px;font-weight:700;letter-spacing:.2px;gap:10px}
+.lcard .lrow .btn.lbeg{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#000));color:#fff;border:0;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 45%,transparent)}
+.lcard .lrow .btn.lbeg .i{stroke:#fff;width:20px;height:20px}
+.lcard .lrow .btn.lend{background:rgba(214,90,74,.12);color:#e0685a;border:1.5px solid rgba(214,90,74,.55)}
+.lcard .lrow .btn.lend .i{stroke:#e0685a;width:20px;height:20px}
+.lcard .lrow .btn:active{transform:scale(.97)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5671,10 +5679,10 @@ function lokasiHtml(){
   if(me){
     h+='<strong class="lh"><i class="lpulse" aria-hidden="true"></i>Anda sedang berkongsi lokasi</strong><span>Sehingga '+esc(fmtTime(me.until))+' (baki '+esc(locRem(me))+') · dikemas kini '+esc(ago(me.at))+(me.msg?' · “'+esc(me.msg)+'”':'')+'</span>'+
       (me.sAt?'<span class="lfrom">'+icon('clock')+'Mula '+esc(fmtTime(me.sAt))+(me.sP?' di '+esc(me.sP):'')+'</span>':'')+
-      '<div class="lrow g2"><button type="button" class="btn sm" data-act="loc-now"'+(LS.busy?' disabled':'')+'>'+icon('refresh')+(LS.busy?'Mencari…':'Kemas kini')+'</button><button type="button" class="btn sm ghost" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button><button type="button" class="btn sm ghost" data-act="loc-plus">'+icon('plus')+'Tambah 1 jam</button><button type="button" class="btn sm ghost lstop" data-act="loc-stop" aria-label="Hentikan perkongsian">'+icon('x')+'Hentikan</button></div>';
+      '<div class="lrow one"><button type="button" class="btn lend" data-act="loc-stop" aria-label="Tamat perkongsian">'+icon('x')+'Tamat</button></div>';
   }else{
-    h+='<strong>Kongsi lokasi dengan keluarga</strong><span>Pilihan anda sahaja. Hanya ahli keluarga boleh lihat, dan boleh dihentikan bila-bila masa.</span>'+
-      (ro?'':'<div class="lrow g2">'+[[0.5,'30 min'],[1,'1 jam'],[4,'4 jam'],[8,'8 jam'],[6,'Sehingga sampai']].map(x=>'<button type="button" class="btn sm" data-act="loc-start" data-v="'+x[0]+'"'+(LS.busy?' disabled':'')+'>'+icon('pin')+x[1]+'</button>').join('')+'<button type="button" class="btn sm ghost full" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button></div>');
+    h+='<strong>Kongsi lokasi dengan keluarga</strong><span>Hanya ahli keluarga boleh lihat. Tekan Tamat bila-bila masa untuk berhenti.</span>'+
+      (ro?'':'<div class="lrow one"><button type="button" class="btn lbeg" data-act="loc-start" data-v="12"'+(LS.busy?' disabled':'')+'>'+icon('pin')+(LS.busy?'Mencari lokasi…':'Mula')+'</button></div>');
   }
   h+='</div>';
   {const lv=locLive();if(lv.length)h+=locMapHtml(lv);}
