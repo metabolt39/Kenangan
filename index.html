@@ -2672,6 +2672,24 @@ i.d{border-radius:3px!important;background:#F2C94C}
 #mth.mth-img [data-z]{display:none}
 #mth.mth-img .mth-t{display:none}
 #mth.mth-night .mq-img{filter:invert(1) brightness(.88) contrast(.95);box-shadow:none}
+
+.llc{display:flex;flex-direction:column;gap:2px;width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--accent-soft),var(--surface));color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.llc-h{display:flex;align-items:center;gap:6px;font-size:14px}.llc-h .i{width:18px;height:18px;stroke:var(--accent)}.llc-h small{margin-left:auto;font-size:12px;color:var(--ink-2)}
+.llc-r{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.llc-h+.llc-r{margin-top:6px}
+.llc-r .av{width:34px;height:34px;flex:none}
+.llc-t{flex:1;min-width:0;display:flex;flex-direction:column}.llc-t b{font-size:14.5px}.llc-t span{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.llc-m{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:var(--ink-2);white-space:nowrap}.llc-x{font-size:12px;color:var(--ink-2);padding-top:4px}
+.ld{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#9aa39e}.ld.f{background:#3fae7a}.ld.m{background:#e5a93b}
+.lmap{position:relative;overflow:hidden;aspect-ratio:8/5;margin:10px 0 4px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#dfe7e2,#cbd6cf)}
+.lmap-t{position:absolute;display:block;max-width:none}
+:root[data-theme="dark"] .lmap-t{filter:invert(.92) hue-rotate(180deg) brightness(.85) contrast(.9)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .lmap-t{filter:invert(.92) hue-rotate(180deg) brightness(.85) contrast(.9)}}
+.lmk{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
+.lmk .av{width:34px;height:34px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}.lmk-me .av{border-color:var(--accent)}
+.lmk small{font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lmap-c{position:absolute;right:6px;bottom:4px;font-size:10px;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,.8);color:#333}
+.lpl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.lpc{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:14px;font-weight:600}
+.lpc .i{width:16px;height:16px;stroke:var(--accent)}.lpc button{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer}.lpc button .i{width:14px;height:14px;stroke:currentColor}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5571,6 +5589,50 @@ function calRemind(){
 const LS={tm:null,busy:false,prev:null};
 function normLoc(id,d){const n=v=>typeof v==='number'&&isFinite(v)?v:0;return {id:id,lat:n(d.lat),lon:n(d.lon),acc:n(d.acc),at:n(d.at),until:n(d.until),msg:str(d.msg).slice(0,60),sAt:n(d.sAt),sP:str(d.sP).slice(0,80),aAt:n(d.aAt),aP:str(d.aP).slice(0,80),hp:d.hp===true,trips:Array.isArray(d.trips)?d.trips.slice(0,15).map(t=>({s:n(t&&t.s),e:n(t&&t.e),sp:str(t&&t.sp).slice(0,80),ep:str(t&&t.ep).slice(0,80),la:n(t&&t.la),lo:n(t&&t.lo)})):[]};}
 function locMine(){return S.locs.find(l=>l.id===S.myId&&l.until>Date.now());}
+/* tempat tersimpan (simpan di phone ini sahaja) + nama tempat automatik */
+function plLoad(){try{const a=JSON.parse(localStorage.getItem('kk-places')||'[]');return Array.isArray(a)?a.filter(p=>p&&p.n&&isFinite(p.lat)&&isFinite(p.lon)).slice(0,12):[];}catch(e){return [];}}
+function plSave(a){try{localStorage.setItem('kk-places',JSON.stringify(a.slice(0,12)));}catch(e){}}
+function plAt(l){let b='',bd=1e9;plLoad().forEach(p=>{const d=kmBetween(p,l)*1000;if(d<=(p.r||150)&&d<bd){bd=d;b=p.n;}});return b;}
+function locPlace(l){
+  const sp=plAt(l);if(sp)return sp;
+  LS.gc=LS.gc||{};const k=l.lat.toFixed(3)+','+l.lon.toFixed(3);
+  if(LS.gc[k]!==undefined)return LS.gc[k];
+  if(!LS.gb&&navigator.onLine!==false){LS.gb=true;
+    revName(l.lat,l.lon).then(n=>{LS.gc[k]=n||'';},()=>{LS.gc[k]='';}).then(()=>{LS.gb=false;if(S.tab==='keluarga'||S.tab==='utama')render();});}
+  return '';
+}
+function locLive(){const now=Date.now();return S.locs.filter(l=>l.until>now&&l.at>0&&(l.lat||l.lon)).sort((a,b)=>((b.id===S.myId)-(a.id===S.myId))||b.at-a.at);}
+function locFresh(l){const m=(Date.now()-l.at)/6e4;return m<10?'f':m<30?'m':'s';}
+function locDist(l){if(l.id===S.myId||!S.myPos)return '';const km=kmBetween(S.myPos,l);return km<1?Math.round(km*1000)+' m':km.toFixed(km<10?1:0)+' km';}
+function locRem(l){const m=Math.max(0,Math.round((l.until-Date.now())/6e4));return m<60?m+' min':Math.floor(m/60)+' j'+(m%60?' '+(m%60)+' min':'');}
+function locHrs(h){return h<1?Math.round(h*60)+' minit':h+' jam';}
+function locMapHtml(live){
+  const W=320,H=200,T=256,mx=l=>(l.lon+180)/360,my=l=>{const r=l.lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2;};
+  let z=16;
+  if(live.length>1){for(z=17;z>2;z--){const n=T*Math.pow(2,z),xs=live.map(l=>mx(l)*n),ys=live.map(l=>my(l)*n);
+    if(Math.max.apply(null,xs)-Math.min.apply(null,xs)<=W*.6&&Math.max.apply(null,ys)-Math.min.apply(null,ys)<=H*.6)break;}}
+  const n=T*Math.pow(2,z),xs=live.map(l=>mx(l)*n),ys=live.map(l=>my(l)*n);
+  const cx=(Math.max.apply(null,xs)+Math.min.apply(null,xs))/2,cy=(Math.max.apply(null,ys)+Math.min.apply(null,ys))/2;
+  const ox=cx-W/2,oy=cy-H/2,N=Math.pow(2,z);let t='';
+  for(let ty=Math.floor(oy/T);ty<=Math.floor((oy+H)/T);ty++){if(ty<0||ty>=N)continue;
+    for(let tx=Math.floor(ox/T);tx<=Math.floor((ox+W)/T);tx++){
+      t+='<img class="lmap-t" alt="" loading="lazy" referrerpolicy="no-referrer" src="https://tile.openstreetmap.org/'+z+'/'+(((tx%N)+N)%N)+'/'+ty+'.png" style="left:'+((tx*T-ox)/W*100).toFixed(3)+'%;top:'+((ty*T-oy)/H*100).toFixed(3)+'%;width:'+(T/W*100).toFixed(3)+'%;height:'+(T/H*100).toFixed(3)+'%" onerror="this.remove()">';}}
+  const mk=live.map((l,i)=>'<span class="lmk'+(l.id===S.myId?' lmk-me':'')+'" style="left:'+((xs[i]-ox)/W*100).toFixed(2)+'%;top:'+((ys[i]-oy)/H*100).toFixed(2)+'%">'+av(l.id,'sm')+'<small>'+(l.id===S.myId?'Anda':esc(nameOf(l.id)))+'</small></span>').join('');
+  return '<div class="lmap" role="img" aria-label="Peta lokasi ahli keluarga">'+t+mk+'<span class="lmap-c">\u00a9 OpenStreetMap</span></div>';
+}
+function plHtml(){
+  const a=plLoad(),ro=S.canWrite===false;
+  return '<h3 class="lhist-h">'+icon('home')+'Tempat tersimpan</h3><p class="hint" style="margin:0 2px 8px">Disimpan di phone ini sahaja. Bila ahli berada di tempat ini, namanya keluar (cth. Sekolah) dan anda dimaklumkan bila mereka sampai.</p>'
+   +(a.length?'<div class="lpl">'+a.map((p,i)=>'<span class="lpc">'+icon('pin')+esc(p.n)+'<button type="button" data-act="pl-del" data-v="'+i+'" aria-label="Buang '+esc(p.n)+'">'+icon('x')+'</button></span>').join('')+'</div>':'')
+   +(ro?'':'<div class="lrow g2">'+['Rumah','Sekolah','Kerja','Masjid'].map(n=>'<button type="button" class="btn sm ghost" data-act="pl-add" data-v="'+n+'">'+icon('plus')+n+'</button>').join('')+'<button type="button" class="btn sm ghost" data-act="pl-add" data-v="">'+icon('plus')+'Lain-lain</button></div><p class="hint" style="margin:4px 2px 8px">Berdiri di tempat itu, kemudian tekan nama. Radius 150 m.</p>');
+}
+async function plAdd(n){
+  if(!n){n=(window.prompt('Nama tempat (cth. Rumah nenek)')||'').trim().slice(0,24);if(!n)return;}
+  toast('Mengesan lokasi…');
+  try{const p=await getFix();const a=plLoad().filter(x=>x.n.toLowerCase()!==n.toLowerCase());
+    a.push({n:n,lat:Math.round(p.coords.latitude*1e5)/1e5,lon:Math.round(p.coords.longitude*1e5)/1e5,r:150});plSave(a);toast('Tempat disimpan: '+n);render();}
+  catch(e){toast('Lokasi tidak dapat dikesan. Hidupkan Location dan cuba lagi.');}
+}
 function kmBetween(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 function fmtTime(ms){const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes());}
 function lokasiHtml(){
@@ -5580,20 +5642,22 @@ function lokasiHtml(){
   const ro=S.canWrite===false;
   h+='<div class="lcard'+(me?' on':'')+'">';
   if(me){
-    h+='<strong class="lh">'+icon('pin')+'Anda sedang berkongsi lokasi</strong><span>Sehingga '+esc(fmtTime(me.until))+' · dikemas kini '+esc(ago(me.at))+(me.msg?' · “'+esc(me.msg)+'”':'')+'</span>'+
+    h+='<strong class="lh">'+icon('pin')+'Anda sedang berkongsi lokasi</strong><span>Sehingga '+esc(fmtTime(me.until))+' (baki '+esc(locRem(me))+') · dikemas kini '+esc(ago(me.at))+(me.msg?' · “'+esc(me.msg)+'”':'')+'</span>'+
       (me.sAt?'<span class="lfrom">'+icon('clock')+'Mula '+esc(fmtTime(me.sAt))+(me.sP?' di '+esc(me.sP):'')+'</span>':'')+
-      '<div class="lrow g2"><button type="button" class="btn sm" data-act="loc-now"'+(LS.busy?' disabled':'')+'>'+icon('refresh')+(LS.busy?'Mencari…':'Kemas kini')+'</button><button type="button" class="btn sm ghost" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button><button type="button" class="btn sm ghost full" data-act="loc-stop">'+icon('x')+'Hentikan perkongsian</button></div>';
+      '<div class="lrow g2"><button type="button" class="btn sm" data-act="loc-now"'+(LS.busy?' disabled':'')+'>'+icon('refresh')+(LS.busy?'Mencari…':'Kemas kini')+'</button><button type="button" class="btn sm ghost" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button><button type="button" class="btn sm ghost" data-act="loc-plus">'+icon('plus')+'Tambah 1 jam</button><button type="button" class="btn sm ghost full" data-act="loc-stop">'+icon('x')+'Hentikan perkongsian</button></div>';
   }else{
     h+='<strong>Kongsi lokasi dengan keluarga</strong><span>Pilihan anda sahaja. Hanya ahli keluarga boleh lihat, dan boleh dihentikan bila-bila masa.</span>'+
-      (ro?'':'<div class="lrow g2"><button type="button" class="btn sm" data-act="loc-start" data-v="1"'+(LS.busy?' disabled':'')+'>'+icon('pin')+'Kongsi 1 jam</button><button type="button" class="btn sm" data-act="loc-start" data-v="8"'+(LS.busy?' disabled':'')+'>'+icon('pin')+'Kongsi 8 jam</button><button type="button" class="btn sm ghost full" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button></div>');
+      (ro?'':'<div class="lrow g2">'+[[0.5,'30 min'],[1,'1 jam'],[4,'4 jam'],[8,'8 jam'],[6,'Sehingga sampai']].map(x=>'<button type="button" class="btn sm" data-act="loc-start" data-v="'+x[0]+'"'+(LS.busy?' disabled':'')+'>'+icon('pin')+x[1]+'</button>').join('')+'<button type="button" class="btn sm ghost full" data-act="loc-ok"'+(LS.busy?' disabled':'')+'>'+icon('check')+'Saya sampai</button></div>');
   }
   h+='</div>';
+  {const lv=locLive();if(lv.length)h+=locMapHtml(lv);}
   if(others.length){
     h+='<ul class="lmem">'+others.map(l=>{
       const km=S.myPos?kmBetween(S.myPos,l):null, stale=now-l.at>30*60e3;
-      return '<li class="'+(stale?'stale':'')+'">'+av(l.id)+'<div class="lt"><strong>'+esc(nameOf(l.id))+'</strong><span>'+(l.msg?'<b>'+esc(l.msg)+'</b> · ':'')+'dikemas kini '+esc(ago(l.at))+(km!=null?' · '+(km<1?Math.round(km*1000)+' m':km.toFixed(km<10?1:0)+' km')+' dari anda':'')+'</span></div><a class="map" href="https://www.google.com/maps?q='+l.lat+','+l.lon+'" target="_blank" rel="noopener">Peta</a></li>';
+      return '<li class="'+(stale?'stale':'')+'">'+av(l.id)+'<div class="lt"><strong>'+esc(nameOf(l.id))+'</strong><span>'+(locPlace(l)?'<b>'+esc(locPlace(l))+'</b> · ':'')+(l.msg?esc(l.msg)+' · ':'')+'dikemas kini '+esc(ago(l.at))+(km!=null?' · '+(km<1?Math.round(km*1000)+' m':km.toFixed(km<10?1:0)+' km')+' dari anda':'')+'</span></div><a class="map" href="https://www.google.com/maps?q='+l.lat+','+l.lon+'" target="_blank" rel="noopener">Peta</a></li>';
     }).join('')+'</ul>';
   }else h+='<p class="note" style="margin-top:8px">Belum ada ahli lain yang berkongsi lokasi sekarang.</p>';
+  h+=plHtml();
   h+='<p class="hint" style="margin:6px 2px 4px">Lokasi dikemas kini sementara app terbuka. Apabila app ditutup, lokasi terakhir kekal dipaparkan sehingga tamat masa.</p>';
   const mine=ownLoc(), tr=mine?mine.trips:[];
   if(!ro&&S.myId){
@@ -5673,7 +5737,7 @@ async function locWrite(opts){
 async function locStart(h){
   if(!canAct())return;
   if(await locWrite({until:Date.now()+h*36e5,msg:'',fresh:true})){
-    toast('Lokasi dikongsi selama '+h+' jam.');
+    toast('Lokasi dikongsi selama '+locHrs(h)+'.');
     const o=ownLoc(); if(!o)return;
     const n=await revName(o.lat,o.lon);
     if(n){try{await locSave({sP:n});}catch(e){}}
@@ -5717,10 +5781,12 @@ function locSnap(snap){
   const own=S.locs.find(l=>l.id===S.myId);
   if(own&&own.until>0&&own.until<=Date.now())locEnd(false);
   if(!snap.metadata.fromCache){
+    const pp=LS.pp;LS.pp=new Map(S.locs.filter(l=>l.until>Date.now()&&(l.lat||l.lon)).map(l=>[l.id,plAt(l)]));
+    if(pp)S.locs.forEach(l=>{if(l.id===S.myId||l.until<=Date.now())return;const c=LS.pp.get(l.id);if(c&&pp.has(l.id)&&pp.get(l.id)!==c&&Date.now()-l.at<3e5)notify(nameOf(l.id)+' sampai '+c,'','pl'+l.id);});
     const prev=LS.prev; LS.prev=new Map(S.locs.map(l=>[l.id,l.msg]));
     if(prev)S.locs.forEach(l=>{if(l.id!==S.myId&&l.msg&&prev.get(l.id)!==l.msg&&Date.now()-l.at<3e5&&l.until>Date.now())notify(nameOf(l.id)+': '+l.msg,'','loc'+l.id);});
   }
-  if(S.tab==='keluarga')render();
+  if(S.tab==='keluarga'||S.tab==='utama')render();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)locTick(false);});
 /* ---------- hari lahir ---------- */
@@ -6879,10 +6945,9 @@ function todayStrip(){
   bc.sort((a,b)=>a.d-b.d);
   const co=S.caps.filter(c=>capOpen(c)&&Date.now()-new Date(c.openOn+'T00:00:00').getTime()<7*864e5).length;
   if(co)it.push({d:-1,ic:'lock',t:co+' warkah masa sudah boleh dibuka',a:'cap-open'});
-  const me=locMine();if(me)it.push({d:-1,ic:'pin',t:'Lokasi dikongsi · sehingga '+fmtTime(me.until)+(me.sP?' · '+me.sP:''),a:'tab',v:'keluarga'});
-  const o=S.locs.filter(l=>l.id!==S.myId&&l.until>Date.now()).length;if(o)it.push({d:-1,ic:'users',t:o+' ahli sedang berkongsi lokasi',a:'tab',v:'keluarga'});
+  const live=locLive();
   if(backupBanner())it.push({d:9,ic:'download',t:'Masa untuk sandaran',a:'tab',v:'keluarga'});
-  if(!it.length&&!bc.length)return '';
+  if(!it.length&&!bc.length&&!live.length)return '';
   it.sort((a,b)=>a.d-b.d);
   const cards=bc.slice(0,3).map(x=>{
     const when=x.d===0?'Hari ini':x.d===1?'Esok':'Dalam '+x.d+' hari';
@@ -6890,7 +6955,7 @@ function todayStrip(){
     const big=x.d===0?'<span class="tbd-d fest" aria-hidden="true">'+icon(x.a?'heart':'cake')+'</span>':'<span class="tbd-d" aria-hidden="true"><b>'+x.d+'</b><small>hari</small></span>';
     return '<button type="button" class="tbd'+(x.d===0?' today':'')+'" data-act="tab" data-v="keluarga"><span class="tbd-i" aria-hidden="true">'+icon(x.a?'heart':'cake')+'</span><span class="tbd-t"><b>'+(x.a?'Ulang tahun ':'Hari lahir ')+esc(x.n)+'</b><span>'+esc(sub)+'</span></span>'+big+'</button>';
   }).join('');
-  return (cards?'<div class="tbds" role="group" aria-label="Hari lahir akan datang">'+cards+'</div>':'')+(it.length?'<div class="tdy" role="group" aria-label="Hari ini">'+it.slice(0,5).map(x=>'<button type="button" class="tchip" data-act="'+x.a+'"'+(x.v?' data-v="'+x.v+'"':'')+'>'+icon(x.ic)+'<span>'+esc(x.t)+'</span></button>').join('')+'</div>':'');
+  return (cards?'<div class="tbds" role="group" aria-label="Hari lahir akan datang">'+cards+'</div>':'')+(live.length?'<button type="button" class="llc" data-act="tab" data-v="keluarga" aria-label="Lokasi keluarga"><span class="llc-h">'+icon('pin')+'<b>Lokasi keluarga</b><small>'+live.length+' berkongsi</small></span>'+live.slice(0,4).map(l=>{const pl=locPlace(l),d=locDist(l),me=l.id===S.myId;return '<span class="llc-r">'+av(l.id,'sm')+'<span class="llc-t"><b>'+(me?'Anda':esc(nameOf(l.id)))+'</b><span>'+esc(pl||'Mengesan tempat\u2026')+'</span></span><span class="llc-m"><span><i class="ld '+locFresh(l)+'"></i>'+(me?'baki '+esc(locRem(l)):esc(ago(l.at)))+'</span>'+(d?'<span>'+esc(d)+'</span>':'')+'</span></span>';}).join('')+(live.length>4?'<span class="llc-x">+'+(live.length-4)+' lagi</span>':'')+'</button>':'')+(it.length?'<div class="tdy" role="group" aria-label="Hari ini">'+it.slice(0,5).map(x=>'<button type="button" class="tchip" data-act="'+x.a+'"'+(x.v?' data-v="'+x.v+'"':'')+'>'+icon(x.ic)+'<span>'+esc(x.t)+'</span></button>').join('')+'</div>':'');
 }
 function keluargaHtml(){
   if(DEMO)return demoBanner();
@@ -8246,6 +8311,9 @@ document.addEventListener('click',e=>{
   }
   else if(a==='nt-test'){toast('Menghantar ujian…');(async()=>{if(!S.pushOn)await pushSubscribe();renderSet();await pushSend([S.myId],'🔔 Ujian notifikasi','Jika anda nampak ini, notifikasi berfungsi.','kk-test',true);})();}
   else if(a==='loc-start')locStart(+v||1);
+  else if(a==='loc-plus'){if(canAct()){const m=locMine();if(m)locSave({until:m.until+36e5}).then(()=>toast('Masa dikongsi ditambah 1 jam.')).catch(()=>toast('Tidak dapat menambah masa.'));}}
+  else if(a==='pl-add')plAdd(v);
+  else if(a==='pl-del'){const q=plLoad();q.splice(+v,1);plSave(q);render();}
   else if(a==='loc-now')locWrite({msg:''}).then(ok=>{if(ok)toast('Lokasi dikemas kini.');});
   else if(a==='loc-ok')locOk();
   else if(a==='loc-stop')locStop();
@@ -8949,7 +9017,7 @@ function ldRoomLife(){const o=document.getElementById('ldr');if(!o){clearInterva
   if(n>LDNX.wk){LDNX.wk=n+6000+Math.random()*6000;if(Math.random()<.6)ldRoomWalk();}}
 function ldRoomFx(o,fx){if(!fx)return;const st2=o.querySelector('.ldr-stage');if(!st2)return;const L=fx.indexOf('❤️')>=0?[40,50,60]:[50];L.forEach((l,i)=>{const f=document.createElement('span');f.className='ldr-fx';f.style.left=l+'%';f.style.animationDelay=(i*.15)+'s';f.textContent=fx;st2.appendChild(f);setTimeout(()=>f.remove(),1400);});}
 function ldTile(){return '<button type="button" class="jt" data-act="ld-open"><span class="jt-i emo" aria-hidden="true">🐾</span><span class="jt-t"><b>Kandang Kita</b><span>Jaga kucing, arnab, ayam, burung dan ikan</span></span></button>';}
-const WN=[{v:'T',d:'21 Dis',n:'Menu, leret dan kemajuan',t:[['b','Buang teks "Dikemas kini" selepas tarik refresh dan selepas kemas kini versi. Kad masuk waktu solat kini keluar sendiri tepat pada waktunya walaupun app sedang dibuka (mana-mana tab).'],['n','Surah (mod tanpa terjemah): paparan gambar mushaf Madinah sebenar. Ketik gambar untuk zum lebar; butang Mushaf untuk tukar balik ke teks.'],['n','Menu bawah dan butang tambah (+) sembunyi bila skrol ke bawah dan muncul semula bila skrol ke atas.'],['n','Tetapan: tinggi tetap supaya tidak naik turun, akaun dalam kad kemas.'],['n','Tetapan: ikon disusun satu baris di atas, kandungan penuh lebar di bawah, tidak lagi senget ke tepi.'],['n','Menu bawah baharu: dok terapung yang lebih rendah, tab aktif mengembang dengan nama dan warna tema.'],['n','Hari lahir keluarga dalam Tetapan: baris kemas dengan ikon, nama, tarikh dan umur dalam pil.'],['n','Kalendar keluarga: paparan pepejal (tak lagi lutsinar) dan borang tambah acara muat skrin dalam paparan cerah.'],['n','Kalendar 2027 lengkap: cuti kebangsaan dan negeri, cuti sekolah, serta tarikh Hijrah pada setiap hari.'],['n','Kalendar cuti (tab Keluarga): cuti umum Malaysia setiap bulan, serta acara dan hari lahir keluarga.'],['n','Mod bingkai: tajuk lagu yang sedang dimainkan turut dipaparkan.'],['n','Tetapan gaya baharu: ikon di kiri, ketuk ikon untuk buka bahagian di kanan dengan animasi lembut.'],['n','Mod bingkai: bila app dibiarkan, skrin tunjuk gambar kenangan, jam besar dan waktu solat. Pilihan dalam Tetapan.'],['n','Latar kad waktu solat: gambar tempat menarik negeri ikut lokasi dan waktu solat (pilihan dalam Tetapan). Masjid digunakan kalau gambar belum ada.'],['n','Ringkasan tahun (tab Keluarga), butang Simpan gambar dalam paparan gambar, dan peringatan lembut bila sudah seminggu tiada kenangan.'],['n','Bacaan surah: bingkai berhias macam halaman mushaf.'],['n','Skrin pembuka: mozek gambar kenangan bila app dibuka (ketik untuk langkau).'],['n','Tarik untuk muat semula: cincin kemajuan emas dan titik melantun.'],['n','Ruang Belajar: rupa baharu dengan ikon, bintang, skor bulat dan animasi jawapan.'],['n','Tablet besar: susun atur dibaiki, butang Tambah dalam menu sisi supaya tak menutup kad.'],['n','Skrin tak lagi boleh digeser ke tepi atau zum tersilap (ketuk dua kali dan cubit zum dimatikan).'],['n','Jarak antara kad hero dan kad doa dirapatkan. Senarai Apa yang baharu kini ikut tarikh sebenar.'],['n','Doa hari ini ringkas: satu doa sahaja, saiz kotak ikut panjang doa, tiada tajuk berulang.'],['n','Doa hari ini terus kelihatan (tak perlu buka). Sumber waktu solat dipindah ke bawah panel solat bila tekan Tunjuk semua waktu.'],['n','IPU kini dalam bar cuaca, di sebelah suhu. Nombor berwarna ikut tahap (hijau baik, kuning sederhana, dll).'],['n','Leret skrin kiri atau kanan untuk tukar tab.'],['n','Menu bawah gaya baharu: tab aktif dalam pil lembut, tanpa garis atas.'],['n','Paparan kemajuan baharu semasa menyimpan kenangan dan menyediakan Buku Kenangan: bar berwarna, peratus dan langkah.']]},
+const WN=[{v:'T',d:'21 Dis',n:'Menu, leret dan kemajuan',t:[['n','Lokasi keluarga pro: kad hidup di skrin Utama (siapa, di mana, jarak, baki masa), peta mini dengan penanda ahli, nama tempat automatik, tempat tersimpan (Rumah, Sekolah, dll) dengan makluman bila ahli sampai, tempoh 30 min hingga 8 jam dan butang Tambah 1 jam.'],['b','Buang teks "Dikemas kini" selepas tarik refresh dan selepas kemas kini versi. Kad masuk waktu solat kini keluar sendiri tepat pada waktunya walaupun app sedang dibuka (mana-mana tab).'],['n','Surah (mod tanpa terjemah): paparan gambar mushaf Madinah sebenar. Ketik gambar untuk zum lebar; butang Mushaf untuk tukar balik ke teks.'],['n','Menu bawah dan butang tambah (+) sembunyi bila skrol ke bawah dan muncul semula bila skrol ke atas.'],['n','Tetapan: tinggi tetap supaya tidak naik turun, akaun dalam kad kemas.'],['n','Tetapan: ikon disusun satu baris di atas, kandungan penuh lebar di bawah, tidak lagi senget ke tepi.'],['n','Menu bawah baharu: dok terapung yang lebih rendah, tab aktif mengembang dengan nama dan warna tema.'],['n','Hari lahir keluarga dalam Tetapan: baris kemas dengan ikon, nama, tarikh dan umur dalam pil.'],['n','Kalendar keluarga: paparan pepejal (tak lagi lutsinar) dan borang tambah acara muat skrin dalam paparan cerah.'],['n','Kalendar 2027 lengkap: cuti kebangsaan dan negeri, cuti sekolah, serta tarikh Hijrah pada setiap hari.'],['n','Kalendar cuti (tab Keluarga): cuti umum Malaysia setiap bulan, serta acara dan hari lahir keluarga.'],['n','Mod bingkai: tajuk lagu yang sedang dimainkan turut dipaparkan.'],['n','Tetapan gaya baharu: ikon di kiri, ketuk ikon untuk buka bahagian di kanan dengan animasi lembut.'],['n','Mod bingkai: bila app dibiarkan, skrin tunjuk gambar kenangan, jam besar dan waktu solat. Pilihan dalam Tetapan.'],['n','Latar kad waktu solat: gambar tempat menarik negeri ikut lokasi dan waktu solat (pilihan dalam Tetapan). Masjid digunakan kalau gambar belum ada.'],['n','Ringkasan tahun (tab Keluarga), butang Simpan gambar dalam paparan gambar, dan peringatan lembut bila sudah seminggu tiada kenangan.'],['n','Bacaan surah: bingkai berhias macam halaman mushaf.'],['n','Skrin pembuka: mozek gambar kenangan bila app dibuka (ketik untuk langkau).'],['n','Tarik untuk muat semula: cincin kemajuan emas dan titik melantun.'],['n','Ruang Belajar: rupa baharu dengan ikon, bintang, skor bulat dan animasi jawapan.'],['n','Tablet besar: susun atur dibaiki, butang Tambah dalam menu sisi supaya tak menutup kad.'],['n','Skrin tak lagi boleh digeser ke tepi atau zum tersilap (ketuk dua kali dan cubit zum dimatikan).'],['n','Jarak antara kad hero dan kad doa dirapatkan. Senarai Apa yang baharu kini ikut tarikh sebenar.'],['n','Doa hari ini ringkas: satu doa sahaja, saiz kotak ikut panjang doa, tiada tajuk berulang.'],['n','Doa hari ini terus kelihatan (tak perlu buka). Sumber waktu solat dipindah ke bawah panel solat bila tekan Tunjuk semua waktu.'],['n','IPU kini dalam bar cuaca, di sebelah suhu. Nombor berwarna ikut tahap (hijau baik, kuning sederhana, dll).'],['n','Leret skrin kiri atau kanan untuk tukar tab.'],['n','Menu bawah gaya baharu: tab aktif dalam pil lembut, tanpa garis atas.'],['n','Paparan kemajuan baharu semasa menyimpan kenangan dan menyediakan Buku Kenangan: bar berwarna, peratus dan langkah.']]},
 {v:'S',d:'20 Dis',n:'Tema baharu, solat dan kalendar',t:[['n','Kalendar: tarikh mula dan tarikh akhir (pilihan) untuk acara beberapa hari.'],['n','Butang reaksi tukar perkataan ikut reaksi anda (Sedih, Amin, Sayang, dll).'],['n','Borang tambah hari lahir dikemas: medan seragam, tiada emoji.'],['n','Panel solat keluar serta-merta: tak tunggu data profil, cache ikut zon (bukan koordinat GPS).'],['n','Panel waktu solat dijamin keluar sendiri tanpa tarik skrin (cuba semula setiap 5 saat jika belum ada).'],['n','Waktu solat keluar lebih cepat: jadual sebulan disimpan dalam phone, dan cuba semula sendiri kalau rangkaian lambat.'],['n','Telefon bergetar bila masuk waktu solat (app dibuka, Android).'],['n','Lencana countdown solat sentiasa kelihatan semula (tidak disorok).'],['n','Lokasi GPS kini guna ketepatan tinggi dan nama kampung lebih tepat.'],['n','Tema Biru Laut dan skin lain kembali ikut warna sendiri (palet obsidian hanya untuk Hijau Kampung). Al-Ma\'thurat: butang 3×/7× dibuang, setiap bacaan dibaca sekali.'],['n','Skrin utama bertema baharu (Pusingan 1): fon Fraunces, palet gelap obsidian dan emas, permukaan rata, kad cuaca dan waktu solat jadi fokus, tablet 2 lajur, emoji diganti ikon. Fungsi sama.'],['n','Al-Ma’thurat kini ada mod Auto: tekan ▶ Auto, bacaan bergerak sendiri (kiraan dan halaman), tanpa sentuh skrin. Pilih Perlahan, Biasa atau Laju, dan boleh ulang ikut bilangan (3×) jika mahu. Butang kawalan dan butang kira bacaan (Baca 3×) direka semula supaya jelas boleh ditekan.'],['n','Nama masjid pada gambar header kini dipaparkan di bawah panel solat (contoh: Masjid Putra · Putrajaya). Gambar masjid dikemas kini sebagai fail mj-*.jpg.'],['n','Bulatan kecil waktu solat di kiri bawah skrin: baki minit sebelum waktu masuk, dan masa berlalu selepasnya (hilang 10 minit selepas waktu). Tekan untuk buka semula paparan penuh.'],['n','Barang hiasan Kandang Kita kini bergambar 3D comel (16 barang, termasuk kereta sorong dan layang-layang baharu).'],['n','Kandang Kita jadi lebih seperti game: misi harian dengan ganjaran, mini-game Tangkap Buah, hias kandang dengan syiling (seret untuk alih), serta bunyi, confetti dan getaran. Butang 🔊 di atas untuk senyapkan.'],['n','Panel Kandang Kita bergaya permainan: cincin status, butang bulat berwarna dan butang timbul, bukan lagi seperti borang pejabat.'],['n','Ikan di Kandang Kita kini berenang dalam kolam, bukan di atas rumput.'],['n','Kandang Kita lebih bernyawa: angin berhembus, daun gugur perlahan dan rama-rama terbang melintas.'],['n','Kandang Kita kini ada latar padang ladang yang cantik (reban, pagar, pokok, kolam), menggelap pada waktu malam.'],['n','Kandang Kita lebih hidup: haiwan berjalan sendiri di padang, tekan lantai/padang untuk baling mainan dan haiwan mengejarnya. Di bilik haiwan bergerak, melompat kecil dan boleh berkelip bila ada gambar pose.'],['n','Kandang Kita: tekan haiwan sekali lagi (atau Masuk bilik) untuk masuk bilik. Haiwan besar di tengah, ikon makan, mandi, main dan tidur, serta reaksi comel.'],['n','Game baharu: Kandang Kita (Keluarga → Anak-anak). Jaga kucing, arnab, ayam, burung dan ikan: beri makan, mandi, main, kutip telur dan besarkan kandang.']]},
 {v:'R',d:'8 Dis',n:'Ikon Jelajah',t:[['b','Semakan paparan: header tak lagi menunjukkan kandungan di celah atas, label peta Malaysia tak terpotong, label Makkah/Madinah kelihatan, kompas dengan huruf tegak, AR lebih jelas, hero lebih kecil di tab selain Utama.'],['n','Paparan khas bila waktu solat hampir masuk (15 minit sebelum, dengan kiraan detik) dan bila telah masuk waktu, ditunjukkan sekali setiap waktu bila app dibuka. Kad Info hari ini kini hanya untuk doa.'],['n','Kompas Kiblat baharu (Jelajah → Ibadah, atau tekan Kiblat di papan waktu solat): kompas hidup dengan penunjuk Kaabah, berapa darjah ke kiri/kanan, jarak ke Mekah, dan mod AR yang menghampar sejadah pada kamera (Beta).'],['n','Papan waktu solat di header disusun semula: kad kaca dengan tarikh Hijrah, arah Kiblat, solat seterusnya bersama kiraan detik, dan butang untuk tunjuk semua waktu (termasuk Imsak, Syuruk, Dhuha) atau fardu sahaja.'],['n','Skrin utama lebih ringan dan padat: waktu solat sebaris boleh digeser dengan baris "solat seterusnya", kad Info hari ini tertutup (doa boleh digeser, AQI berulang dibuang), cuaca terakhir dipaparkan serta-merta, gambar masjid muncul perlahan selepas kenangan, dan titik hujan dikurangkan.'],['n','Header disusun semula: cuaca dan IPU di sebelah ikon cuaca, nama tempat penuh, IPU hanya titik hijau jika baik, dan setiap waktu solat ada ikon matahari/bulan.'],['n','Waktu solat di header kini format 12 jam (AM/PM) dan ada waktu Dhuha (kira-kira 28 minit selepas Syuruk). Cip cuaca dan IPU dikemaskan.'],['n','Latar header kini gambar masjid Malaysia, siang atau malam mengikut waktu dan bertukar setiap hari. Hujan dan mendung menggelapkan gambar.'],['n','Buku Kenangan baharu (Jelajah → Keluarga & kenangan): semua kenangan masuk sendiri mengikut tarikh, ada muka bab setiap tahun, makin banyak kenangan makin tebal. Boleh dibaca dalam app atau disimpan sebagai PDF.'],['n','Kad ucapan ada 5 pilihan ayat yang lebih panjang dan bermakna; tekan butang Ayat untuk tukar.'],['n','Kad ucapan juga untuk ulang tahun (💍), dengan ucapan dan doa sendiri.'],['n','Ulang tahun (💍) boleh didaftarkan bersama hari lahir, dengan notis dan kiraan tahun sendiri.'],['n','Dua cerita baharu di Buku Cerita: Kebun Sirih Tok Wan dan Jambatan Buluh Pak Samad, dengan gambar cat air.'],['n','Skrin pembuka lebih kemas: ikon berdenyut perlahan, nama Kenangan dan titik memuat yang bergerak.'],['n','Peringatan pagi "Pada hari ini": notis kenangan tahun-tahun lalu pada tarikh yang sama (dihidupkan bersama peringatan hari lahir).'],['n','Tab Peta direka semula: peta dan bumi dalam kad hero dengan suis terapung, lembaran Tempat kenangan dengan kad bergambar yang boleh digulung, dan dua lajur di tablet.'],['b','Mushaf lanskap muat satu skrin tanpa skrol. Setiap muka surat 15 baris sama tinggi, supaya dua muka surat seimbang.'],['n','Bacaan Al-Quran kini skrin penuh. Semua butang dalam satu baris di atas, dan leret kiri atau kanan untuk tukar muka surat.'],['n','Paparan lanskap Al-Quran menunjukkan dua muka surat sekali gus, seperti mushaf terbuka.'],['b','Tanda waqaf (ج, صلى dan lain-lain) lebih stabil kedudukannya, dan lambang sajdah kini hanya satu.'],['n','Butang Auto di Buku Cerita: baca satu muka surat demi satu muka surat secara automatik.'],['n','Buku Cerita kini ada tiga bahasa: Melayu, English dan Arab. Tekan butang bahasa di atas.'],['b','Buku Cerita kini guna satu suara sahaja, tanpa pilihan suara.'],['b','Notis Tiada internet hilang sendiri selepas beberapa saat.'],['b','Senarai Ruang Keluarga di tablet disusun semula dalam dua lajur tanpa ruang kosong.'],['b','Ikon Makan halal, Hotel dan Masjid kini ikon garis yang kemas, serupa dengan bahagian lain. Ikon masjid dilukis semula dengan kubah dan menara.']]},
  {v:'Q',d:'8 Dis',n:'Tenang bila tiada internet',t:[['b','Paparan Utama tak lagi bergetar bila tiada internet. Berita tak lagi dicuba berulang-ulang, dan berita tersimpan terus dipaparkan.']]},
