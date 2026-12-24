@@ -6879,7 +6879,7 @@ function todayStrip(){
   bc.sort((a,b)=>a.d-b.d);
   const co=S.caps.filter(c=>capOpen(c)&&Date.now()-new Date(c.openOn+'T00:00:00').getTime()<7*864e5).length;
   if(co)it.push({d:-1,ic:'lock',t:co+' warkah masa sudah boleh dibuka',a:'cap-open'});
-  const me=locMine();if(me)it.push({d:-1,ic:'pin',t:'Anda sedang berkongsi lokasi',a:'tab',v:'keluarga'});
+  const me=locMine();if(me)it.push({d:-1,ic:'pin',t:'Lokasi dikongsi · sehingga '+fmtTime(me.until)+(me.sP?' · '+me.sP:''),a:'tab',v:'keluarga'});
   const o=S.locs.filter(l=>l.id!==S.myId&&l.until>Date.now()).length;if(o)it.push({d:-1,ic:'users',t:o+' ahli sedang berkongsi lokasi',a:'tab',v:'keluarga'});
   if(backupBanner())it.push({d:9,ic:'download',t:'Masa untuk sandaran',a:'tab',v:'keluarga'});
   if(!it.length&&!bc.length)return '';
