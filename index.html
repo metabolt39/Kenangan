@@ -4756,7 +4756,7 @@ function mthW(w){if(w.charAt(0)==='\ufd3f'){const n=w.replace(/[^\d\u0660-\u0669
 function mthMp(x){
   return '<div class="mp'+(MTS.mz?'':' mp-g')+'" style="font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+(x.h?'<div class="mp-h">'+(x.hn||'سُورَةُ ٱلْمُلْكِ')+'</div><div class="mp-b">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'')
    +(MTS.mz?'<div class="mp-flow" style="font-size:'+(MTS.mz===1?30:38)+'px">'+x.l.map(l=>l.map(w=>'<span class="'+(w.charAt(0)==='\ufd3f'?'mp-m':w==='\u06e9'?'mp-w mp-sj':'mp-w')+'">'+mthW(w)+'</span>').join(' ')).join(' ')+'</div>':x.l.map(l=>'<div class="mp-l">'+l.map(w=>'<span class="'+(w.charAt(0)==='\ufd3f'?'mp-m':w==='\u06e9'?'mp-w mp-sj':'mp-w')+'">'+mthW(w)+'</span>').join('')+'</div>').join(''))
-   +(x.sj?'<div class="sj-n">۩ Ayat 15 ialah Ayat Sujud Sajadah</div>':'')+'<div class="mp-n">'+x.n+'</div></div>';
+   +'<div class="mp-n">'+x.n+'</div></div>';
 }
 function mthFit(){
   const ms=[].slice.call(document.querySelectorAll('#mth .mp'));if(!ms.length)return;
