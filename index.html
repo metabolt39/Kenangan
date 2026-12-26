@@ -2426,6 +2426,7 @@ body{overflow-x:clip;max-width:100%;touch-action:manipulation}
 #mth .mth-sc .mp-h::before,#mth .mth-sc .mp-h::after{content:"";position:absolute;top:50%;width:6px;height:6px;background:var(--mg);transform:translateY(-50%) rotate(45deg)}
 #mth .mth-sc .mp-h::before{right:9px}#mth .mth-sc .mp-h::after{left:9px}
 .mp-ay{font-style:normal;display:inline-block;color:var(--mg,currentColor);line-height:1;vertical-align:middle;margin:0 -.28em;font-size:1.45em;-webkit-text-stroke:.5px currentColor;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent var(--ml,27%),#000 var(--ml,27%),#000 var(--mr,73%),transparent var(--mr,73%));mask-image:linear-gradient(90deg,transparent 0,transparent var(--ml,27%),#000 var(--ml,27%),#000 var(--mr,73%),transparent var(--mr,73%))}
+.rm{display:inline-block;font-size:.42em;line-height:1;vertical-align:-.55em;margin:0 -.62em 0 .1em;font-weight:700}
 .rz{display:inline-block;width:.2em;height:.2em;border:1.3px solid currentColor;border-radius:50%;vertical-align:.78em;margin:0 -.3em 0 .02em;box-sizing:border-box}
 #mth .mth-sc .mp-n{position:relative}
 #mth.mth-night .mp{--mg:#d9a441}
@@ -4750,7 +4751,7 @@ function mthPaint(){
   if(MAU.on&&!MTS.sur)mauRun();
 }
 function mthAr(t){return t;}
-function mthArH(t){return esc(mthAr(t)).replace(/[ \u00a0]?([\u06d6-\u06dc])/g,'<span class="wq">\u00a0$1</span>').replace(/\u06e9/g,'<span class="sjm">\u06e9</span>').replace(/\u06df/g,'<span class="rz"></span>');}
+function mthArH(t){return esc(mthAr(t)).replace(/[ \u00a0]?([\u06d6-\u06dc])/g,'<span class="wq">\u00a0$1</span>').replace(/\u06e9/g,'<span class="sjm">\u06e9</span>').replace(/[\u06df\u06e0]/g,'<span class="rz"></span>').replace(/\u06ed/g,'<span class="rm">\u0645</span>');}
 function mthW(w){if(w.charAt(0)==='\ufd3f'){const n=w.replace(/[^\d\u0660-\u0669\u06f0-\u06f9]/g,'');return '<i class="mp-ay">\ufd3f'+esc(n)+'\ufd3e</i>';}return mthArH(w);}
 function mthMp(x){
   return '<div class="mp'+(MTS.mz?'':' mp-g')+'" style="font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+(x.h?'<div class="mp-h">'+(x.hn||'سُورَةُ ٱلْمُلْكِ')+'</div><div class="mp-b">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'')
