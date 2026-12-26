@@ -1733,7 +1733,7 @@ body:has(#mth){overflow:hidden}
 @media (min-width:600px){.jgrid:not(.near){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.jgrid:not(.near){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mp{--mpf:22px;font-size:var(--mpf);line-height:1.95;padding:2px 0}
-.mp-l{display:flex;justify-content:space-between;white-space:nowrap;direction:rtl;gap:.15em}
+.mp-l{display:flex;justify-content:space-between;white-space:nowrap;direction:rtl;gap:.1em}
 .mp-h{margin:4px 0 6px;padding:4px 8px;text-align:center;border:2px solid var(--line);border-radius:12px;color:var(--accent);font-size:1.1em}
 .mp-b{text-align:center;margin-bottom:4px}
 .mp-m{opacity:.85}
@@ -2419,7 +2419,7 @@ body{overflow-x:clip;max-width:100%;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){.spl-c,.spl-l{animation:none}.spl-l{opacity:1}}
 
 /* Bingkai mushaf: border berhias macam halaman Al-Quran (tidak ubah susun atur teks) */
-#mth .mth-sc .mp{--mg:var(--gold-ink,#b8860b);position:relative;margin:22px 18px 24px;padding:10px 4px 4px}
+#mth .mth-sc .mp{--mg:var(--gold-ink,#b8860b);position:relative;margin:22px 13px 24px;padding:10px 0 4px}
 #mth .mth-sc .mp::before{content:"";position:absolute;inset:-14px -12px -12px;border:2px solid var(--mg);border-radius:6px;pointer-events:none}
 #mth .mth-sc .mp::after{content:"";position:absolute;inset:-9px -7px -7px;border:1px solid color-mix(in srgb,var(--mg) 60%,transparent);border-radius:3px;pointer-events:none}
 #mth .mth-sc .mp-h{border:1.5px solid var(--mg);border-radius:4px;outline:1px solid color-mix(in srgb,var(--mg) 55%,transparent);outline-offset:3px;color:var(--mg);font-weight:700;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--mg) 14%,transparent) 25%,color-mix(in srgb,var(--mg) 14%,transparent) 75%,transparent);position:relative;margin:0 6px 4px!important}
@@ -2427,6 +2427,7 @@ body{overflow-x:clip;max-width:100%;touch-action:manipulation}
 #mth .mth-sc .mp-h::before{right:9px}#mth .mth-sc .mp-h::after{left:9px}
 .mp-ay{font-style:normal;display:inline-block;color:var(--mg,currentColor);line-height:1;vertical-align:middle;margin:0 -.28em;font-size:1.45em;-webkit-text-stroke:.5px currentColor;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent var(--ml,27%),#000 var(--ml,27%),#000 var(--mr,73%),transparent var(--mr,73%));mask-image:linear-gradient(90deg,transparent 0,transparent var(--ml,27%),#000 var(--ml,27%),#000 var(--mr,73%),transparent var(--mr,73%))}
 .rm{display:inline-block;font-size:.42em;line-height:1;vertical-align:-.55em;margin:0 -.62em 0 .1em;font-weight:700}
+.rub{font-size:1.25em;color:var(--mg,currentColor);line-height:1;vertical-align:middle;margin:0 .1em}
 .rz{display:inline-block;width:.2em;height:.2em;border:1.3px solid currentColor;border-radius:50%;vertical-align:.78em;margin:0 -.3em 0 .02em;box-sizing:border-box}
 #mth .mth-sc .mp-n{position:relative}
 #mth.mth-night .mp{--mg:#d9a441}
@@ -4751,7 +4752,7 @@ function mthPaint(){
   if(MAU.on&&!MTS.sur)mauRun();
 }
 function mthAr(t){return t;}
-function mthArH(t){return esc(mthAr(t)).replace(/[ \u00a0]?([\u06d6-\u06dc])/g,'<span class="wq">\u00a0$1</span>').replace(/\u06e9/g,'<span class="sjm">\u06e9</span>').replace(/[\u06df\u06e0]/g,'<span class="rz"></span>').replace(/\u06ed/g,'<span class="rm">\u0645</span>');}
+function mthArH(t){return esc(mthAr(t)).replace(/[ \u00a0]?([\u06d6-\u06dc])/g,'<span class="wq">\u00a0$1</span>').replace(/\u06e9/g,'<span class="sjm">\u06e9</span>').replace(/\u06de/g,'<span class="rub">\u06de</span>').replace(/[\u06df\u06e0]/g,'<span class="rz"></span>').replace(/\u06ed/g,'<span class="rm">\u0645</span>');}
 function mthW(w){if(w.charAt(0)==='\ufd3f'){const n=w.replace(/[^\d\u0660-\u0669\u06f0-\u06f9]/g,'');return '<i class="mp-ay">\ufd3f'+esc(n)+'\ufd3e</i>';}return mthArH(w);}
 function mthMp(x){
   return '<div class="mp'+(MTS.mz?'':' mp-g')+'" style="font-family:'+MTF[MTS.ff][1]+'" lang="ar" dir="rtl">'+(x.h?'<div class="mp-h">'+(x.hn||'سُورَةُ ٱلْمُلْكِ')+'</div><div class="mp-b">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'')
@@ -4761,14 +4762,30 @@ function mthMp(x){
 function mthFit(){
   const ms=[].slice.call(document.querySelectorAll('#mth .mp'));if(!ms.length)return;
   let f0=99;
-  ms.forEach(m=>{
-    const rows=[].slice.call(m.querySelectorAll('.mp-l')),W=m.clientWidth;if(!W||!rows.length)return;
+  const W0=ms[0].clientWidth,key=MTS.sur+'|'+W0+'|'+MTS.ff+'|'+(MTS.mz||0);
+  MTS.fc=MTS.fc||{};
+  const meas=m=>{
+    const rows=[].slice.call(m.querySelectorAll('.mp-l')),W=m.clientWidth;if(!W||!rows.length)return 99;
     m.style.setProperty('--mpf','20px');
     rows.forEach(r=>{r.style.width='max-content';});
     let mx=1;rows.forEach(r=>{mx=Math.max(mx,r.scrollWidth);});
     rows.forEach(r=>{r.style.width='';});
-    f0=Math.min(f0,Math.max(12,Math.min(34,Math.floor(20*W/(mx*1.06)*10)/10)));
-  });
+    return Math.max(12,Math.min(34,Math.floor(20*W/(mx*1.015)*10)/10));
+  };
+  if(MTS.sur&&!MTS.mz&&W0){
+    if(MTS.fc[key]==null){
+      let mn=99;
+      try{
+        const h=document.createElement('div');h.style.cssText='position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:'+ms[0].parentNode.clientWidth+'px';
+        ms[0].parentNode.appendChild(h);
+        mthList().forEach(x=>{if(!x.l)return;h.innerHTML=mthMp(x);const m=h.firstChild;m.style.margin=getComputedStyle(ms[0]).margin;mn=Math.min(mn,meas(m));});
+        h.remove();
+      }catch(e){}
+      if(mn<99&&(!document.fonts||document.fonts.status==='loaded'))MTS.fc[key]=mn;else if(mn<99)f0=Math.min(f0,mn);
+    }
+    if(MTS.fc[key]!=null)f0=MTS.fc[key];
+  }
+  if(f0>=99)ms.forEach(m=>{f0=Math.min(f0,meas(m));});
   if(MTS.sp&&!MTS.mz){const sc=document.querySelector('#mth .mth-sc');if(sc){const H=sc.clientHeight-8-34;if(H>120)f0=Math.max(10,Math.min(f0,Math.floor(H/(15*1.75)*10)/10));}}
   if(f0<99)ms.forEach(m=>m.style.setProperty('--mpf',f0+'px'));
 }
